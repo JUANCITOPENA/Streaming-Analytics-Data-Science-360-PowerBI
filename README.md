@@ -20,9 +20,22 @@
 
 ---
 
-## 📖 1. Resumen Ejecutivo & Caso de Portafolio
+## 📖 1. Introducción: I+D+i en Acción — Ingeniería de Datos, BI & IA Agéntica
 
-> **Perfil del Proyecto:** Solución analítica y de Ciencia de Datos **End-to-End** que combina el catálogo global de **Netflix (`8,807` títulos de Kaggle)**, enriquecimiento masivo mediante **TMDb API v3 (`8,551` títulos · `97.1%` de cobertura)**, **Machine Learning / NLP en Python** (*TF-IDF, Clustering K-Means, TruncatedSVD 2D y Motor Recomendador por Similitud de Coseno*) y un **Dashboard Ejecutivo en Power BI (`PBIP/PBIR/TMDL`)** con **12 páginas interactivas, 10 Tooltips panorámicos HTML/SVG, `8,477` portadas HD y `53,592` créditos con fotos reales**.
+> **¿Qué es realmente este proyecto?**
+> Más allá de un dashboard sobre películas y series, **Streaming Analytics & Data Science 360°** es un laboratorio real de **I+D+i (Investigación, Desarrollo e Innovación)** que demuestra el nuevo estándar de la ingeniería moderna: **cómo combinar criterio arquitectónico humano con Inteligencia Artificial Agéntica (`Google Antigravity CLI` + modelo `Gemini Neon`), Skills especializadas y procedimientos estrictos (*Quality Gates*)** para diseñar, construir, auditar y desplegar una solución analítica de nivel Enterprise de principio a fin.
+
+### 🚀 Cómo se Construye una Solución Así (Metodología & Ecosistema)
+En lugar de trabajar con prompts aislados o scripts sueltos, este proyecto se ejecutó bajo un **plan de trabajo iterativo guiado por requerimientos reales**, validando cada capa con pruebas técnicas y auditorías de calidad antes de avanzar:
+
+1. **🎯 Definición de Requerimientos & Plan de Trabajo:** Partiendo de un reto concreto de negocio (analizar el catálogo global de streaming, predecir afinidad semántica y cruzarlo con rentabilidad real en taquilla), se diseñó una hoja de ruta por fases con entregables medibles.
+2. **🐍 Ingeniería de Datos & Ciencia de Datos (`Python + Kaggle + .CSV + Excel`):** Limpieza vectorizada de `8,807` registros de Kaggle, normalización de tablas puente (Kimball), **NLP (`TF-IDF + K-Means + TruncatedSVD 2D`)** y **Motor Recomendador por Similitud de Coseno** (`44,035` recomendaciones Top-5).
+3. **🌐 Orquestación de APIs con Resiliencia (`TMDb API v3` + Seguridad Zero Trust):** Extracción masiva de **`8,551` títulos (`97.1%` de cobertura)** con *rate-limiter* global (`16 req/s`), manejo automático de `HTTP 429`, caché incremental en JSON, respaldo consolidado en **Excel Maestro (`Streaming_Master_DB.xlsx`)** y credenciales aisladas en `.env`.
+4. **⚡ Business Intelligence Modular (`Power BI PBIP / PBIR / TMDL + Power Query M + DAX + HTML/SVG`):** Construcción de un modelo semántico versionable de **12 tablas y 50 medidas DAX**, **12 páginas ejecutivas sin scroll**, **10 Tooltips panorámicos HTML/SVG** con portadas HD y fotos de elenco, y validación automatizada mediante **Skills de gobernanza (*Zero-Frown Gate: 0 errores*)**.
+
+> 💡 **La oportunidad real de la IA hoy:** Cuando dominas los fundamentos —modelado relacional, SQL/Power Query, Python, APIs, DAX y storytelling— y los potencias con **Antigravity CLI (`Gemini Neon`)**, **Skills técnicas** y **disciplina de QA**, multiplicas radicalmente tu capacidad de crear productos completos, auditables y listos para producción. **No hace falta prometer lo que la IA puede hacer: el resultado habla por sí solo** — explora el dashboard en vivo, revisa las 31 capturas reales y audita el código y el modelo en este repositorio.
+
+---
 
 ### 🏆 Cifras Reales Auditadas del Proyecto
 | Dimensión | Métrica Real | Impacto Analítico |
