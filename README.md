@@ -7,14 +7,14 @@
 ### 🚀 Plataforma Ejecutiva End-to-End de Análisis de Datos, Ciencia de Datos (NLP / ML), API TMDb & Power BI (`PBIP` / `PBIR` / `TMDL` / `DAX` / `HTML Content`)
 
 [![Power BI](https://img.shields.io/badge/Power%20BI-PBIP%20%7C%20PBIR%20%7C%20TMDL-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
-[![Ver Demo en Vivo](https://img.shields.io/badge/🌐%20VER%20DASHBOARD%20EN%20VIVO-Power%20BI%20Interactivo-2E7D32?style=for-the-badge)](https://app.powerbi.com/view?r=eyJrIjoiOGEzYTQ2NWQtOTU3Ni00MmVmLTk0NjMtYzE1NzA0M2ZhNzc1IiwidCI6IjMwOTE4NjllLTFiNWMtNDlhNy1iZWQwLTA1ODJiMjBlYzg0NSIsImMiOjJ9)
+[![Ver Demo en Vivo](https://img.shields.io/badge/🌐%20VER%20DASHBOARD%20EN%20VIVO-Power%20BI%20Interactivo-2E7D32?style=for-the-badge)](https://app.powerbi.com/view?r=eyJrIjoiMjRlODBhOTEtYjE1Yi00NWZiLThiZmEtZDk2MWQ4ZGRlOTI3IiwidCI6IjMwOTE4NjllLTFiNWMtNDlhNy1iZWQwLTA1ODJiMjBlYzg0NSIsImMiOjJ9)
 [![Python ML](https://img.shields.io/badge/Python%20ML-TF--IDF%20%7C%20K--Means%20%7C%20SVD-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://scikit-learn.org/)
 [![TMDb API](https://img.shields.io/badge/TMDb%20API%20v3-97.1%25%20Cobertura%20(8,551)-01B4E4?style=for-the-badge&logo=themoviedatabase&logoColor=white)](https://www.themoviedb.org/)
 [![DAX](https://img.shields.io/badge/DAX-50%20Medidas%20Profesionales-00ACC1?style=for-the-badge)](#)
 [![UI/UX](https://img.shields.io/badge/UI%2FUX-12%20Páginas%20%2B%2010%20Tooltips%20HTML%2FSVG-E50914?style=for-the-badge&logo=html5&logoColor=white)](#)
 [![Zero Frown](https://img.shields.io/badge/QA%20Gate-Zero--Frown%200%20Errores-10B981?style=for-the-badge)](#)
 
-### 🌐 [👉 Abrir Dashboard Interactivo en Vivo (Power BI Service)](https://app.powerbi.com/view?r=eyJrIjoiOGEzYTQ2NWQtOTU3Ni00MmVmLTk0NjMtYzE1NzA0M2ZhNzc1IiwidCI6IjMwOTE4NjllLTFiNWMtNDlhNy1iZWQwLTA1ODJiMjBlYzg0NSIsImMiOjJ9)
+### 🌐 [👉 Abrir Dashboard Interactivo en Vivo (Power BI Service)](https://app.powerbi.com/view?r=eyJrIjoiMjRlODBhOTEtYjE1Yi00NWZiLThiZmEtZDk2MWQ4ZGRlOTI3IiwidCI6IjMwOTE4NjllLTFiNWMtNDlhNy1iZWQwLTA1ODJiMjBlYzg0NSIsImMiOjJ9)
 
 </div>
 
