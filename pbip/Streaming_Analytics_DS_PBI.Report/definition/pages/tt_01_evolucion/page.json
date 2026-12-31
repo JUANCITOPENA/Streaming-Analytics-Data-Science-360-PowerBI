@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "tt_01_evolucion",
+  "displayName": "TT_01_Evolucion",
+  "displayOption": "ActualSize",
+  "height": 500,
+  "width": 780,
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode"
+}

@@ -1,0 +1,38 @@
+table Dim_Perfiles
+	lineageTag: 72e9573b-02b0-4aab-a1a6-52b148f4d45e
+
+	column perfil_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5bd9c991-e5c1-441c-96a1-51f54a7001dc
+		summarizeBy: none
+		sourceColumn: perfil_id
+
+	column nombre
+		dataType: string
+		lineageTag: 7f224a7e-edc1-4161-9d5e-0a412e167948
+		summarizeBy: none
+		sourceColumn: nombre
+
+	column tipo
+		dataType: string
+		lineageTag: 167d30c8-c02b-41a1-a396-c2bd8bf66b8a
+		summarizeBy: none
+		sourceColumn: tipo
+
+	column avatar_url
+		dataType: string
+		lineageTag: 6ffd79d6-3cd2-40a4-85e2-45e0ad3165b1
+		summarizeBy: none
+		sourceColumn: avatar_url
+
+	partition Dim_Perfiles = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\Dim_Perfiles.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"perfil_id", Int64.Type}, {"nombre", type text}, {"tipo", type text}, {"avatar_url", type text}}, "en-US")
+				in
+				    Tipos
+

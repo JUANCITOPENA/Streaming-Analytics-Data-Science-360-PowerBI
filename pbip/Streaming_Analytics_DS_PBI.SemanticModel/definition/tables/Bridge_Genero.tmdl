@@ -1,0 +1,25 @@
+table Bridge_Genero
+	lineageTag: 27bd7870-260b-4db5-ba12-5d4dacaffd61
+
+	column show_id
+		dataType: string
+		lineageTag: d59042a3-dd40-4fac-845e-e471c83421fa
+		summarizeBy: none
+		sourceColumn: show_id
+
+	column genre
+		dataType: string
+		lineageTag: 959bc65a-ab60-4401-84cd-f048ca449cd1
+		summarizeBy: none
+		sourceColumn: genre
+
+	partition Bridge_Genero = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\Bridge_Genero.csv"), [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"show_id", type text}, {"genre", type text}}, "en-US")
+				in
+				    Tipos
+

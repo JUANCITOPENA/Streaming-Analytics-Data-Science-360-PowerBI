@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "tt_08_boxoffice",
+  "displayName": "TT_08_BoxOffice",
+  "displayOption": "ActualSize",
+  "height": 520,
+  "width": 860,
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode"
+}

@@ -1,0 +1,58 @@
+table Dim_Calendario
+	lineageTag: 70b24679-767a-458e-8ea7-a2860708d151
+
+	column date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 73d47a5a-1dc4-4ce6-a07c-44a0020bda62
+		summarizeBy: none
+		sourceColumn: date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: bab119d7-aa1a-432b-bc3c-00aa5ccd7db3
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: string
+		lineageTag: 4bf3fc9f-4cb2-4ee9-93c6-60428654cac9
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ad431fc-cdb3-4489-a698-749ee600a0bc
+		summarizeBy: none
+		sourceColumn: month_num
+
+	column month_name
+		dataType: string
+		lineageTag: dbfdb57b-c22f-460a-86e6-9f9d11a1b355
+		summarizeBy: none
+		sourceColumn: month_name
+
+	column year_month
+		dataType: string
+		lineageTag: b878c235-de50-4f2b-90cb-0bfc460eea11
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column day_of_week
+		dataType: string
+		lineageTag: f99de8df-b109-4ef1-93ad-3f45e1c40a65
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	partition Dim_Calendario = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\Dim_Calendario.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"date", type date}, {"year", Int64.Type}, {"quarter", type text}, {"month_num", Int64.Type}, {"month_name", type text}, {"year_month", type text}, {"day_of_week", type text}}, "en-US")
+				in
+				    Tipos
+

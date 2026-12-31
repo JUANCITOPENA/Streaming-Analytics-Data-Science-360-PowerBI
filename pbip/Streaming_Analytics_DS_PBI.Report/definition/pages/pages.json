@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "p0_portada",
+    "p1_resumen",
+    "p2_ciencia_datos",
+    "p3_recomendador",
+    "p4_finanzas_tmdb",
+    "p5_elenco_fotos",
+    "p6_navidad",
+    "p7_terror",
+    "p8_ia_tech",
+    "p9_animadas",
+    "p10_hallazgos",
+    "p11_autor",
+    "tt_01_evolucion",
+    "tt_02_genero",
+    "tt_03_audiencia",
+    "tt_04_pais",
+    "tt_05_cluster",
+    "tt_06_tono",
+    "tt_07_productora",
+    "tt_08_boxoffice",
+    "tt_09_ficha",
+    "tt_10_estrenos"
+  ],
+  "activePageName": "p0_portada"
+}

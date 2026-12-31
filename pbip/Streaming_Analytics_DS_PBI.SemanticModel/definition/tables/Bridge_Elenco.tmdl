@@ -1,0 +1,25 @@
+table Bridge_Elenco
+	lineageTag: e6c26ce6-d0da-4510-bd55-3047ce4e3910
+
+	column show_id
+		dataType: string
+		lineageTag: 96612f7a-e836-435f-9aaa-44fb0a180e88
+		summarizeBy: none
+		sourceColumn: show_id
+
+	column actor
+		dataType: string
+		lineageTag: 55664362-e5c2-4b01-bc3d-1a15410f0c6c
+		summarizeBy: none
+		sourceColumn: actor
+
+	partition Bridge_Elenco = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\Bridge_Elenco.csv"), [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"show_id", type text}, {"actor", type text}}, "en-US")
+				in
+				    Tipos
+

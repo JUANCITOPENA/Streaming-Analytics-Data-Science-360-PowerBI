@@ -1,0 +1,124 @@
+table Fact_TMDB_Enriquecido
+	lineageTag: 4b7f8954-a1b5-449c-be09-bfa348d344cc
+
+	column show_id
+		dataType: string
+		lineageTag: 57e9bdac-20c1-4914-be72-8b866729b90c
+		summarizeBy: none
+		sourceColumn: show_id
+
+	column tmdb_id
+		dataType: int64
+		formatString: 0
+		lineageTag: af71291e-c5b9-4932-a669-be9ded12e102
+		summarizeBy: none
+		sourceColumn: tmdb_id
+
+	column title
+		dataType: string
+		lineageTag: cde689fc-ce11-47d7-b857-5ce52b327c6b
+		summarizeBy: none
+		sourceColumn: title
+
+	column type
+		dataType: string
+		lineageTag: 5bcff293-5ab7-4dd1-b337-0f5bfd9a95b2
+		summarizeBy: none
+		sourceColumn: type
+
+	column release_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e6fe28d-63c9-4e15-9d35-023a6ae9ca3d
+		summarizeBy: none
+		sourceColumn: release_year
+
+	column poster_url
+		dataType: string
+		lineageTag: 783a42c6-a5b9-4698-a03f-d4caa5bdf86a
+		summarizeBy: none
+		sourceColumn: poster_url
+
+	column backdrop_url
+		dataType: string
+		lineageTag: 48106181-9f98-458d-a4b8-eab8ef5924b3
+		summarizeBy: none
+		sourceColumn: backdrop_url
+
+	column budget_usd
+		dataType: int64
+		formatString: $#,##0
+		lineageTag: 7c45c80c-d0af-4ef6-a5dc-5ed7d604fd58
+		summarizeBy: none
+		sourceColumn: budget_usd
+
+	column revenue_usd
+		dataType: int64
+		formatString: $#,##0
+		lineageTag: ea156149-a936-4b8b-893b-89225dd6ced5
+		summarizeBy: none
+		sourceColumn: revenue_usd
+
+	column profit_usd
+		dataType: int64
+		formatString: $#,##0
+		lineageTag: e038339e-b398-4276-9974-6ad1b9425412
+		summarizeBy: none
+		sourceColumn: profit_usd
+
+	column roi_ratio
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 31f6a185-48ff-4ed0-badc-9166913c79ee
+		summarizeBy: none
+		sourceColumn: roi_ratio
+
+	column tmdb_rating
+		dataType: double
+		formatString: 0.0
+		lineageTag: bc95ff58-2bb6-4190-ae53-3726648b7154
+		summarizeBy: none
+		sourceColumn: tmdb_rating
+
+	column tmdb_votes
+		dataType: int64
+		formatString: #,##0
+		lineageTag: cd5b94ed-df07-424f-a0ca-87449a5602fb
+		summarizeBy: none
+		sourceColumn: tmdb_votes
+
+	column popularity
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 19176bc9-2da7-4ddb-b095-1bb8d42b1a07
+		summarizeBy: none
+		sourceColumn: popularity
+
+	column original_language
+		dataType: string
+		lineageTag: be27f53e-5a3d-40ab-96ea-e4d2e114d61a
+		summarizeBy: none
+		sourceColumn: original_language
+
+	column production_company
+		dataType: string
+		lineageTag: 169c61f5-bf55-4d6c-92c0-874f604e7abf
+		summarizeBy: none
+		sourceColumn: production_company
+
+	column tagline
+		dataType: string
+		lineageTag: a7299911-250c-4a4b-8563-ded0cf0107f4
+		summarizeBy: none
+		sourceColumn: tagline
+
+	partition Fact_TMDB_Enriquecido = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\Fact_TMDB_Enriquecido.csv"), [Delimiter=",", Columns=17, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"show_id", type text}, {"tmdb_id", Int64.Type}, {"title", type text}, {"type", type text}, {"release_year", Int64.Type}, {"poster_url", type text}, {"backdrop_url", type text}, {"budget_usd", Int64.Type}, {"revenue_usd", Int64.Type}, {"profit_usd", Int64.Type}, {"roi_ratio", type number}, {"tmdb_rating", type number}, {"tmdb_votes", Int64.Type}, {"popularity", type number}, {"original_language", type text}, {"production_company", type text}, {"tagline", type text}}, "en-US")
+				in
+				    Tipos
+

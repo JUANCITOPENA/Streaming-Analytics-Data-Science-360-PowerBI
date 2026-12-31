@@ -1,0 +1,226 @@
+table Fact_Titulos
+	lineageTag: 5fbd1017-f2a2-4852-a033-dfcbd260f2cd
+
+	column show_id
+		dataType: string
+		lineageTag: eb6238f0-9f28-464a-a22a-25ab9439b11f
+		summarizeBy: none
+		sourceColumn: show_id
+
+	column type
+		dataType: string
+		lineageTag: a66e9e9e-07f7-436f-94c2-7a4a8bc78fb4
+		summarizeBy: none
+		sourceColumn: type
+
+	column title
+		dataType: string
+		lineageTag: f283cc3a-984d-419b-b9d0-c14c643990b5
+		summarizeBy: none
+		sourceColumn: title
+
+	column release_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c504ca2-a918-405a-8715-56e41b79be04
+		summarizeBy: none
+		sourceColumn: release_year
+
+	column date_added
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f1b9c8d8-b1d7-4dfc-b8a1-ce1dbb738e43
+		summarizeBy: none
+		sourceColumn: date_added
+
+	column year_added
+		dataType: int64
+		formatString: 0
+		lineageTag: c6a64c62-e40f-4335-86b4-47e842ef97cc
+		summarizeBy: none
+		sourceColumn: year_added
+
+	column month_added
+		dataType: int64
+		formatString: 0
+		lineageTag: ca0f5d6a-5471-487b-8fdc-0b5a9d92dc09
+		summarizeBy: none
+		sourceColumn: month_added
+
+	column acquisition_lag_years
+		dataType: int64
+		formatString: 0
+		lineageTag: 6590687b-4ec1-459b-bb63-0e1ca20949db
+		summarizeBy: none
+		sourceColumn: acquisition_lag_years
+
+	column is_same_year_release
+		dataType: boolean
+		lineageTag: 1f237c28-1e0b-4301-aeb7-82275f23fb97
+		summarizeBy: none
+		sourceColumn: is_same_year_release
+
+	column rating
+		dataType: string
+		lineageTag: 5c214cf6-10c0-42a3-a8eb-c9c9132710d8
+		summarizeBy: none
+		sourceColumn: rating
+
+	column audience_segment
+		dataType: string
+		lineageTag: 94d5f99e-0217-4aa7-bf15-fc6e3b08848f
+		summarizeBy: none
+		sourceColumn: audience_segment
+
+	column duration_raw
+		dataType: string
+		lineageTag: ec500afa-e8aa-453a-b771-5413ec471097
+		summarizeBy: none
+		sourceColumn: duration_raw
+
+	column duration_minutes
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 4f86ae59-9dc9-4db0-b81e-f6f331b488f4
+		summarizeBy: none
+		sourceColumn: duration_minutes
+
+	column seasons_count
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: bb829afb-c8bf-46fa-9ed3-fd1e0e7136bf
+		summarizeBy: none
+		sourceColumn: seasons_count
+
+	column primary_country
+		dataType: string
+		lineageTag: d0b3f48e-5e50-4d15-8655-7c2a3fb37ea6
+		summarizeBy: none
+		sourceColumn: primary_country
+
+	column primary_genre
+		dataType: string
+		lineageTag: 48076101-8a76-4ad1-a0c5-603241a59907
+		summarizeBy: none
+		sourceColumn: primary_genre
+
+	column genre_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b25dfc4-2a35-4da4-be8f-267b8bfb0138
+		summarizeBy: none
+		sourceColumn: genre_count
+
+	column country_count
+		dataType: int64
+		formatString: 0
+		lineageTag: bfcdd813-1da2-4696-b4fb-d8a34fd6ac00
+		summarizeBy: none
+		sourceColumn: country_count
+
+	column director_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 756c8afd-c27d-4865-a316-1b4272e5eae8
+		summarizeBy: none
+		sourceColumn: director_count
+
+	column cast_count
+		dataType: int64
+		formatString: 0
+		lineageTag: d9332f71-2543-47e5-a03b-2729d959575a
+		summarizeBy: none
+		sourceColumn: cast_count
+
+	column cluster_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2575a1fe-ada5-48cc-914f-0acc6dc1b45d
+		summarizeBy: none
+		sourceColumn: cluster_id
+
+	column cluster_name
+		dataType: string
+		lineageTag: 676feef0-da15-49db-9bff-31c2fedfac28
+		summarizeBy: none
+		sourceColumn: cluster_name
+
+	column svd_x
+		dataType: double
+		formatString: 0.0000
+		lineageTag: e0b9d558-f1ff-4e7d-b57e-b89d2a70c28c
+		summarizeBy: none
+		sourceColumn: svd_x
+
+	column svd_y
+		dataType: double
+		formatString: 0.0000
+		lineageTag: e2878956-ee71-4eff-bf57-138d6045606b
+		summarizeBy: none
+		sourceColumn: svd_y
+
+	column sentiment_polarity
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8419cc5e-965e-40e1-9f06-ec774e331172
+		summarizeBy: none
+		sourceColumn: sentiment_polarity
+
+	column tone_label
+		dataType: string
+		lineageTag: 4d990065-3edf-4550-adbe-68dd1f92c666
+		summarizeBy: none
+		sourceColumn: tone_label
+
+	column description
+		dataType: string
+		lineageTag: 6be2c271-77ea-48ab-b2ec-a9efd7358dab
+		summarizeBy: none
+		sourceColumn: description
+
+	column tiene_tmdb
+		dataType: string
+		lineageTag: 75a31fc4-a35b-4564-8d0a-824d21e0800a
+		summarizeBy: none
+		sourceColumn: tiene_tmdb
+
+	column tiene_taquilla
+		dataType: string
+		lineageTag: 70a58b78-c0c8-4888-89f5-3e7ac7fe27fa
+		summarizeBy: none
+		sourceColumn: tiene_taquilla
+
+	column es_navidad
+		dataType: string
+		lineageTag: 53cf509e-8ab3-4e45-91ed-be6ab3075d84
+		summarizeBy: none
+		sourceColumn: es_navidad
+
+	column es_terror
+		dataType: string
+		lineageTag: 8987504a-689d-48fc-a22b-16d75db8fb06
+		summarizeBy: none
+		sourceColumn: es_terror
+
+	column es_ia_tech
+		dataType: string
+		lineageTag: da459281-f2b5-40da-9d20-5ad6e5bbe9eb
+		summarizeBy: none
+		sourceColumn: es_ia_tech
+
+	column es_animada_ninos
+		dataType: string
+		lineageTag: bbaecf46-4931-4c0e-ba60-cef898fdc887
+		summarizeBy: none
+		sourceColumn: es_animada_ninos
+
+	partition Fact_Titulos = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\Fact_Titulos.csv"), [Delimiter=",", Columns=33, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"show_id", type text}, {"type", type text}, {"title", type text}, {"release_year", Int64.Type}, {"date_added", type date}, {"year_added", Int64.Type}, {"month_added", Int64.Type}, {"acquisition_lag_years", Int64.Type}, {"is_same_year_release", type logical}, {"rating", type text}, {"audience_segment", type text}, {"duration_raw", type text}, {"duration_minutes", type number}, {"seasons_count", type number}, {"primary_country", type text}, {"primary_genre", type text}, {"genre_count", Int64.Type}, {"country_count", Int64.Type}, {"director_count", Int64.Type}, {"cast_count", Int64.Type}, {"cluster_id", Int64.Type}, {"cluster_name", type text}, {"svd_x", type number}, {"svd_y", type number}, {"sentiment_polarity", type number}, {"tone_label", type text}, {"description", type text}, {"tiene_tmdb", type text}, {"tiene_taquilla", type text}, {"es_navidad", type text}, {"es_terror", type text}, {"es_ia_tech", type text}, {"es_animada_ninos", type text}}, "en-US")
+				in
+				    Tipos
+

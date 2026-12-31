@@ -1,0 +1,25 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-DO
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Fact_Titulos
+ref table Dim_Calendario
+ref table Dim_Clusters
+ref table Bridge_Genero
+ref table Bridge_Pais
+ref table Bridge_Director
+ref table Bridge_Elenco
+ref table Fact_Recomendaciones
+ref table _Medidas
+ref table Fact_TMDB_Enriquecido
+ref table Dim_Talento_TMDB
+ref table Dim_Perfiles
+
+ref cultureInfo es-ES
+

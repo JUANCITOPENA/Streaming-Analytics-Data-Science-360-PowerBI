@@ -1,0 +1,39 @@
+table Dim_Clusters
+	lineageTag: 4495fe7c-4ca2-4aa3-9d7d-8695a4430d1b
+
+	column cluster_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e4015a63-d76a-4eca-9eb7-73010b2f66f2
+		summarizeBy: none
+		sourceColumn: cluster_id
+
+	column cluster_name
+		dataType: string
+		lineageTag: da4192db-3074-4077-813f-92260ce8f57e
+		summarizeBy: none
+		sourceColumn: cluster_name
+
+	column top_keywords
+		dataType: string
+		lineageTag: b1874ed2-c4a6-4630-b4d9-e496e5699ffb
+		summarizeBy: none
+		sourceColumn: top_keywords
+
+	column titles_count
+		dataType: int64
+		formatString: #,##0
+		lineageTag: d1f492f4-c6ef-4f9e-b8da-b2e77e550fe3
+		summarizeBy: none
+		sourceColumn: titles_count
+
+	partition Dim_Clusters = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\Dim_Clusters.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"cluster_id", Int64.Type}, {"cluster_name", type text}, {"top_keywords", type text}, {"titles_count", Int64.Type}}, "en-US")
+				in
+				    Tipos
+

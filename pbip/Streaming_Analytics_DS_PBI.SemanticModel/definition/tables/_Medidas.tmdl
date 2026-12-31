@@ -1,0 +1,1171 @@
+table _Medidas
+	lineageTag: 5c49453f-36db-493c-b064-0f7980907209
+
+	measure 'Total Títulos' = COALESCE(DISTINCTCOUNT(Fact_Titulos[show_id]), 0)
+		formatString: #,##0
+		displayFolder: 01. KPIs Catálogo
+		lineageTag: 81943cc3-1690-4d0c-9be0-669c10bc3cc2
+
+	measure 'Total Películas' = COALESCE(CALCULATE(DISTINCTCOUNT(Fact_Titulos[show_id]), Fact_Titulos[type] = "Movie"), 0)
+		formatString: #,##0
+		displayFolder: 01. KPIs Catálogo
+		lineageTag: c2411d8c-eea5-44ed-a1ee-0652eb44d8c4
+
+	measure 'Total Series' = COALESCE(CALCULATE(DISTINCTCOUNT(Fact_Titulos[show_id]), Fact_Titulos[type] = "TV Show"), 0)
+		formatString: #,##0
+		displayFolder: 01. KPIs Catálogo
+		lineageTag: aefa60f5-4c0a-44ec-ad77-b033ebf29904
+
+	measure '% Películas' = COALESCE(DIVIDE([Total Películas], [Total Títulos], 0), 0)
+		formatString: 0.0%
+		displayFolder: 01. KPIs Catálogo
+		lineageTag: 00c1243b-b044-4a4d-9d2c-6446f6025953
+
+	measure '% Series' = COALESCE(DIVIDE([Total Series], [Total Títulos], 0), 0)
+		formatString: 0.0%
+		displayFolder: 01. KPIs Catálogo
+		lineageTag: ee640f12-f0b1-4b25-b52c-46fef22bb31f
+
+	measure 'Duración Promedio Min' = COALESCE(AVERAGE(Fact_Titulos[duration_minutes]), 0)
+		formatString: #,##0.0
+		displayFolder: 02. Contenido y Adquisición
+		lineageTag: d6dee75a-cc81-4b48-96a2-4a4c209c2ed7
+
+	measure 'Temporadas Promedio' = COALESCE(AVERAGE(Fact_Titulos[seasons_count]), 0)
+		formatString: 0.00
+		displayFolder: 02. Contenido y Adquisición
+		lineageTag: 18db967b-7c0f-4979-b89d-55fce5383066
+
+	measure 'Lag Adquisición Promedio' = COALESCE(AVERAGE(Fact_Titulos[acquisition_lag_years]), 0)
+		formatString: 0.00
+		displayFolder: 02. Contenido y Adquisición
+		lineageTag: 5aa200f9-5788-43a5-a934-b0e298406acf
+
+	measure '% Estrenos Mismo Año' = COALESCE(DIVIDE(CALCULATE(DISTINCTCOUNT(Fact_Titulos[show_id]), Fact_Titulos[is_same_year_release] = TRUE()), [Total Títulos], 0), 0)
+		formatString: 0.0%
+		displayFolder: 02. Contenido y Adquisición
+		lineageTag: 35742a89-9a39-4df5-8647-e3e9efec6f4d
+
+	measure 'Títulos Año Anterior' = COALESCE(CALCULATE([Total Títulos], SAMEPERIODLASTYEAR(Dim_Calendario[date])), 0)
+		formatString: #,##0
+		displayFolder: 02. Contenido y Adquisición
+		lineageTag: 3e87fadb-f15b-47d2-ab95-74e35bd61a50
+
+	measure 'Crecimiento YoY %' =
+			VAR Actual = [Total Títulos]
+			VAR Anterior = [Títulos Año Anterior]
+			RETURN COALESCE(DIVIDE(Actual - Anterior, Anterior, 0), 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Contenido y Adquisición
+		lineageTag: 68902d16-24bc-4de1-ae05-03b316e42b79
+
+	measure 'Países Activos' = COALESCE(DISTINCTCOUNT(Bridge_Pais[country]), 0)
+		formatString: #,##0
+		displayFolder: 01. KPIs Catálogo
+		lineageTag: 6e316a8b-7646-4000-ac14-b985a8cf7073
+
+	measure 'Similitud Top1 Promedio' = COALESCE(CALCULATE(AVERAGE(Fact_Recomendaciones[similarity_score]), Fact_Recomendaciones[rec_rank] = 1), 0)
+		formatString: 0.0%
+		displayFolder: 03. Ciencia de Datos ML
+		lineageTag: 852b6326-0a34-491e-9445-399894fbcc20
+
+	measure 'SVD X Promedio' = COALESCE(AVERAGE(Fact_Titulos[svd_x]), 0)
+		formatString: 0.000
+		displayFolder: 03. Ciencia de Datos ML
+		lineageTag: 3830d801-6ffc-41a4-87f3-2d227e68c345
+
+	measure 'SVD Y Promedio' = COALESCE(AVERAGE(Fact_Titulos[svd_y]), 0)
+		formatString: 0.000
+		displayFolder: 03. Ciencia de Datos ML
+		lineageTag: 8993b0f7-5297-4025-93c3-2a0dd67db9c9
+
+	measure HTML_Header_Ejecutivo =
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:linear-gradient(90deg,#0B0F19 0%,#141B2D 65%,#2A0B10 100%);border-bottom:2px solid #E50914;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-family:Segoe UI,sans-serif;color:#F8FAFC;'>" &
+			"<div><div style='font-size:17px;font-weight:800;letter-spacing:0.5px;'>STREAMING ANALYTICS & DATA SCIENCE 360 · TMDb PRO</div>" &
+			"<div style='font-size:10.5px;color:#E2E8F0;'>Catálogo Netflix (8,807 Títulos) · Finanzas TMDb ($4.0B Taquilla) · Clustering NLP · Elenco & Portadas HD</div></div>" &
+			"<div style='display:flex;align-items:center;gap:10px;'>" &
+			"<span style='background:#1F2937;border:1px solid #374151;padding:4px 12px;border-radius:20px;font-size:11px;color:#38BDF8;font-weight:600;'>Ing. Juancito Peña</span>" &
+			"<img src='https://avatars.githubusercontent.com/u/38921558?v=4' style='width:34px;height:34px;border-radius:50%;border:2px solid #E50914;object-fit:cover;' title='Ing. Juancito Peña'/></div></div>"
+		displayFolder: 04. Visuales HTML
+		lineageTag: dc546ebe-f8d5-4009-a014-1887e28223ae
+
+	measure HTML_KPI_Board_1x5 =
+			VAR vTotal = FORMAT([Total Títulos], "#,##0")
+			VAR vMovies = FORMAT([Total Películas], "#,##0")
+			VAR vShows = FORMAT([Total Series], "#,##0")
+			VAR vPctM = FORMAT([% Películas], "0.0%")
+			VAR vDur = FORMAT([Duración Promedio Min], "#,##0.0") & " min"
+			VAR vLag = FORMAT([Lag Adquisición Promedio], "0.0") & " años"
+			VAR vMatch = FORMAT([Similitud Top1 Promedio], "0.0%")
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:6px 4px;font-family:Segoe UI,sans-serif;background:transparent;'>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:3px solid #E50914;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;'><div style='font-size:11px;color:#E2E8F0;text-transform:uppercase;font-weight:700;'>Catálogo Total</div><div style='font-size:26px;font-weight:800;color:#F8FAFC;'>" & vTotal & "</div><div style='font-size:11px;color:#10B981;'>100% Auditado · Kimball</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:3px solid #38BDF8;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;'><div style='font-size:11px;color:#E2E8F0;text-transform:uppercase;font-weight:700;'>Mix Películas / Series</div><div style='font-size:22px;font-weight:800;color:#F8FAFC;'>" & vMovies & " / " & vShows & "</div><div style='font-size:11px;color:#38BDF8;'>" & vPctM & " Películas</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:3px solid #F59E0B;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;'><div style='font-size:11px;color:#E2E8F0;text-transform:uppercase;font-weight:700;'>Duración Media Cine</div><div style='font-size:26px;font-weight:800;color:#F8FAFC;'>" & vDur & "</div><div style='font-size:11px;color:#F59E0B;'>Series: " & FORMAT([Temporadas Promedio], "0.0") & " temp.</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:3px solid #A855F7;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;'><div style='font-size:11px;color:#E2E8F0;text-transform:uppercase;font-weight:700;'>Lag de Adquisición</div><div style='font-size:26px;font-weight:800;color:#F8FAFC;'>" & vLag & "</div><div style='font-size:11px;color:#C084FC;'>Estrenos mismo año: " & FORMAT([% Estrenos Mismo Año], "0.0%") & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:3px solid #10B981;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;'><div style='font-size:11px;color:#E2E8F0;text-transform:uppercase;font-weight:700;'>Match NLP Top-1</div><div style='font-size:26px;font-weight:800;color:#10B981;'>" & vMatch & "</div><div style='font-size:11px;color:#E2E8F0;'>TF-IDF Cosine Similarity</div></div>" &
+			"</div>"
+		displayFolder: 04. Visuales HTML
+		lineageTag: 369fe9e0-4a54-4774-a9a7-4da50bc0fd00
+
+	measure HTML_Recomendador_Interactivo =
+			VAR TargetShowId =
+			    IF(
+			        HASONEVALUE(Fact_Titulos[show_id]),
+			        SELECTEDVALUE(Fact_Titulos[show_id]),
+			        COALESCE(
+			            MAXX(
+			                TOPN(
+			                    1,
+			                    FILTER(Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[poster_url] <> ""),
+			                    Fact_TMDB_Enriquecido[tmdb_rating], DESC,
+			                    Fact_TMDB_Enriquecido[tmdb_votes], DESC,
+			                    Fact_TMDB_Enriquecido[tmdb_id], ASC
+			                ),
+			                Fact_TMDB_Enriquecido[show_id]
+			            ),
+			            MAXX(TOPN(1, Fact_Titulos, Fact_Titulos[release_year], DESC, Fact_Titulos[show_id], ASC), Fact_Titulos[show_id])
+			        )
+			    )
+			VAR SelTitle = COALESCE(LOOKUPVALUE(Fact_Titulos[title], Fact_Titulos[show_id], TargetShowId), "Sin título")
+			VAR SelType = COALESCE(LOOKUPVALUE(Fact_Titulos[type], Fact_Titulos[show_id], TargetShowId), "Movie")
+			VAR SelYear = FORMAT(COALESCE(LOOKUPVALUE(Fact_Titulos[release_year], Fact_Titulos[show_id], TargetShowId), 0), "0")
+			VAR SelRating = COALESCE(LOOKUPVALUE(Fact_Titulos[rating], Fact_Titulos[show_id], TargetShowId), "NR")
+			VAR SelDur = COALESCE(LOOKUPVALUE(Fact_Titulos[duration_raw], Fact_Titulos[show_id], TargetShowId), "-")
+			VAR SelLag = FORMAT(COALESCE(LOOKUPVALUE(Fact_Titulos[acquisition_lag_years], Fact_Titulos[show_id], TargetShowId), 0), "0") & " años"
+			VAR SelTone = COALESCE(LOOKUPVALUE(Fact_Titulos[tone_label], Fact_Titulos[show_id], TargetShowId), "NLP")
+			VAR SelCluster = COALESCE(LOOKUPVALUE(Fact_Titulos[cluster_name], Fact_Titulos[show_id], TargetShowId), "NLP Cluster")
+			VAR SelDesc = COALESCE(LOOKUPVALUE(Fact_Titulos[description], Fact_Titulos[show_id], TargetShowId), "")
+			VAR SelPoster = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[poster_url], Fact_TMDB_Enriquecido[show_id], TargetShowId), "")
+			VAR TmdbRatVal = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[tmdb_rating], Fact_TMDB_Enriquecido[show_id], TargetShowId), 0)
+			VAR SelTmdbRat = IF(TmdbRatVal > 0, "★ " & FORMAT(TmdbRatVal, "0.0"), "N/D")
+			VAR SelDir = COALESCE(CONCATENATEX(TOPN(2, FILTER(ALL(Bridge_Director), Bridge_Director[show_id] = TargetShowId), Bridge_Director[director], ASC), Bridge_Director[director], ", "), "No especificado")
+			VAR SelCast = COALESCE(CONCATENATEX(TOPN(4, FILTER(ALL(Bridge_Elenco), Bridge_Elenco[show_id] = TargetShowId), Bridge_Elenco[actor], ASC), Bridge_Elenco[actor], ", "), "No especificado")
+			VAR MiniCastPhotos =
+			    CONCATENATEX(
+			        TOPN(4, FILTER(ALL(Dim_Talento_TMDB), Dim_Talento_TMDB[show_id] = TargetShowId && Dim_Talento_TMDB[profile_url] <> ""), Dim_Talento_TMDB[billing_order], ASC, Dim_Talento_TMDB[person_id], ASC),
+			        "<div style='display:flex;align-items:center;gap:5px;background:#0F172A;border:1px solid #1E293B;border-radius:16px;padding:2px 8px 2px 2px;'>" &
+			        "<img src='" & Dim_Talento_TMDB[profile_url] & "' style='width:24px;height:24px;border-radius:50%;object-fit:cover;border:1px solid #38BDF8;'/>" &
+			        "<span style='font-size:10px;color:#E2E8F0;white-space:nowrap;'>" & Dim_Talento_TMDB[person_name] & "</span></div>",
+			        "",
+			        Dim_Talento_TMDB[billing_order], ASC
+			    )
+			VAR PosterBox =
+			    IF(
+			        SelPoster <> "",
+			        "<img src='" & SelPoster & "' style='width:128px;height:186px;border-radius:10px;object-fit:cover;border:2px solid #E50914;box-shadow:0 8px 20px rgba(0,0,0,0.65);flex-shrink:0;'/>",
+			        "<div style='width:128px;height:186px;border-radius:10px;background:linear-gradient(160deg,#1F2937 0%,#0F172A 100%);border:2px solid #E50914;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;flex-shrink:0;'><div style='font-size:10px;color:#E50914;font-weight:800;letter-spacing:1px;'>" & SelType & "</div><div style='font-size:13px;font-weight:800;color:#F8FAFC;margin:6px 0;line-height:1.2;'>" & SelTitle & "</div><div style='font-size:10px;color:#38BDF8;'>" & SelYear & " · " & SelRating & "</div></div>"
+			    )
+			VAR RecRows =
+			    CONCATENATEX(
+			        TOPN(5, FILTER(ALL(Fact_Recomendaciones), Fact_Recomendaciones[show_id] = TargetShowId), Fact_Recomendaciones[rec_rank], ASC),
+			        VAR Pct = INT(ROUND(Fact_Recomendaciones[similarity_score] * 100, 0))
+			        VAR RecImg = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[poster_url], Fact_TMDB_Enriquecido[show_id], Fact_Recomendaciones[rec_show_id]), "")
+			        RETURN
+			        "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:7px 10px;margin-bottom:6px;display:flex;gap:10px;align-items:center;'>" &
+			        IF(RecImg <> "", "<img src='" & RecImg & "' style='width:30px;height:44px;border-radius:4px;object-fit:cover;flex-shrink:0;'/>", "") &
+			        "<div style='flex:1;min-width:0;'><div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;'>" &
+			        "<span style='font-weight:700;font-size:12px;color:#F8FAFC;'>#" & Fact_Recomendaciones[rec_rank] & " " & Fact_Recomendaciones[rec_title] & "</span>" &
+			        "<span style='background:#064E3B;color:#34D399;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:700;'>" & Pct & "% Match</span></div>" &
+			        "<div style='font-size:10px;color:#E2E8F0;margin-bottom:4px;'>" & Fact_Recomendaciones[rec_type] & " · " & Fact_Recomendaciones[rec_release_year] & " · " & Fact_Recomendaciones[rec_rating] & " · " & Fact_Recomendaciones[rec_primary_genre] & "</div>" &
+			        "<div style='width:100%;height:5px;background:#1E293B;border-radius:4px;overflow:hidden;'><div style='width:" & Pct & "%;height:100%;background:linear-gradient(90deg,#E50914,#F59E0B);'></div></div></div></div>",
+			        "",
+			        Fact_Recomendaciones[rec_rank], ASC
+			    )
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#111827;border:1px solid #1F2937;border-radius:12px;padding:10px 14px;font-family:Segoe UI,sans-serif;color:#F8FAFC;display:flex;flex-direction:column;gap:8px;overflow:hidden;'>" &
+			"<div style='display:flex;gap:16px;border-bottom:1px solid #1F2937;padding-bottom:10px;'>" &
+			PosterBox &
+			"<div style='flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;'>" &
+			"<div><div style='display:flex;gap:6px;align-items:center;margin-bottom:3px;'><span style='background:#E50914;color:#FFF;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:800;'>" & SelType & "</span><span style='background:#1E293B;color:#38BDF8;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;'>" & SelYear & "</span><span style='background:#1E293B;color:#F59E0B;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;'>" & SelRating & "</span><span style='font-size:10px;color:#E2E8F0;'>" & SelCluster & "</span></div>" &
+			"<div style='font-size:20px;font-weight:800;line-height:1.15;margin:2px 0;'>" & SelTitle & "</div>" &
+			"<div style='font-size:11px;color:#CBD5E1;line-height:1.3;margin-top:3px;'>" & SelDesc & "</div></div>" &
+			"<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0;'>" &
+			"<div style='background:#0F172A;border:1px solid #1E293B;border-radius:6px;padding:5px 8px;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>Duración</div><div style='font-size:13px;font-weight:800;color:#F8FAFC;'>" & SelDur & "</div></div>" &
+			"<div style='background:#0F172A;border:1px solid #1E293B;border-radius:6px;padding:5px 8px;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>Lag Adq.</div><div style='font-size:13px;font-weight:800;color:#A855F7;'>" & SelLag & "</div></div>" &
+			"<div style='background:#0F172A;border:1px solid #1E293B;border-radius:6px;padding:5px 8px;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>Tono NLP</div><div style='font-size:12px;font-weight:800;color:#38BDF8;'>" & SelTone & "</div></div>" &
+			"<div style='background:#0F172A;border:1px solid #1E293B;border-radius:6px;padding:5px 8px;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>TMDb</div><div style='font-size:13px;font-weight:800;color:#F59E0B;'>" & SelTmdbRat & "</div></div></div>" &
+			IF(MiniCastPhotos <> "", "<div style='display:flex;flex-wrap:wrap;gap:6px;'>" & MiniCastPhotos & "</div>", "<div style='font-size:10px;color:#E2E8F0;'><strong style='color:#F59E0B;'>Director:</strong> " & SelDir & " &nbsp;|&nbsp; <strong style='color:#38BDF8;'>Elenco:</strong> " & SelCast & "</div>") &
+			"</div></div>" &
+			"<div style='flex:1;overflow:hidden;'><div style='font-size:10px;color:#10B981;font-weight:800;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:4px;'>TOP 5 RECOMENDACIONES SEMÁNTICAS (IA)</div>" & RecRows & "</div></div>"
+		displayFolder: 04. Visuales HTML
+		lineageTag: 30b61a0e-8ffb-4c89-9e2d-cae6b2e10e5b
+
+	measure HTML_Cluster_Insights =
+			VAR RowsHtml =
+			    CONCATENATEX(
+			        TOPN(8, Dim_Clusters, Dim_Clusters[titles_count], DESC, Dim_Clusters[cluster_id], ASC),
+			        "<div style='display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid #1E293B;'>" &
+			        "<div><div style='font-size:12px;font-weight:700;color:#F8FAFC;'>" & Dim_Clusters[cluster_name] & "</div>" &
+			        "<div style='font-size:10px;color:#E2E8F0;'>" & Dim_Clusters[top_keywords] & "</div></div>" &
+			        "<span style='background:#1E293B;color:#38BDF8;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700;'>" & FORMAT(Dim_Clusters[titles_count], "#,##0") & "</span></div>",
+			        "",
+			        Dim_Clusters[titles_count], DESC
+			    )
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#111827;border:1px solid #1F2937;border-radius:12px;padding:14px;font-family:Segoe UI,sans-serif;display:flex;flex-direction:column;overflow-y:auto;'>" &
+			"<div style='font-size:13px;font-weight:800;color:#F8FAFC;margin-bottom:8px;border-left:3px solid #E50914;padding-left:8px;'>CLUSTERS TEMÁTICOS NLP (K-MEANS · 8 SEGMENTOS)</div>" &
+			"<div style='flex:1;overflow-y:auto;'>" & RowsHtml & "</div></div>"
+		displayFolder: 04. Visuales HTML
+		lineageTag: 92ef2b42-c681-4bb6-987c-b1a9ea9ee99c
+
+	measure 'Presupuesto Total USD' = COALESCE(SUM(Fact_TMDB_Enriquecido[budget_usd]), 0)
+		formatString: $#,##0
+		displayFolder: 05. Finanzas TMDb
+		lineageTag: 9770edf6-2e52-4127-824c-c335a634e442
+
+	measure 'Taquilla Total USD' = COALESCE(SUM(Fact_TMDB_Enriquecido[revenue_usd]), 0)
+		formatString: $#,##0
+		displayFolder: 05. Finanzas TMDb
+		lineageTag: 09dd0fe7-17f4-458a-b0f4-8af88e06dabd
+
+	measure 'Utilidad Neta USD' = COALESCE(SUM(Fact_TMDB_Enriquecido[profit_usd]), 0)
+		formatString: $#,##0
+		displayFolder: 05. Finanzas TMDb
+		lineageTag: c8c13a54-9434-4c9f-8dfb-f0d0e011bf8e
+
+	measure 'ROI Promedio %' = COALESCE(DIVIDE([Utilidad Neta USD], [Presupuesto Total USD], 0), 0)
+		formatString: 0.0%
+		displayFolder: 05. Finanzas TMDb
+		lineageTag: c94932df-92c0-4f8d-95e8-4e6b6759a511
+
+	measure 'Rating TMDb Promedio' = COALESCE(CALCULATE(AVERAGE(Fact_TMDB_Enriquecido[tmdb_rating]), Fact_TMDB_Enriquecido[tmdb_rating] > 0), 0)
+		formatString: 0.00
+		displayFolder: 05. Finanzas TMDb
+		lineageTag: e07b310d-9dfe-4d56-b88f-26807afbe63a
+
+	measure HTML_Sidebar_Brand =
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#0D1321;border-right:1px solid #1F2937;border-bottom:2px solid #E50914;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Segoe UI,sans-serif;color:#F8FAFC;'>" &
+			"<div style='width:8px;height:26px;background:#E50914;border-radius:3px;'></div>" &
+			"<div><div style='font-size:13px;font-weight:900;letter-spacing:0.8px;line-height:1;'>STREAMING</div><div style='font-size:9px;color:#38BDF8;font-weight:700;letter-spacing:1.2px;'>DATA SCIENCE</div></div></div>"
+		displayFolder: 04. Visuales HTML
+		lineageTag: 1f65bd22-9b71-4e9c-bccb-c3066a0c5c59
+
+	measure HTML_KPI_Finanzas_1x4 =
+			VAR vBud = "$" & FORMAT([Presupuesto Total USD] / 1000000, "#,##0.0") & "M"
+			VAR vRev = "$" & FORMAT([Taquilla Total USD] / 1000000, "#,##0.0") & "M"
+			VAR vProf = "$" & FORMAT([Utilidad Neta USD] / 1000000, "#,##0.0") & "M"
+			VAR vRoi = FORMAT([ROI Promedio %], "0.0%")
+			VAR vRat = FORMAT([Rating TMDb Promedio], "0.00") & " / 10"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:6px 4px;font-family:Segoe UI,sans-serif;background:transparent;'>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:3px solid #F59E0B;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;'><div style='font-size:11px;color:#E2E8F0;text-transform:uppercase;font-weight:700;'>Presupuesto Total (TMDb)</div><div style='font-size:26px;font-weight:800;color:#F8FAFC;'>" & vBud & "</div><div style='font-size:11px;color:#F59E0B;'>Inversión de Producción USD</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:3px solid #10B981;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;'><div style='font-size:11px;color:#E2E8F0;text-transform:uppercase;font-weight:700;'>Taquilla Global (Revenue)</div><div style='font-size:26px;font-weight:800;color:#10B981;'>" & vRev & "</div><div style='font-size:11px;color:#E2E8F0;'>Recaudación Box Office USD</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:3px solid #38BDF8;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;'><div style='font-size:11px;color:#E2E8F0;text-transform:uppercase;font-weight:700;'>Utilidad Neta & ROI</div><div style='font-size:26px;font-weight:800;color:#38BDF8;'>" & vProf & "</div><div style='font-size:11px;color:#34D399;'>ROI Agregado: " & vRoi & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:3px solid #E50914;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;'><div style='font-size:11px;color:#E2E8F0;text-transform:uppercase;font-weight:700;'>Rating Promedio TMDb</div><div style='font-size:26px;font-weight:800;color:#F8FAFC;'>" & vRat & "</div><div style='font-size:11px;color:#E50914;'>Calificación Audiencia Global</div></div>" &
+			"</div>"
+		displayFolder: 04. Visuales HTML
+		lineageTag: 651679ef-c5aa-40b7-a3e7-bb44b1769232
+
+	measure HTML_Top_Taquilla_Posters =
+			VAR Cards =
+			    CONCATENATEX(
+			        TOPN(6, FILTER(Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[revenue_usd] > 0 && Fact_TMDB_Enriquecido[poster_url] <> ""), Fact_TMDB_Enriquecido[revenue_usd], DESC, Fact_TMDB_Enriquecido[tmdb_id], ASC),
+			        "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:10px;padding:8px;display:flex;gap:10px;align-items:center;'>" &
+			        "<img src='" & Fact_TMDB_Enriquecido[poster_url] & "' style='width:52px;height:76px;border-radius:6px;object-fit:cover;flex-shrink:0;'/>" &
+			        "<div style='min-width:0;flex:1;'>" &
+			        "<div style='font-size:12px;font-weight:800;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & Fact_TMDB_Enriquecido[title] & "</div>" &
+			        "<div style='font-size:10px;color:#E2E8F0;margin:2px 0;'>" & Fact_TMDB_Enriquecido[release_year] & " · " & Fact_TMDB_Enriquecido[production_company] & "</div>" &
+			        "<div style='font-size:11px;color:#10B981;font-weight:700;'>Taquilla: $" & FORMAT(Fact_TMDB_Enriquecido[revenue_usd] / 1000000, "#,##0.0") & "M</div>" &
+			        "<div style='font-size:10px;color:#F59E0B;'>Presup: $" & FORMAT(Fact_TMDB_Enriquecido[budget_usd] / 1000000, "#,##0.0") & "M · ★ " & FORMAT(Fact_TMDB_Enriquecido[tmdb_rating], "0.0") & "</div></div></div>",
+			        "",
+			        Fact_TMDB_Enriquecido[revenue_usd], DESC
+			    )
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#111827;border:1px solid #1F2937;border-radius:12px;padding:10px;font-family:Segoe UI,sans-serif;display:flex;flex-direction:column;overflow:hidden;'>" &
+			"<div style='font-size:11px;font-weight:800;color:#F8FAFC;margin-bottom:6px;border-left:3px solid #10B981;padding-left:8px;'>TOP 6 PELÍCULAS MÁS TAQUILLERAS (PORTADAS HD TMDb)</div>" &
+			"<div style='display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);gap:6px;flex:1;min-height:0;'>" & Cards & "</div></div>"
+		displayFolder: 04. Visuales HTML
+		lineageTag: c0ac578e-6224-48c6-a8c5-7b8d976035d8
+
+	measure HTML_Ficha_Elenco_Fotos =
+			VAR TargetShowId =
+			    IF(
+			        HASONEVALUE(Fact_TMDB_Enriquecido[show_id]),
+			        SELECTEDVALUE(Fact_TMDB_Enriquecido[show_id]),
+			        COALESCE(
+			            MAXX(
+			                TOPN(
+			                    1,
+			                    FILTER(Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[type] = "Movie" && Fact_TMDB_Enriquecido[budget_usd] > 0 && Fact_TMDB_Enriquecido[revenue_usd] > 0 && Fact_TMDB_Enriquecido[poster_url] <> ""),
+			                    Fact_TMDB_Enriquecido[tmdb_rating], DESC,
+			                    Fact_TMDB_Enriquecido[tmdb_votes], DESC,
+			                    Fact_TMDB_Enriquecido[tmdb_id], ASC
+			                ),
+			                Fact_TMDB_Enriquecido[show_id]
+			            ),
+			            MAXX(
+			                TOPN(
+			                    1,
+			                    FILTER(Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[poster_url] <> ""),
+			                    Fact_TMDB_Enriquecido[tmdb_rating], DESC,
+			                    Fact_TMDB_Enriquecido[tmdb_votes], DESC,
+			                    Fact_TMDB_Enriquecido[tmdb_id], ASC
+			                ),
+			                Fact_TMDB_Enriquecido[show_id]
+			            )
+			        )
+			    )
+			VAR TTitle = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[title], Fact_TMDB_Enriquecido[show_id], TargetShowId), "Sin título")
+			VAR TType = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[type], Fact_TMDB_Enriquecido[show_id], TargetShowId), "Movie")
+			VAR TPoster = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[poster_url], Fact_TMDB_Enriquecido[show_id], TargetShowId), "")
+			VAR TTagRaw = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[tagline], Fact_TMDB_Enriquecido[show_id], TargetShowId), "")
+			VAR TTag = IF(TTagRaw <> "", TTagRaw, COALESCE(LOOKUPVALUE(Fact_Titulos[description], Fact_Titulos[show_id], TargetShowId), "Ficha enriquecida TMDb."))
+			VAR TProd = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[production_company], Fact_TMDB_Enriquecido[show_id], TargetShowId), "Netflix / Independiente")
+			VAR TYear = FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[release_year], Fact_TMDB_Enriquecido[show_id], TargetShowId), 0), "0")
+			VAR TLang = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[original_language], Fact_TMDB_Enriquecido[show_id], TargetShowId), "EN")
+			VAR TRat = FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[tmdb_rating], Fact_TMDB_Enriquecido[show_id], TargetShowId), 0), "0.0")
+			VAR TVotes = FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[tmdb_votes], Fact_TMDB_Enriquecido[show_id], TargetShowId), 0), "#,##0")
+			VAR BudVal = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[budget_usd], Fact_TMDB_Enriquecido[show_id], TargetShowId), 0)
+			VAR RevVal = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[revenue_usd], Fact_TMDB_Enriquecido[show_id], TargetShowId), 0)
+			VAR RoiVal = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[roi_ratio], Fact_TMDB_Enriquecido[show_id], TargetShowId), 0)
+			VAR TPop = FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[popularity], Fact_TMDB_Enriquecido[show_id], TargetShowId), 0), "#,##0.0")
+			VAR TDur = COALESCE(LOOKUPVALUE(Fact_Titulos[duration_raw], Fact_Titulos[show_id], TargetShowId), "-")
+			VAR TAud = COALESCE(LOOKUPVALUE(Fact_Titulos[audience_segment], Fact_Titulos[show_id], TargetShowId), "General")
+			VAR TTone = COALESCE(LOOKUPVALUE(Fact_Titulos[tone_label], Fact_Titulos[show_id], TargetShowId), "Equilibrado")
+			VAR HasFin = (BudVal > 0 || RevVal > 0)
+			VAR Kpi2Lbl = IF(HasFin, "Presupuesto", "Duración / Formato")
+			VAR Kpi2Val = IF(HasFin, IF(BudVal > 0, "$" & FORMAT(BudVal / 1000000, "#,##0.0") & "M", "Original"), TDur)
+			VAR Kpi2Sub = IF(HasFin, "Producción USD", TType)
+			VAR Kpi3Lbl = IF(HasFin, "Taquilla", "Popularidad TMDb")
+			VAR Kpi3Val = IF(HasFin, IF(RevVal > 0, "$" & FORMAT(RevVal / 1000000, "#,##0.0") & "M", "Streaming"), TPop)
+			VAR Kpi3Sub = IF(HasFin, "Box Office USD", "Índice Global")
+			VAR Kpi4Lbl = IF(HasFin, "ROI / Pop.", "Audiencia")
+			VAR Kpi4Val = IF(HasFin, IF(RoiVal <> 0, FORMAT(RoiVal, "+0%;-0%;0%"), TPop), TAud)
+			VAR Kpi4Sub = IF(HasFin, "Pop: " & TPop, "Tono: " & TTone)
+			VAR PosterHtml =
+			    IF(
+			        TPoster <> "",
+			        "<img src='" & TPoster & "' style='width:152px;height:224px;border-radius:10px;object-fit:cover;border:2px solid #E50914;box-shadow:0 8px 22px rgba(0,0,0,0.65);flex-shrink:0;'/>",
+			        "<div style='width:152px;height:224px;border-radius:10px;background:linear-gradient(135deg,#1E293B,#0F172A);border:2px dashed #334155;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#CBD5E1;font-size:12px;flex-shrink:0;'>Portada HD<br/>TMDb</div>"
+			    )
+			VAR CrewCards =
+			    CONCATENATEX(
+			        TOPN(3, FILTER(ALL(Dim_Talento_TMDB), Dim_Talento_TMDB[show_id] = TargetShowId && Dim_Talento_TMDB[role_type] <> "Actor / Elenco"), Dim_Talento_TMDB[billing_order], ASC, Dim_Talento_TMDB[person_id], ASC),
+			        "<div style='display:flex;align-items:center;gap:8px;background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:6px 10px;'>" &
+			        IF(Dim_Talento_TMDB[profile_url] <> "", "<img src='" & Dim_Talento_TMDB[profile_url] & "' style='width:36px;height:36px;border-radius:50%;object-fit:cover;border:1.5px solid #F59E0B;flex-shrink:0;'/>", "<div style='width:36px;height:36px;border-radius:50%;background:#1E293B;color:#F59E0B;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;'>DIR</div>") &
+			        "<div style='min-width:0;'><div style='font-size:11px;font-weight:700;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & Dim_Talento_TMDB[person_name] & "</div>" &
+			        "<div style='font-size:9px;color:#F59E0B;font-weight:600;'>" & Dim_Talento_TMDB[role_type] & "</div></div></div>",
+			        "",
+			        Dim_Talento_TMDB[billing_order], ASC
+			    )
+			VAR CastCards =
+			    CONCATENATEX(
+			        TOPN(5, FILTER(ALL(Dim_Talento_TMDB), Dim_Talento_TMDB[show_id] = TargetShowId && Dim_Talento_TMDB[role_type] = "Actor / Elenco"), Dim_Talento_TMDB[billing_order], ASC, Dim_Talento_TMDB[popularity], DESC, Dim_Talento_TMDB[person_id], ASC),
+			        "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:10px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;'>" &
+			        IF(Dim_Talento_TMDB[profile_url] <> "", "<img src='" & Dim_Talento_TMDB[profile_url] & "' style='width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #38BDF8;margin-bottom:6px;'/>", "<div style='width:64px;height:64px;border-radius:50%;background:#1E293B;color:#38BDF8;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;margin-bottom:6px;'>★</div>") &
+			        "<div style='font-size:11px;font-weight:700;color:#F8FAFC;line-height:1.25;'>" & Dim_Talento_TMDB[person_name] & "</div>" &
+			        "<div style='font-size:10px;color:#38BDF8;margin-top:3px;line-height:1.2;'>" & Dim_Talento_TMDB[character_or_job] & "</div></div>",
+			        "",
+			        Dim_Talento_TMDB[billing_order], ASC
+			    )
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#111827;border:1px solid #1F2937;border-radius:12px;padding:12px 14px;font-family:Segoe UI,sans-serif;display:flex;flex-direction:column;gap:10px;overflow:hidden;'>" &
+			"<div style='display:flex;gap:18px;align-items:stretch;'>" &
+			PosterHtml &
+			"<div style='flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;'>" &
+			"<div><div style='display:flex;align-items:center;gap:8px;margin-bottom:4px;'><span style='background:#E50914;color:#FFF;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:800;'>" & TType & "</span><span style='background:#1E293B;color:#38BDF8;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;'>" & TYear & " · " & TLang & "</span><span style='font-size:11px;color:#E2E8F0;'>" & TProd & "</span></div>" &
+			"<div style='font-size:22px;font-weight:800;color:#F8FAFC;line-height:1.15;'>" & TTitle & "</div>" &
+			"<div style='font-size:11px;color:#E2E8F0;font-style:italic;margin-top:4px;'>" & TTag & "</div></div>" &
+			"<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0;'>" &
+			"<div style='background:#0F172A;border:1px solid #1E293B;border-top:2px solid #E50914;border-radius:8px;padding:8px;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;font-weight:700;'>Rating TMDb</div><div style='font-size:17px;font-weight:800;color:#F8FAFC;'>★ " & TRat & "</div><div style='font-size:9px;color:#CBD5E1;'>" & TVotes & " votos</div></div>" &
+			"<div style='background:#0F172A;border:1px solid #1E293B;border-top:2px solid #F59E0B;border-radius:8px;padding:8px;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;font-weight:700;'>" & Kpi2Lbl & "</div><div style='font-size:16px;font-weight:800;color:#F59E0B;'>" & Kpi2Val & "</div><div style='font-size:9px;color:#CBD5E1;'>" & Kpi2Sub & "</div></div>" &
+			"<div style='background:#0F172A;border:1px solid #1E293B;border-top:2px solid #10B981;border-radius:8px;padding:8px;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;font-weight:700;'>" & Kpi3Lbl & "</div><div style='font-size:16px;font-weight:800;color:#10B981;'>" & Kpi3Val & "</div><div style='font-size:9px;color:#CBD5E1;'>" & Kpi3Sub & "</div></div>" &
+			"<div style='background:#0F172A;border:1px solid #1E293B;border-top:2px solid #38BDF8;border-radius:8px;padding:8px;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;font-weight:700;'>" & Kpi4Lbl & "</div><div style='font-size:14px;font-weight:800;color:#38BDF8;'>" & Kpi4Val & "</div><div style='font-size:9px;color:#CBD5E1;'>" & Kpi4Sub & "</div></div></div>" &
+			"<div><div style='font-size:10px;color:#F59E0B;font-weight:800;text-transform:uppercase;margin-bottom:6px;'>Dirección & Producción</div><div style='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;'>" & IF(CrewCards <> "", CrewCards, "<div style='font-size:10px;color:#CBD5E1;'>Sin créditos de dirección registrados</div>") & "</div></div></div></div>" &
+			"<div style='border-top:1px solid #1F2937;padding-top:12px;flex:1;display:flex;flex-direction:column;'>" &
+			"<div style='font-size:11px;color:#38BDF8;font-weight:800;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;'>Elenco Principal & Personajes</div>" &
+			"<div style='display:grid;grid-template-columns:repeat(5,1fr);gap:10px;flex:1;'>" & IF(CastCards <> "", CastCards, "<div style='font-size:11px;color:#CBD5E1;'>Sin elenco registrado</div>") & "</div></div></div>"
+		displayFolder: 04. Visuales HTML
+		lineageTag: 0b911548-fa53-4469-a99c-74bba687047e
+
+	measure HTML_Hallazgos_Decisiones =
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#0B0F19;padding:6px;font-family:Segoe UI,sans-serif;color:#F8FAFC;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;overflow:hidden;'>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:3.5px solid #E50914;border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;justify-content:center;'><div style='font-size:14.5px;font-weight:900;color:#F87171;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;'>1. Hallazgos Clave del Catálogo (8,807 Títulos)</div>" &
+			"<ul style='margin:0;padding-left:18px;font-size:13px;color:#E2E8F0;line-height:1.65;'>" &
+			"<li style='margin-bottom:6px;'><strong style='color:#F8FAFC;'>Dominio del Cine:</strong> <span style='background:#1E293B;color:#38BDF8;padding:1px 6px;border-radius:4px;font-weight:800;'>69.6%</span> son Películas (<strong style='color:#38BDF8;'>6,131</strong>) vs. <span style='background:#1E293B;color:#A855F7;padding:1px 6px;border-radius:4px;font-weight:800;'>30.4%</span> Series (<strong>2,676</strong>), media de <strong style='color:#F59E0B;'>99.6 min</strong> y <strong style='color:#F59E0B;'>1.76 temp.</strong></li>" &
+			"<li style='margin-bottom:6px;'><strong style='color:#F8FAFC;'>Adquisición:</strong> Lag promedio de <span style='background:#451A03;color:#FBBF24;padding:1px 6px;border-radius:4px;font-weight:800;'>4.69 años</span> entre estreno y llegada a Netflix, combinando catálogo histórico con originales.</li>" &
+			"<li style='margin-bottom:6px;'><strong style='color:#F8FAFC;'>Cobertura TMDb:</strong> <span style='background:#064E3B;color:#34D399;padding:1px 6px;border-radius:4px;font-weight:800;'>97.1%</span> (<strong style='color:#34D399;'>8,551</strong> títulos), <strong style='color:#38BDF8;'>8,477</strong> portadas HD, <strong style='color:#10B981;'>1,815</strong> películas con taquilla y <strong style='color:#F59E0B;'>53,592</strong> créditos con foto.</li>" &
+			"<li><strong style='color:#F8FAFC;'>Nichos Clave:</strong> Animadas (<strong style='color:#F59E0B;'>1,413</strong>) y Terror (<strong style='color:#C084FC;'>487</strong>) lideran volumen; Navidad (<strong style='color:#F87171;'>155</strong>) e IA/Tech (<strong style='color:#38BDF8;'>159</strong>) generan picos virales.</li></ul></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:3.5px solid #10B981;border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;justify-content:center;'><div style='font-size:14.5px;font-weight:900;color:#34D399;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;'>2. Conclusiones de Ciencia de Datos & Box Office</div>" &
+			"<ul style='margin:0;padding-left:18px;font-size:13px;color:#E2E8F0;line-height:1.65;'>" &
+			"<li style='margin-bottom:6px;'><strong style='color:#F8FAFC;'>Clustering NLP:</strong> <span style='background:#1E293B;color:#38BDF8;padding:1px 6px;border-radius:4px;font-weight:800;'>8 segmentos</span> (TF-IDF + K-Means) confirman que <strong style='color:#38BDF8;'>Dramas Internacionales</strong> y <strong style='color:#F59E0B;'>Acción</strong> concentran la mayor oferta.</li>" &
+			"<li style='margin-bottom:6px;'><strong style='color:#F8FAFC;'>Recomendador IA:</strong> Similitud de coseno logra <span style='background:#064E3B;color:#34D399;padding:1px 6px;border-radius:4px;font-weight:800;'>51.87% Match Top-1</span> sobre <strong style='color:#34D399;'>44,035</strong> pares sin depender de historial previo.</li>" &
+			"<li style='margin-bottom:6px;'><strong style='color:#F8FAFC;'>Alto ROI en Terror:</strong> Presupuestos contenidos con <span style='background:#064E3B;color:#34D399;padding:1px 6px;border-radius:4px;font-weight:800;'>alta rentabilidad</span> en taquilla frente a blockbusters de alto riesgo.</li>" &
+			"<li><strong style='color:#F8FAFC;'>Brecha Familiar:</strong> <span style='background:#450A0A;color:#F87171;padding:1px 6px;border-radius:4px;font-weight:800;'>+45%</span> del catálogo es adulto (TV-MA/R), abriendo oportunidad clara en contenido familiar y educativo tech.</li></ul></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:3.5px solid #38BDF8;border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;justify-content:center;'><div style='font-size:14.5px;font-weight:900;color:#38BDF8;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;'>3. Toma de Decisiones Estratégicas</div>" &
+			"<ul style='margin:0;padding-left:18px;font-size:13px;color:#E2E8F0;line-height:1.65;'>" &
+			"<li style='margin-bottom:6px;'><strong style='color:#F87171;'>Estrategia Q4 (Navidad):</strong> Estrenar <span style='background:#064E3B;color:#34D399;padding:1px 6px;border-radius:4px;font-weight:800;'>4–6 originales</span> en noviembre asegura retención familiar recurrente cada diciembre.</li>" &
+			"<li style='margin-bottom:6px;'><strong style='color:#C084FC;'>Portafolio de Alto ROI:</strong> Priorizar <strong style='color:#34D399;'>Terror y Thrillers</strong> de presupuesto medio para maximizar retorno por dólar invertido.</li>" &
+			"<li style='margin-bottom:6px;'><strong style='color:#38BDF8;'>Acelerar IA & Tech:</strong> Con solo <span style='background:#451A03;color:#FBBF24;padding:1px 6px;border-radius:4px;font-weight:800;'>159 títulos (1.8%)</span> en un tema tendencia global, existe una oportunidad directa de crecimiento.</li>" &
+			"<li><strong style='color:#10B981;'>Retención Activa:</strong> Desplegar el <strong style='color:#38BDF8;'>Recomendador Semántico IA</strong> reduce la fatiga de decisión en los primeros <strong style='color:#F59E0B;'>90 seg</strong>.</li></ul></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:3.5px solid #F59E0B;border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;justify-content:center;'><div style='font-size:14.5px;font-weight:900;color:#FBBF24;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;'>4. Qué Aprender de Este Proyecto (Data Science + BI)</div>" &
+			"<ul style='margin:0;padding-left:18px;font-size:13px;color:#E2E8F0;line-height:1.65;'>" &
+			"<li style='margin-bottom:6px;'><strong style='color:#38BDF8;'>Pipeline End-to-End:</strong> Integración real de <strong style='color:#F8FAFC;'>Kaggle + API TMDb</strong> (rate-limiter + caché JSON) + <strong style='color:#34D399;'>Python ML</strong> + <strong style='color:#F59E0B;'>Power BI PBIP</strong>.</li>" &
+			"<li style='margin-bottom:6px;'><strong style='color:#10B981;'>Modelado Kimball:</strong> Tablas puente limpias y relaciones de dirección única para eliminar <strong style='color:#F87171;'>ambigüedad y auto-filtrado</strong>.</li>" &
+			"<li style='margin-bottom:6px;'><strong style='color:#F59E0B;'>DAX + HTML/SVG Pro:</strong> Fichas adaptativas <span style='background:#064E3B;color:#34D399;padding:1px 6px;border-radius:4px;font-weight:800;'>cero N/D</span>, portadas HD dinámicas y storytelling ejecutivo sin scroll.</li>" &
+			"<li><strong style='color:#C084FC;'>QA & Gobernanza:</strong> Validación estricta de tipos (<strong style='color:#38BDF8;'>en-US / Int64</strong>) y <strong style='color:#34D399;'>Zero-Frown Gate (0 errores)</strong> antes de producción.</li></ul></div></div>"
+		displayFolder: 04. Visuales HTML
+		lineageTag: 0fc4a73d-6034-408f-a5b0-9ec3bb374601
+
+	measure HTML_Autor_Oficial_JPV =
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#0B0F19;padding:10px;font-family:Segoe UI,sans-serif;color:#F8FAFC;display:flex;align-items:center;justify-content:center;overflow-y:auto;'>" &
+			"<div style='background:#111827;border:2px solid #E50914;border-radius:16px;padding:24px 28px;max-width:1060px;width:100%;box-shadow:0 14px 40px rgba(0,0,0,0.6);display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:center;'>" &
+			"<div><div style='display:flex;align-items:center;gap:16px;margin-bottom:16px;'>" &
+			"<img src='https://avatars.githubusercontent.com/u/38921558?v=4' style='width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #E50914;box-shadow:0 6px 18px rgba(229,9,20,0.4);flex-shrink:0;'/>" &
+			"<div><div style='font-size:22px;font-weight:900;color:#F8FAFC;'>Ing. Juancito Peña Vizcaíno</div>" &
+			"<div style='display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;'>" &
+			"<span style='background:#000000;color:#FFF;padding:3px 9px;border-radius:6px;font-size:10px;font-weight:700;'>Data Analyst</span>" &
+			"<span style='background:#DA291C;color:#FFF;padding:3px 9px;border-radius:6px;font-size:10px;font-weight:700;'>Full Stack Dev</span>" &
+			"<span style='background:#0D6EFD;color:#FFF;padding:3px 9px;border-radius:6px;font-size:10px;font-weight:700;'>AI & API Expert</span>" &
+			"<span style='background:#FFC107;color:#000;padding:3px 9px;border-radius:6px;font-size:10px;font-weight:800;'>Líder I+D+i</span></div></div></div>" &
+			"<p style='font-size:12.5px;color:#E2E8F0;line-height:1.65;margin:0 0 12px 0;'><strong>Ingeniero en Sistemas y Computación</strong> con Postgrado en <strong>Ingeniería de Software</strong> y Maestría en <strong>Sistemas Mención Gerencial</strong> (<em>Universidad Dominicana O&M</em>). Con más de <strong>15 años de trayectoria</strong>, transformo problemas de alta complejidad en soluciones escalables. Enfocado en <strong>I+D+i</strong>, arquitecturas de <strong>IA Generativa (RAG / LLMs)</strong>, agentes autónomos con bases de datos y orquestación de APIs empresariales.</p>" &
+			"<p style='font-size:12.5px;color:#CBD5E1;line-height:1.65;margin:0;'>🔬 <strong>Mi motor es el aprendizaje a través de los retos:</strong> me apasionan los casos de uso reales, las pruebas técnicas rigurosas y el diseño de soluciones directas. 🎓 Como <strong>docente universitario</strong> y creador del canal educativo <strong style='color:#38BDF8;'>@JuancitoDevV</strong>, comparto conocimiento práctico mediante proyectos de código abierto. 🚀</p></div>" &
+			"<div style='background:#0F172A;border:1px solid #1E293B;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px;'>" &
+			"<div><div style='font-size:12px;font-weight:800;color:#F59E0B;text-transform:uppercase;margin-bottom:8px;'>Ecosistema de Tecnologías</div>" &
+			"<div style='display:flex;flex-wrap:wrap;gap:6px;font-size:11px;'>" &
+			"<span style='background:#1E293B;color:#F8FAFC;padding:4px 9px;border-radius:6px;'>Power BI / DAX / TMDL</span>" &
+			"<span style='background:#1E293B;color:#F8FAFC;padding:4px 9px;border-radius:6px;'>Python / ML / NLP</span>" &
+			"<span style='background:#1E293B;color:#F8FAFC;padding:4px 9px;border-radius:6px;'>SQL Server / PostgreSQL</span>" &
+			"<span style='background:#1E293B;color:#F8FAFC;padding:4px 9px;border-radius:6px;'>C# / .NET / MAUI</span>" &
+			"<span style='background:#1E293B;color:#F8FAFC;padding:4px 9px;border-radius:6px;'>React / Next.js / HTML5</span>" &
+			"<span style='background:#1E293B;color:#F8FAFC;padding:4px 9px;border-radius:6px;'>IA Generativa / LLMs / APIs</span></div></div>" &
+			"<div><div style='font-size:12px;font-weight:800;color:#38BDF8;text-transform:uppercase;margin-bottom:8px;'>Canales Oficiales</div>" &
+			"<div style='display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:#CBD5E1;'>" &
+			"<div>🔗 <strong>LinkedIn:</strong> linkedin.com/in/juancitopeña</div>" &
+			"<div>▶️ <strong>YouTube:</strong> youtube.com/@JuancitoDevV</div>" &
+			"<div>💻 <strong>GitHub:</strong> github.com/JUANCITOPENA</div>" &
+			"<div>🐦 <strong>X / Instagram:</strong> @JuancitoPenaV · @juancito.pena.v</div>" &
+			"<div>✉️ <strong>Email:</strong> juancito.pena@gmail.com</div></div></div>" &
+			"<div style='border-top:1px solid #1E293B;padding-top:10px;font-size:10px;color:#CBD5E1;text-align:center;'>© 2026 Ing. Juancito Peña Vizcaíno · Streaming Analytics & Data Science 360</div></div></div></div>"
+		displayFolder: 04. Visuales HTML
+		lineageTag: 8b8d10e3-3bf1-4d7e-9928-a755a787d5f2
+
+	measure HTML_Story_Navidad =
+			VAR vCount = COALESCE(CALCULATE([Total Títulos], Fact_Titulos[es_navidad] = "Sí"), 0)
+			VAR vRat = COALESCE(CALCULATE([Rating TMDb Promedio], Fact_Titulos[es_navidad] = "Sí"), 0)
+			VAR vRev = COALESCE(CALCULATE([Taquilla Total USD], Fact_Titulos[es_navidad] = "Sí"), 0)
+			VAR vRoi = COALESCE(CALCULATE([ROI Promedio %], Fact_Titulos[es_navidad] = "Sí"), 0)
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#111827;border:1px solid #1F2937;border-left:4px solid #EF4444;border-radius:10px;padding:10px 16px;font-family:Segoe UI,sans-serif;display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:12px;align-items:center;'>" &
+			"<div><div style='font-size:14px;font-weight:800;color:#F8FAFC;'>🎄 ESPECIAL NAVIDAD</div><div style='font-size:10.5px;color:#E2E8F0;line-height:1.35;margin-top:3px;'>Picos estacionales Q4: alto engagement familiar recurrente cada diciembre.</div></div>" &
+			"<div style='background:#0F172A;border-radius:8px;padding:8px 10px;border-top:2px solid #EF4444;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>Títulos</div><div style='font-size:20px;font-weight:800;color:#F8FAFC;'>" & FORMAT(vCount, "#,##0") & "</div></div>" &
+			"<div style='background:#0F172A;border-radius:8px;padding:8px 10px;border-top:2px solid #F59E0B;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>Rating TMDb</div><div style='font-size:20px;font-weight:800;color:#F59E0B;'>★ " & FORMAT(vRat, "0.00") & "</div></div>" &
+			"<div style='background:#0F172A;border-radius:8px;padding:8px 10px;border-top:2px solid #10B981;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>Taquilla Global</div><div style='font-size:20px;font-weight:800;color:#10B981;'>$" & FORMAT(vRev / 1000000, "#,##0.0") & "M</div></div>" &
+			"<div style='background:#0F172A;border-radius:8px;padding:8px 10px;border-top:2px solid #38BDF8;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>ROI Box Office</div><div style='font-size:20px;font-weight:800;color:#38BDF8;'>" & FORMAT(vRoi, "0.0%") & "</div></div></div>"
+		displayFolder: 06. Storytelling Temático
+		lineageTag: 9ec95121-c12e-4395-985a-7c41d55e4dcb
+
+	measure HTML_Top6_Navidad =
+			VAR IsOne = HASONEVALUE(Fact_Titulos[show_id])
+			VAR OneId = IF(IsOne, SELECTEDVALUE(Fact_Titulos[show_id]), "")
+			VAR OnePoster = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[poster_url], Fact_TMDB_Enriquecido[show_id], OneId), ""), "")
+			VAR OneTitle = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_Titulos[title], Fact_Titulos[show_id], OneId), ""), "")
+			VAR OneType = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_Titulos[type], Fact_Titulos[show_id], OneId), ""), "")
+			VAR OneYear = IF(IsOne, FORMAT(COALESCE(LOOKUPVALUE(Fact_Titulos[release_year], Fact_Titulos[show_id], OneId), 0), "0"), "")
+			VAR OneDur = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_Titulos[duration_raw], Fact_Titulos[show_id], OneId), "-"), "")
+			VAR OneDesc = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_Titulos[description], Fact_Titulos[show_id], OneId), ""), "")
+			VAR OneRat = IF(IsOne, FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[tmdb_rating], Fact_TMDB_Enriquecido[show_id], OneId), 0), "0.0"), "0.0")
+			VAR OneVotes = IF(IsOne, FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[tmdb_votes], Fact_TMDB_Enriquecido[show_id], OneId), 0), "#,##0"), "0")
+			VAR OnePop = IF(IsOne, FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[popularity], Fact_TMDB_Enriquecido[show_id], OneId), 0), "#,##0.0"), "0")
+			VAR OneBud = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[budget_usd], Fact_TMDB_Enriquecido[show_id], OneId), 0), 0)
+			VAR OneRev = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[revenue_usd], Fact_TMDB_Enriquecido[show_id], OneId), 0), 0)
+			VAR OneProd = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[production_company], Fact_TMDB_Enriquecido[show_id], OneId), "Netflix"), "")
+			VAR OneCast =
+			    IF(
+			        IsOne,
+			        CONCATENATEX(
+			            TOPN(4, FILTER(ALL(Dim_Talento_TMDB), Dim_Talento_TMDB[show_id] = OneId && Dim_Talento_TMDB[profile_url] <> ""), Dim_Talento_TMDB[billing_order], ASC, Dim_Talento_TMDB[person_id], ASC),
+			            "<div style='display:flex;align-items:center;gap:6px;background:#0F172A;border:1px solid #1E293B;border-radius:20px;padding:3px 9px 3px 3px;'>" &
+			            "<img src='" & Dim_Talento_TMDB[profile_url] & "' style='width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #EF4444;'/>" &
+			            "<span style='font-size:10px;color:#F8FAFC;font-weight:600;'>" & Dim_Talento_TMDB[person_name] & "</span></div>",
+			            "",
+			            Dim_Talento_TMDB[billing_order], ASC
+			        ),
+			        ""
+			    )
+			VAR SingleView =
+			    "<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#111827;border:1px solid #1F2937;border-top:3px solid #EF4444;border-radius:12px;padding:10px 14px;font-family:Segoe UI,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;gap:6px;'>" &
+			    IF(OnePoster <> "", "<img src='" & OnePoster & "' style='width:142px;height:208px;border-radius:10px;object-fit:cover;border:2.5px solid #EF4444;box-shadow:0 10px 24px rgba(0,0,0,0.7);flex-shrink:0;'/>", "<div style='width:142px;height:208px;border-radius:10px;background:#0F172A;border:2px dashed #EF4444;display:flex;align-items:center;justify-content:center;color:#E2E8F0;font-size:12px;'>Sin Portada</div>") &
+			    "<div style='text-align:center;width:100%;'><div style='font-size:16px;font-weight:900;color:#F8FAFC;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & OneTitle & "</div>" &
+			    "<div style='font-size:10px;color:#38BDF8;margin-top:2px;'>" & OneType & " · " & OneYear & " · " & OneDur & " · " & OneProd & "</div></div>" &
+			    "<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;'>" &
+			    "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:5px;text-align:center;'><div style='font-size:8.5px;color:#E2E8F0;'>RATING</div><div style='font-size:13px;font-weight:800;color:#F59E0B;'>★ " & OneRat & "</div><div style='font-size:8px;color:#CBD5E1;'>" & OneVotes & " votos</div></div>" &
+			    "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:5px;text-align:center;'><div style='font-size:8.5px;color:#E2E8F0;'>PRESUP.</div><div style='font-size:12px;font-weight:800;color:#F8FAFC;'>" & IF(OneBud > 0, "$" & FORMAT(OneBud / 1000000, "#,##0.0") & "M", OneDur) & "</div></div>" &
+			    "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:5px;text-align:center;'><div style='font-size:8.5px;color:#E2E8F0;'>TAQUILLA</div><div style='font-size:12px;font-weight:800;color:#10B981;'>" & IF(OneRev > 0, "$" & FORMAT(OneRev / 1000000, "#,##0.0") & "M", "Streaming") & "</div></div>" &
+			    "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:5px;text-align:center;'><div style='font-size:8.5px;color:#E2E8F0;'>POPULAR.</div><div style='font-size:13px;font-weight:800;color:#38BDF8;'>" & OnePop & "</div></div></div>" &
+			    "<div style='font-size:10.5px;color:#CBD5E1;line-height:1.35;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;'>" & OneDesc & "</div>" &
+			    IF(OneCast <> "", "<div style='display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:100%;'>" & OneCast & "</div>", "") &
+			    "</div>"
+			VAR Cards =
+			    CALCULATE(
+			        CONCATENATEX(
+			            TOPN(6, FILTER(Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[poster_url] <> ""), Fact_TMDB_Enriquecido[popularity], DESC, Fact_TMDB_Enriquecido[tmdb_rating], DESC, Fact_TMDB_Enriquecido[tmdb_id], ASC),
+			            VAR vRevM = IF(Fact_TMDB_Enriquecido[revenue_usd] > 0, "Taq: $" & FORMAT(Fact_TMDB_Enriquecido[revenue_usd] / 1000000, "#,##0.0") & "M", "Pop: " & FORMAT(Fact_TMDB_Enriquecido[popularity], "#,##0.0"))
+			            RETURN
+			            "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:10px;padding:8px;display:flex;gap:10px;align-items:center;'>" &
+			            "<img src='" & Fact_TMDB_Enriquecido[poster_url] & "' style='width:58px;height:86px;border-radius:6px;object-fit:cover;border:1.5px solid #EF4444;flex-shrink:0;'/>" &
+			            "<div style='min-width:0;flex:1;'><div style='font-size:12px;font-weight:800;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & Fact_TMDB_Enriquecido[title] & "</div>" &
+			            "<div style='font-size:10px;color:#E2E8F0;margin:2px 0;'>" & Fact_TMDB_Enriquecido[type] & " · " & Fact_TMDB_Enriquecido[release_year] & "</div>" &
+			            "<div style='font-size:11px;color:#F59E0B;font-weight:700;'>★ " & FORMAT(Fact_TMDB_Enriquecido[tmdb_rating], "0.0") & " (" & FORMAT(Fact_TMDB_Enriquecido[tmdb_votes], "#,##0") & " votos)</div>" &
+			            "<div style='font-size:10.5px;color:#10B981;font-weight:700;margin-top:2px;'>" & vRevM & "</div></div></div>",
+			            "",
+			            Fact_TMDB_Enriquecido[popularity], DESC
+			        ),
+			        Fact_Titulos[es_navidad] = "Sí"
+			    )
+			RETURN
+			IF(
+			    IsOne,
+			    SingleView,
+			    "<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#111827;border:1px solid #1F2937;border-radius:12px;padding:10px;font-family:Segoe UI,sans-serif;display:flex;flex-direction:column;overflow:hidden;'>" &
+			    "<div style='font-size:11px;font-weight:800;color:#F8FAFC;margin-bottom:6px;border-left:3px solid #EF4444;padding-left:8px;'>TOP 6 MÁS EXITOSAS · 🎄 ESPECIAL NAVIDAD (CLIC EN TABLA PARA FICHA GRANDE)</div>" &
+			    "<div style='display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);gap:6px;flex:1;min-height:0;'>" & Cards & "</div></div>"
+			)
+		displayFolder: 06. Storytelling Temático
+		lineageTag: cd5227de-e400-4b87-876b-753976be6559
+
+	measure HTML_Story_Terror =
+			VAR vCount = COALESCE(CALCULATE([Total Títulos], Fact_Titulos[es_terror] = "Sí"), 0)
+			VAR vRat = COALESCE(CALCULATE([Rating TMDb Promedio], Fact_Titulos[es_terror] = "Sí"), 0)
+			VAR vRev = COALESCE(CALCULATE([Taquilla Total USD], Fact_Titulos[es_terror] = "Sí"), 0)
+			VAR vRoi = COALESCE(CALCULATE([ROI Promedio %], Fact_Titulos[es_terror] = "Sí"), 0)
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#111827;border:1px solid #1F2937;border-left:4px solid #A855F7;border-radius:10px;padding:10px 16px;font-family:Segoe UI,sans-serif;display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:12px;align-items:center;'>" &
+			"<div><div style='font-size:14px;font-weight:800;color:#F8FAFC;'>👻 CINE DE TERROR</div><div style='font-size:10.5px;color:#E2E8F0;line-height:1.35;margin-top:3px;'>El género con mejor ROI histórico: presupuestos moderados y alta taquilla.</div></div>" &
+			"<div style='background:#0F172A;border-radius:8px;padding:8px 10px;border-top:2px solid #A855F7;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>Títulos</div><div style='font-size:20px;font-weight:800;color:#F8FAFC;'>" & FORMAT(vCount, "#,##0") & "</div></div>" &
+			"<div style='background:#0F172A;border-radius:8px;padding:8px 10px;border-top:2px solid #F59E0B;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>Rating TMDb</div><div style='font-size:20px;font-weight:800;color:#F59E0B;'>★ " & FORMAT(vRat, "0.00") & "</div></div>" &
+			"<div style='background:#0F172A;border-radius:8px;padding:8px 10px;border-top:2px solid #10B981;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>Taquilla Global</div><div style='font-size:20px;font-weight:800;color:#10B981;'>$" & FORMAT(vRev / 1000000, "#,##0.0") & "M</div></div>" &
+			"<div style='background:#0F172A;border-radius:8px;padding:8px 10px;border-top:2px solid #38BDF8;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>ROI Box Office</div><div style='font-size:20px;font-weight:800;color:#38BDF8;'>" & FORMAT(vRoi, "0.0%") & "</div></div></div>"
+		displayFolder: 06. Storytelling Temático
+		lineageTag: 13e675fe-999c-4db6-9821-835e5856e638
+
+	measure HTML_Top6_Terror =
+			VAR IsOne = HASONEVALUE(Fact_Titulos[show_id])
+			VAR OneId = IF(IsOne, SELECTEDVALUE(Fact_Titulos[show_id]), "")
+			VAR OnePoster = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[poster_url], Fact_TMDB_Enriquecido[show_id], OneId), ""), "")
+			VAR OneTitle = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_Titulos[title], Fact_Titulos[show_id], OneId), ""), "")
+			VAR OneType = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_Titulos[type], Fact_Titulos[show_id], OneId), ""), "")
+			VAR OneYear = IF(IsOne, FORMAT(COALESCE(LOOKUPVALUE(Fact_Titulos[release_year], Fact_Titulos[show_id], OneId), 0), "0"), "")
+			VAR OneDur = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_Titulos[duration_raw], Fact_Titulos[show_id], OneId), "-"), "")
+			VAR OneDesc = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_Titulos[description], Fact_Titulos[show_id], OneId), ""), "")
+			VAR OneRat = IF(IsOne, FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[tmdb_rating], Fact_TMDB_Enriquecido[show_id], OneId), 0), "0.0"), "0.0")
+			VAR OneVotes = IF(IsOne, FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[tmdb_votes], Fact_TMDB_Enriquecido[show_id], OneId), 0), "#,##0"), "0")
+			VAR OnePop = IF(IsOne, FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[popularity], Fact_TMDB_Enriquecido[show_id], OneId), 0), "#,##0.0"), "0")
+			VAR OneBud = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[budget_usd], Fact_TMDB_Enriquecido[show_id], OneId), 0), 0)
+			VAR OneRev = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[revenue_usd], Fact_TMDB_Enriquecido[show_id], OneId), 0), 0)
+			VAR OneProd = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[production_company], Fact_TMDB_Enriquecido[show_id], OneId), "Netflix"), "")
+			VAR OneCast =
+			    IF(
+			        IsOne,
+			        CONCATENATEX(
+			            TOPN(4, FILTER(ALL(Dim_Talento_TMDB), Dim_Talento_TMDB[show_id] = OneId && Dim_Talento_TMDB[profile_url] <> ""), Dim_Talento_TMDB[billing_order], ASC, Dim_Talento_TMDB[person_id], ASC),
+			            "<div style='display:flex;align-items:center;gap:6px;background:#0F172A;border:1px solid #1E293B;border-radius:20px;padding:3px 9px 3px 3px;'>" &
+			            "<img src='" & Dim_Talento_TMDB[profile_url] & "' style='width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #A855F7;'/>" &
+			            "<span style='font-size:10px;color:#F8FAFC;font-weight:600;'>" & Dim_Talento_TMDB[person_name] & "</span></div>",
+			            "",
+			            Dim_Talento_TMDB[billing_order], ASC
+			        ),
+			        ""
+			    )
+			VAR SingleView =
+			    "<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#111827;border:1px solid #1F2937;border-top:3px solid #A855F7;border-radius:12px;padding:10px 14px;font-family:Segoe UI,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;gap:6px;'>" &
+			    IF(OnePoster <> "", "<img src='" & OnePoster & "' style='width:142px;height:208px;border-radius:10px;object-fit:cover;border:2.5px solid #A855F7;box-shadow:0 10px 24px rgba(0,0,0,0.7);flex-shrink:0;'/>", "<div style='width:142px;height:208px;border-radius:10px;background:#0F172A;border:2px dashed #A855F7;display:flex;align-items:center;justify-content:center;color:#E2E8F0;font-size:12px;'>Sin Portada</div>") &
+			    "<div style='text-align:center;width:100%;'><div style='font-size:16px;font-weight:900;color:#F8FAFC;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & OneTitle & "</div>" &
+			    "<div style='font-size:10px;color:#38BDF8;margin-top:2px;'>" & OneType & " · " & OneYear & " · " & OneDur & " · " & OneProd & "</div></div>" &
+			    "<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;'>" &
+			    "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:5px;text-align:center;'><div style='font-size:8.5px;color:#E2E8F0;'>RATING</div><div style='font-size:13px;font-weight:800;color:#F59E0B;'>★ " & OneRat & "</div><div style='font-size:8px;color:#CBD5E1;'>" & OneVotes & " votos</div></div>" &
+			    "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:5px;text-align:center;'><div style='font-size:8.5px;color:#E2E8F0;'>PRESUP.</div><div style='font-size:12px;font-weight:800;color:#F8FAFC;'>" & IF(OneBud > 0, "$" & FORMAT(OneBud / 1000000, "#,##0.0") & "M", OneDur) & "</div></div>" &
+			    "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:5px;text-align:center;'><div style='font-size:8.5px;color:#E2E8F0;'>TAQUILLA</div><div style='font-size:12px;font-weight:800;color:#10B981;'>" & IF(OneRev > 0, "$" & FORMAT(OneRev / 1000000, "#,##0.0") & "M", "Streaming") & "</div></div>" &
+			    "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:5px;text-align:center;'><div style='font-size:8.5px;color:#E2E8F0;'>POPULAR.</div><div style='font-size:13px;font-weight:800;color:#38BDF8;'>" & OnePop & "</div></div></div>" &
+			    "<div style='font-size:10.5px;color:#CBD5E1;line-height:1.35;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;'>" & OneDesc & "</div>" &
+			    IF(OneCast <> "", "<div style='display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:100%;'>" & OneCast & "</div>", "") &
+			    "</div>"
+			VAR Cards =
+			    CALCULATE(
+			        CONCATENATEX(
+			            TOPN(6, FILTER(Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[poster_url] <> ""), Fact_TMDB_Enriquecido[popularity], DESC, Fact_TMDB_Enriquecido[tmdb_rating], DESC, Fact_TMDB_Enriquecido[tmdb_id], ASC),
+			            VAR vRevM = IF(Fact_TMDB_Enriquecido[revenue_usd] > 0, "Taq: $" & FORMAT(Fact_TMDB_Enriquecido[revenue_usd] / 1000000, "#,##0.0") & "M", "Pop: " & FORMAT(Fact_TMDB_Enriquecido[popularity], "#,##0.0"))
+			            RETURN
+			            "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:10px;padding:8px;display:flex;gap:10px;align-items:center;'>" &
+			            "<img src='" & Fact_TMDB_Enriquecido[poster_url] & "' style='width:58px;height:86px;border-radius:6px;object-fit:cover;border:1.5px solid #A855F7;flex-shrink:0;'/>" &
+			            "<div style='min-width:0;flex:1;'><div style='font-size:12px;font-weight:800;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & Fact_TMDB_Enriquecido[title] & "</div>" &
+			            "<div style='font-size:10px;color:#E2E8F0;margin:2px 0;'>" & Fact_TMDB_Enriquecido[type] & " · " & Fact_TMDB_Enriquecido[release_year] & "</div>" &
+			            "<div style='font-size:11px;color:#F59E0B;font-weight:700;'>★ " & FORMAT(Fact_TMDB_Enriquecido[tmdb_rating], "0.0") & " (" & FORMAT(Fact_TMDB_Enriquecido[tmdb_votes], "#,##0") & " votos)</div>" &
+			            "<div style='font-size:10.5px;color:#10B981;font-weight:700;margin-top:2px;'>" & vRevM & "</div></div></div>",
+			            "",
+			            Fact_TMDB_Enriquecido[popularity], DESC
+			        ),
+			        Fact_Titulos[es_terror] = "Sí"
+			    )
+			RETURN
+			IF(
+			    IsOne,
+			    SingleView,
+			    "<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#111827;border:1px solid #1F2937;border-radius:12px;padding:10px;font-family:Segoe UI,sans-serif;display:flex;flex-direction:column;overflow:hidden;'>" &
+			    "<div style='font-size:11px;font-weight:800;color:#F8FAFC;margin-bottom:6px;border-left:3px solid #A855F7;padding-left:8px;'>TOP 6 MÁS EXITOSAS · 👻 CINE DE TERROR (CLIC EN TABLA PARA FICHA GRANDE)</div>" &
+			    "<div style='display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);gap:6px;flex:1;min-height:0;'>" & Cards & "</div></div>"
+			)
+		displayFolder: 06. Storytelling Temático
+		lineageTag: 8580e836-0d07-4436-8bf6-dfdb78bdb20f
+
+	measure HTML_Story_IA_Tech =
+			VAR vCount = COALESCE(CALCULATE([Total Títulos], Fact_Titulos[es_ia_tech] = "Sí"), 0)
+			VAR vRat = COALESCE(CALCULATE([Rating TMDb Promedio], Fact_Titulos[es_ia_tech] = "Sí"), 0)
+			VAR vRev = COALESCE(CALCULATE([Taquilla Total USD], Fact_Titulos[es_ia_tech] = "Sí"), 0)
+			VAR vRoi = COALESCE(CALCULATE([ROI Promedio %], Fact_Titulos[es_ia_tech] = "Sí"), 0)
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#111827;border:1px solid #1F2937;border-left:4px solid #38BDF8;border-radius:10px;padding:10px 16px;font-family:Segoe UI,sans-serif;display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:12px;align-items:center;'>" &
+			"<div><div style='font-size:14px;font-weight:800;color:#F8FAFC;'>🤖 IA & TECNOLOGÍA</div><div style='font-size:10.5px;color:#E2E8F0;line-height:1.35;margin-top:3px;'>Nicho futurista en auge: alta calificación crítica y fuerte conversación digital.</div></div>" &
+			"<div style='background:#0F172A;border-radius:8px;padding:8px 10px;border-top:2px solid #38BDF8;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>Títulos</div><div style='font-size:20px;font-weight:800;color:#F8FAFC;'>" & FORMAT(vCount, "#,##0") & "</div></div>" &
+			"<div style='background:#0F172A;border-radius:8px;padding:8px 10px;border-top:2px solid #F59E0B;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>Rating TMDb</div><div style='font-size:20px;font-weight:800;color:#F59E0B;'>★ " & FORMAT(vRat, "0.00") & "</div></div>" &
+			"<div style='background:#0F172A;border-radius:8px;padding:8px 10px;border-top:2px solid #10B981;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>Taquilla Global</div><div style='font-size:20px;font-weight:800;color:#10B981;'>$" & FORMAT(vRev / 1000000, "#,##0.0") & "M</div></div>" &
+			"<div style='background:#0F172A;border-radius:8px;padding:8px 10px;border-top:2px solid #38BDF8;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>ROI Box Office</div><div style='font-size:20px;font-weight:800;color:#38BDF8;'>" & FORMAT(vRoi, "0.0%") & "</div></div></div>"
+		displayFolder: 06. Storytelling Temático
+		lineageTag: 1b8e6064-eda2-4464-9104-056ddcf7440b
+
+	measure HTML_Top6_IA_Tech =
+			VAR IsOne = HASONEVALUE(Fact_Titulos[show_id])
+			VAR OneId = IF(IsOne, SELECTEDVALUE(Fact_Titulos[show_id]), "")
+			VAR OnePoster = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[poster_url], Fact_TMDB_Enriquecido[show_id], OneId), ""), "")
+			VAR OneTitle = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_Titulos[title], Fact_Titulos[show_id], OneId), ""), "")
+			VAR OneType = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_Titulos[type], Fact_Titulos[show_id], OneId), ""), "")
+			VAR OneYear = IF(IsOne, FORMAT(COALESCE(LOOKUPVALUE(Fact_Titulos[release_year], Fact_Titulos[show_id], OneId), 0), "0"), "")
+			VAR OneDur = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_Titulos[duration_raw], Fact_Titulos[show_id], OneId), "-"), "")
+			VAR OneDesc = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_Titulos[description], Fact_Titulos[show_id], OneId), ""), "")
+			VAR OneRat = IF(IsOne, FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[tmdb_rating], Fact_TMDB_Enriquecido[show_id], OneId), 0), "0.0"), "0.0")
+			VAR OneVotes = IF(IsOne, FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[tmdb_votes], Fact_TMDB_Enriquecido[show_id], OneId), 0), "#,##0"), "0")
+			VAR OnePop = IF(IsOne, FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[popularity], Fact_TMDB_Enriquecido[show_id], OneId), 0), "#,##0.0"), "0")
+			VAR OneBud = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[budget_usd], Fact_TMDB_Enriquecido[show_id], OneId), 0), 0)
+			VAR OneRev = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[revenue_usd], Fact_TMDB_Enriquecido[show_id], OneId), 0), 0)
+			VAR OneProd = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[production_company], Fact_TMDB_Enriquecido[show_id], OneId), "Netflix"), "")
+			VAR OneCast =
+			    IF(
+			        IsOne,
+			        CONCATENATEX(
+			            TOPN(4, FILTER(ALL(Dim_Talento_TMDB), Dim_Talento_TMDB[show_id] = OneId && Dim_Talento_TMDB[profile_url] <> ""), Dim_Talento_TMDB[billing_order], ASC, Dim_Talento_TMDB[person_id], ASC),
+			            "<div style='display:flex;align-items:center;gap:6px;background:#0F172A;border:1px solid #1E293B;border-radius:20px;padding:3px 9px 3px 3px;'>" &
+			            "<img src='" & Dim_Talento_TMDB[profile_url] & "' style='width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #38BDF8;'/>" &
+			            "<span style='font-size:10px;color:#F8FAFC;font-weight:600;'>" & Dim_Talento_TMDB[person_name] & "</span></div>",
+			            "",
+			            Dim_Talento_TMDB[billing_order], ASC
+			        ),
+			        ""
+			    )
+			VAR SingleView =
+			    "<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#111827;border:1px solid #1F2937;border-top:3px solid #38BDF8;border-radius:12px;padding:10px 14px;font-family:Segoe UI,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;gap:6px;'>" &
+			    IF(OnePoster <> "", "<img src='" & OnePoster & "' style='width:142px;height:208px;border-radius:10px;object-fit:cover;border:2.5px solid #38BDF8;box-shadow:0 10px 24px rgba(0,0,0,0.7);flex-shrink:0;'/>", "<div style='width:142px;height:208px;border-radius:10px;background:#0F172A;border:2px dashed #38BDF8;display:flex;align-items:center;justify-content:center;color:#E2E8F0;font-size:12px;'>Sin Portada</div>") &
+			    "<div style='text-align:center;width:100%;'><div style='font-size:16px;font-weight:900;color:#F8FAFC;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & OneTitle & "</div>" &
+			    "<div style='font-size:10px;color:#38BDF8;margin-top:2px;'>" & OneType & " · " & OneYear & " · " & OneDur & " · " & OneProd & "</div></div>" &
+			    "<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;'>" &
+			    "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:5px;text-align:center;'><div style='font-size:8.5px;color:#E2E8F0;'>RATING</div><div style='font-size:13px;font-weight:800;color:#F59E0B;'>★ " & OneRat & "</div><div style='font-size:8px;color:#CBD5E1;'>" & OneVotes & " votos</div></div>" &
+			    "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:5px;text-align:center;'><div style='font-size:8.5px;color:#E2E8F0;'>PRESUP.</div><div style='font-size:12px;font-weight:800;color:#F8FAFC;'>" & IF(OneBud > 0, "$" & FORMAT(OneBud / 1000000, "#,##0.0") & "M", OneDur) & "</div></div>" &
+			    "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:5px;text-align:center;'><div style='font-size:8.5px;color:#E2E8F0;'>TAQUILLA</div><div style='font-size:12px;font-weight:800;color:#10B981;'>" & IF(OneRev > 0, "$" & FORMAT(OneRev / 1000000, "#,##0.0") & "M", "Streaming") & "</div></div>" &
+			    "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:5px;text-align:center;'><div style='font-size:8.5px;color:#E2E8F0;'>POPULAR.</div><div style='font-size:13px;font-weight:800;color:#38BDF8;'>" & OnePop & "</div></div></div>" &
+			    "<div style='font-size:10.5px;color:#CBD5E1;line-height:1.35;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;'>" & OneDesc & "</div>" &
+			    IF(OneCast <> "", "<div style='display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:100%;'>" & OneCast & "</div>", "") &
+			    "</div>"
+			VAR Cards =
+			    CALCULATE(
+			        CONCATENATEX(
+			            TOPN(6, FILTER(Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[poster_url] <> ""), Fact_TMDB_Enriquecido[popularity], DESC, Fact_TMDB_Enriquecido[tmdb_rating], DESC, Fact_TMDB_Enriquecido[tmdb_id], ASC),
+			            VAR vRevM = IF(Fact_TMDB_Enriquecido[revenue_usd] > 0, "Taq: $" & FORMAT(Fact_TMDB_Enriquecido[revenue_usd] / 1000000, "#,##0.0") & "M", "Pop: " & FORMAT(Fact_TMDB_Enriquecido[popularity], "#,##0.0"))
+			            RETURN
+			            "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:10px;padding:8px;display:flex;gap:10px;align-items:center;'>" &
+			            "<img src='" & Fact_TMDB_Enriquecido[poster_url] & "' style='width:58px;height:86px;border-radius:6px;object-fit:cover;border:1.5px solid #38BDF8;flex-shrink:0;'/>" &
+			            "<div style='min-width:0;flex:1;'><div style='font-size:12px;font-weight:800;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & Fact_TMDB_Enriquecido[title] & "</div>" &
+			            "<div style='font-size:10px;color:#E2E8F0;margin:2px 0;'>" & Fact_TMDB_Enriquecido[type] & " · " & Fact_TMDB_Enriquecido[release_year] & "</div>" &
+			            "<div style='font-size:11px;color:#F59E0B;font-weight:700;'>★ " & FORMAT(Fact_TMDB_Enriquecido[tmdb_rating], "0.0") & " (" & FORMAT(Fact_TMDB_Enriquecido[tmdb_votes], "#,##0") & " votos)</div>" &
+			            "<div style='font-size:10.5px;color:#10B981;font-weight:700;margin-top:2px;'>" & vRevM & "</div></div></div>",
+			            "",
+			            Fact_TMDB_Enriquecido[popularity], DESC
+			        ),
+			        Fact_Titulos[es_ia_tech] = "Sí"
+			    )
+			RETURN
+			IF(
+			    IsOne,
+			    SingleView,
+			    "<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#111827;border:1px solid #1F2937;border-radius:12px;padding:10px;font-family:Segoe UI,sans-serif;display:flex;flex-direction:column;overflow:hidden;'>" &
+			    "<div style='font-size:11px;font-weight:800;color:#F8FAFC;margin-bottom:6px;border-left:3px solid #38BDF8;padding-left:8px;'>TOP 6 MÁS EXITOSAS · 🤖 IA & TECNOLOGÍA (CLIC EN TABLA PARA FICHA GRANDE)</div>" &
+			    "<div style='display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);gap:6px;flex:1;min-height:0;'>" & Cards & "</div></div>"
+			)
+		displayFolder: 06. Storytelling Temático
+		lineageTag: e3e3ae39-5e0d-41ce-8e4a-ea03c0b9fe0c
+
+	measure HTML_Story_Animadas =
+			VAR vCount = COALESCE(CALCULATE([Total Títulos], Fact_Titulos[es_animada_ninos] = "Sí"), 0)
+			VAR vRat = COALESCE(CALCULATE([Rating TMDb Promedio], Fact_Titulos[es_animada_ninos] = "Sí"), 0)
+			VAR vRev = COALESCE(CALCULATE([Taquilla Total USD], Fact_Titulos[es_animada_ninos] = "Sí"), 0)
+			VAR vRoi = COALESCE(CALCULATE([ROI Promedio %], Fact_Titulos[es_animada_ninos] = "Sí"), 0)
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#111827;border:1px solid #1F2937;border-left:4px solid #F59E0B;border-radius:10px;padding:10px 16px;font-family:Segoe UI,sans-serif;display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:12px;align-items:center;'>" &
+			"<div><div style='font-size:14px;font-weight:800;color:#F8FAFC;'>🧸 ANIMADAS & NIÑOS</div><div style='font-size:10.5px;color:#E2E8F0;line-height:1.35;margin-top:3px;'>Pilar de retención familiar: mayor volumen de visualizaciones repetidas.</div></div>" &
+			"<div style='background:#0F172A;border-radius:8px;padding:8px 10px;border-top:2px solid #F59E0B;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>Títulos</div><div style='font-size:20px;font-weight:800;color:#F8FAFC;'>" & FORMAT(vCount, "#,##0") & "</div></div>" &
+			"<div style='background:#0F172A;border-radius:8px;padding:8px 10px;border-top:2px solid #F59E0B;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>Rating TMDb</div><div style='font-size:20px;font-weight:800;color:#F59E0B;'>★ " & FORMAT(vRat, "0.00") & "</div></div>" &
+			"<div style='background:#0F172A;border-radius:8px;padding:8px 10px;border-top:2px solid #10B981;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>Taquilla Global</div><div style='font-size:20px;font-weight:800;color:#10B981;'>$" & FORMAT(vRev / 1000000, "#,##0.0") & "M</div></div>" &
+			"<div style='background:#0F172A;border-radius:8px;padding:8px 10px;border-top:2px solid #38BDF8;'><div style='font-size:9px;color:#E2E8F0;text-transform:uppercase;'>ROI Box Office</div><div style='font-size:20px;font-weight:800;color:#38BDF8;'>" & FORMAT(vRoi, "0.0%") & "</div></div></div>"
+		displayFolder: 06. Storytelling Temático
+		lineageTag: 3745e2f2-689a-4454-b777-3fe15f1f0ac1
+
+	measure HTML_Top6_Animadas =
+			VAR IsOne = HASONEVALUE(Fact_Titulos[show_id])
+			VAR OneId = IF(IsOne, SELECTEDVALUE(Fact_Titulos[show_id]), "")
+			VAR OnePoster = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[poster_url], Fact_TMDB_Enriquecido[show_id], OneId), ""), "")
+			VAR OneTitle = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_Titulos[title], Fact_Titulos[show_id], OneId), ""), "")
+			VAR OneType = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_Titulos[type], Fact_Titulos[show_id], OneId), ""), "")
+			VAR OneYear = IF(IsOne, FORMAT(COALESCE(LOOKUPVALUE(Fact_Titulos[release_year], Fact_Titulos[show_id], OneId), 0), "0"), "")
+			VAR OneDur = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_Titulos[duration_raw], Fact_Titulos[show_id], OneId), "-"), "")
+			VAR OneDesc = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_Titulos[description], Fact_Titulos[show_id], OneId), ""), "")
+			VAR OneRat = IF(IsOne, FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[tmdb_rating], Fact_TMDB_Enriquecido[show_id], OneId), 0), "0.0"), "0.0")
+			VAR OneVotes = IF(IsOne, FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[tmdb_votes], Fact_TMDB_Enriquecido[show_id], OneId), 0), "#,##0"), "0")
+			VAR OnePop = IF(IsOne, FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[popularity], Fact_TMDB_Enriquecido[show_id], OneId), 0), "#,##0.0"), "0")
+			VAR OneBud = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[budget_usd], Fact_TMDB_Enriquecido[show_id], OneId), 0), 0)
+			VAR OneRev = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[revenue_usd], Fact_TMDB_Enriquecido[show_id], OneId), 0), 0)
+			VAR OneProd = IF(IsOne, COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[production_company], Fact_TMDB_Enriquecido[show_id], OneId), "Netflix"), "")
+			VAR OneCast =
+			    IF(
+			        IsOne,
+			        CONCATENATEX(
+			            TOPN(4, FILTER(ALL(Dim_Talento_TMDB), Dim_Talento_TMDB[show_id] = OneId && Dim_Talento_TMDB[profile_url] <> ""), Dim_Talento_TMDB[billing_order], ASC, Dim_Talento_TMDB[person_id], ASC),
+			            "<div style='display:flex;align-items:center;gap:6px;background:#0F172A;border:1px solid #1E293B;border-radius:20px;padding:3px 9px 3px 3px;'>" &
+			            "<img src='" & Dim_Talento_TMDB[profile_url] & "' style='width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #F59E0B;'/>" &
+			            "<span style='font-size:10px;color:#F8FAFC;font-weight:600;'>" & Dim_Talento_TMDB[person_name] & "</span></div>",
+			            "",
+			            Dim_Talento_TMDB[billing_order], ASC
+			        ),
+			        ""
+			    )
+			VAR SingleView =
+			    "<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#111827;border:1px solid #1F2937;border-top:3px solid #F59E0B;border-radius:12px;padding:10px 14px;font-family:Segoe UI,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;gap:6px;'>" &
+			    IF(OnePoster <> "", "<img src='" & OnePoster & "' style='width:142px;height:208px;border-radius:10px;object-fit:cover;border:2.5px solid #F59E0B;box-shadow:0 10px 24px rgba(0,0,0,0.7);flex-shrink:0;'/>", "<div style='width:142px;height:208px;border-radius:10px;background:#0F172A;border:2px dashed #F59E0B;display:flex;align-items:center;justify-content:center;color:#E2E8F0;font-size:12px;'>Sin Portada</div>") &
+			    "<div style='text-align:center;width:100%;'><div style='font-size:16px;font-weight:900;color:#F8FAFC;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & OneTitle & "</div>" &
+			    "<div style='font-size:10px;color:#38BDF8;margin-top:2px;'>" & OneType & " · " & OneYear & " · " & OneDur & " · " & OneProd & "</div></div>" &
+			    "<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;'>" &
+			    "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:5px;text-align:center;'><div style='font-size:8.5px;color:#E2E8F0;'>RATING</div><div style='font-size:13px;font-weight:800;color:#F59E0B;'>★ " & OneRat & "</div><div style='font-size:8px;color:#CBD5E1;'>" & OneVotes & " votos</div></div>" &
+			    "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:5px;text-align:center;'><div style='font-size:8.5px;color:#E2E8F0;'>PRESUP.</div><div style='font-size:12px;font-weight:800;color:#F8FAFC;'>" & IF(OneBud > 0, "$" & FORMAT(OneBud / 1000000, "#,##0.0") & "M", OneDur) & "</div></div>" &
+			    "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:5px;text-align:center;'><div style='font-size:8.5px;color:#E2E8F0;'>TAQUILLA</div><div style='font-size:12px;font-weight:800;color:#10B981;'>" & IF(OneRev > 0, "$" & FORMAT(OneRev / 1000000, "#,##0.0") & "M", "Streaming") & "</div></div>" &
+			    "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:5px;text-align:center;'><div style='font-size:8.5px;color:#E2E8F0;'>POPULAR.</div><div style='font-size:13px;font-weight:800;color:#38BDF8;'>" & OnePop & "</div></div></div>" &
+			    "<div style='font-size:10.5px;color:#CBD5E1;line-height:1.35;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;'>" & OneDesc & "</div>" &
+			    IF(OneCast <> "", "<div style='display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:100%;'>" & OneCast & "</div>", "") &
+			    "</div>"
+			VAR Cards =
+			    CALCULATE(
+			        CONCATENATEX(
+			            TOPN(6, FILTER(Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[poster_url] <> ""), Fact_TMDB_Enriquecido[popularity], DESC, Fact_TMDB_Enriquecido[tmdb_rating], DESC, Fact_TMDB_Enriquecido[tmdb_id], ASC),
+			            VAR vRevM = IF(Fact_TMDB_Enriquecido[revenue_usd] > 0, "Taq: $" & FORMAT(Fact_TMDB_Enriquecido[revenue_usd] / 1000000, "#,##0.0") & "M", "Pop: " & FORMAT(Fact_TMDB_Enriquecido[popularity], "#,##0.0"))
+			            RETURN
+			            "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:10px;padding:8px;display:flex;gap:10px;align-items:center;'>" &
+			            "<img src='" & Fact_TMDB_Enriquecido[poster_url] & "' style='width:58px;height:86px;border-radius:6px;object-fit:cover;border:1.5px solid #F59E0B;flex-shrink:0;'/>" &
+			            "<div style='min-width:0;flex:1;'><div style='font-size:12px;font-weight:800;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & Fact_TMDB_Enriquecido[title] & "</div>" &
+			            "<div style='font-size:10px;color:#E2E8F0;margin:2px 0;'>" & Fact_TMDB_Enriquecido[type] & " · " & Fact_TMDB_Enriquecido[release_year] & "</div>" &
+			            "<div style='font-size:11px;color:#F59E0B;font-weight:700;'>★ " & FORMAT(Fact_TMDB_Enriquecido[tmdb_rating], "0.0") & " (" & FORMAT(Fact_TMDB_Enriquecido[tmdb_votes], "#,##0") & " votos)</div>" &
+			            "<div style='font-size:10.5px;color:#10B981;font-weight:700;margin-top:2px;'>" & vRevM & "</div></div></div>",
+			            "",
+			            Fact_TMDB_Enriquecido[popularity], DESC
+			        ),
+			        Fact_Titulos[es_animada_ninos] = "Sí"
+			    )
+			RETURN
+			IF(
+			    IsOne,
+			    SingleView,
+			    "<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#111827;border:1px solid #1F2937;border-radius:12px;padding:10px;font-family:Segoe UI,sans-serif;display:flex;flex-direction:column;overflow:hidden;'>" &
+			    "<div style='font-size:11px;font-weight:800;color:#F8FAFC;margin-bottom:6px;border-left:3px solid #F59E0B;padding-left:8px;'>TOP 6 MÁS EXITOSAS · 🧸 ANIMADAS & NIÑOS (CLIC EN TABLA PARA FICHA GRANDE)</div>" &
+			    "<div style='display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);gap:6px;flex:1;min-height:0;'>" & Cards & "</div></div>"
+			)
+		displayFolder: 06. Storytelling Temático
+		lineageTag: 4e16bbaf-5d5b-4ba7-ab31-76cd414ab2d5
+
+	measure HTML_Pagina_Autor_JPV =
+			"<style>@keyframes glowJPV{0%{box-shadow:0 0 0 0 rgba(37,99,235,0.65);}50%{box-shadow:0 0 0 6px rgba(37,99,235,0.18);}100%{box-shadow:0 0 0 0 rgba(37,99,235,0.65);}}</style>" &
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border-radius:12px;border:1px solid #E2E8F0;padding:16px 20px;display:grid;grid-template-columns:245px 1.1fr 415px;gap:20px;align-items:center;'>" &
+			"<div style='display:flex;flex-direction:column;align-items:center;text-align:center;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:16px 12px;height:100%;justify-content:center;box-sizing:border-box;'>" &
+			"<img src='https://avatars.githubusercontent.com/u/38921558?v=4' style='width:180px;height:180px;border-radius:16px;object-fit:cover;border:4px solid #1E3A8A;animation:glowJPV 2.4s infinite;margin-bottom:14px;'/>" &
+			"<div style='font-size:16px;font-weight:800;color:#0F172A;'>Ing. Juancito Peña Vizcaíno</div>" &
+			"<div style='font-size:10.5px;color:#475569;margin-top:3px;font-weight:600;'>Arquitecto Digital • Docente Universitario</div>" &
+			"<div style='display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:12px;'>" &
+			"<span style='background:#0F172A;color:#FFFFFF;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:6px;'>Data Analyst</span>" &
+			"<span style='background:#DC2626;color:#FFFFFF;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:6px;'>Full Stack Dev</span>" &
+			"<span style='background:#2563EB;color:#FFFFFF;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:6px;'>AI &amp; API Expert</span>" &
+			"<span style='background:#F59E0B;color:#0F172A;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:6px;'>Líder I+D+i</span></div></div>" &
+			"<div style='display:flex;flex-direction:column;justify-content:center;gap:14px;'>" &
+			"<div style='border-left:4px solid #2563EB;padding-left:12px;'><div style='font-size:18px;font-weight:800;color:#0F172A;'>Biografía Profesional &amp; Filosofía</div><div style='font-size:11px;color:#CBD5E1;'>+15 años transformando problemas complejos en soluciones escalables</div></div>" &
+			"<p style='margin:0;font-size:12px;color:#1E293B;line-height:1.65;'><b>Ingeniero en Sistemas y Computación</b> con Postgrado en <b>Ingeniería de Software</b> y Maestría en <b>Sistemas Mención Gerencial</b> (<i>Universidad Dominicana O&amp;M</i>). Con más de <b>15 años de trayectoria</b>, centro mi trabajo actual en <b>I+D+i (Investigación, Desarrollo e Innovación)</b>, explorando arquitecturas de <b>IA Generativa (RAG / LLMs)</b>, integración de agentes autónomos con bases de datos y orquestación de APIs empresariales.</p>" &
+			"<p style='margin:0;font-size:12px;color:#1E293B;line-height:1.65;'>🔬 <b>Mi motor es el aprendizaje a través de los retos:</b> me apasionan los casos de uso reales, las pruebas técnicas rigurosas y el diseño de soluciones directas de ingeniería. 🎓 Como <b>docente universitario</b> y creador del canal educativo <b>@JuancitoDevV</b>, comparto conocimiento práctico mediante proyectos reales de código abierto. 🚀</p>" &
+			"<div style='background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px;'><span style='font-size:22px;'>▶️</span><div><div style='font-size:10px;font-weight:700;color:#DC2626;'>CANAL EDUCATIVO DE YOUTUBE</div><div style='font-size:12.5px;font-weight:800;color:#0F172A;'>@JuancitoDevV · Power BI, SQL, IA, Python &amp; .NET</div></div></div></div>" &
+			"<div style='background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:14px 16px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;'>" &
+			"<div style='font-size:14px;font-weight:800;color:#0F172A;border-bottom:1.5px solid #CBD5E1;padding-bottom:6px;'>⚡ Skills &amp; Ecosistema Tecnológico</div>" &
+			"<div><div style='font-size:11px;font-weight:700;color:#1E3A8A;margin-bottom:6px;'>📊 Data Analytics, BI &amp; Bases de Datos</div><div style='display:flex;flex-wrap:wrap;gap:6px;'><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><span style='font-size:17px;line-height:1;'>📊</span>Power BI (PBIP/TMDL)</span><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg' style='width:20px;height:20px;object-fit:contain;'/>SQL Server</span><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' style='width:20px;height:20px;object-fit:contain;'/>PostgreSQL</span><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' style='width:20px;height:20px;object-fit:contain;'/>MySQL</span><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><span style='font-size:17px;line-height:1;'>⚡</span>DAX & Power Query M</span><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><span style='font-size:17px;line-height:1;'>🔷</span>Microsoft Fabric</span></div></div>" &
+			"<div><div style='font-size:11px;font-weight:700;color:#0D9488;margin-bottom:6px;'>⚙️ Ingeniería Software &amp; Frontend</div><div style='display:flex;flex-wrap:wrap;gap:6px;'><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' style='width:20px;height:20px;object-fit:contain;'/>Python</span><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg' style='width:20px;height:20px;object-fit:contain;'/>C#</span><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg' style='width:20px;height:20px;object-fit:contain;'/>.NET / MAUI</span><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' style='width:20px;height:20px;object-fit:contain;'/>React</span><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' style='width:20px;height:20px;object-fit:contain;'/>Next.js</span><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' style='width:20px;height:20px;object-fit:contain;'/>HTML5</span><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg' style='width:20px;height:20px;object-fit:contain;'/>CSS3</span><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' style='width:20px;height:20px;object-fit:contain;'/>JavaScript</span></div></div>" &
+			"<div><div style='font-size:11px;font-weight:700;color:#7C3AED;margin-bottom:6px;'>🤖 IA Generativa, APIs &amp; DevOps</div><div style='display:flex;flex-wrap:wrap;gap:6px;'><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><span style='font-size:17px;line-height:1;'>🧠</span>LLMs & RAG</span><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><span style='font-size:17px;line-height:1;'>🤖</span>Agentes IA</span><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><span style='font-size:17px;line-height:1;'>🔌</span>APIs REST</span><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' style='width:20px;height:20px;object-fit:contain;'/>Git</span><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg' style='width:20px;height:20px;object-fit:contain;'/>GitHub CI/CD</span><span style='display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,0.06);'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' style='width:20px;height:20px;object-fit:contain;'/>Docker</span></div></div>" &
+			"</div></div>"
+		displayFolder: 05. Tarjetas HTML Content
+		lineageTag: 43453657-019f-491e-a45c-cf218c2de3e0
+
+	measure HTML_TT_01 =
+			VAR vTitle = COALESCE("Año " & FORMAT(SELECTEDVALUE(Dim_Calendario[year]), "0"), "Catálogo Histórico")
+			VAR vTot = COALESCE([Total Títulos], 0)
+			VAR vMov = COALESCE([Total Películas], 0)
+			VAR vPctM = INT(ROUND(COALESCE([% Películas], 0) * 100, 0))
+			VAR vRat = FORMAT(COALESCE([Rating TMDb Promedio], 0), "0.00")
+			VAR vRev = "$" & FORMAT(COALESCE([Taquilla Total USD], 0) / 1000000, "#,##0.0") & "M"
+			VAR Top3 =
+			    CONCATENATEX(
+			        TOPN(3, FILTER(Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[poster_url] <> ""), Fact_TMDB_Enriquecido[popularity], DESC, Fact_TMDB_Enriquecido[tmdb_rating], DESC, Fact_TMDB_Enriquecido[show_id], ASC),
+			        "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;'>" &
+			        "<img src='" & Fact_TMDB_Enriquecido[poster_url] & "' style='width:142px;height:210px;border-radius:8px;object-fit:cover;border:2px solid #E50914;margin-bottom:8px;box-shadow:0 8px 20px rgba(0,0,0,0.65);'/>" &
+			        "<div style='font-size:12.5px;font-weight:800;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;'>" & Fact_TMDB_Enriquecido[title] & "</div>" &
+			        "<div style='font-size:11px;color:#F59E0B;font-weight:700;margin-top:3px;'>★ " & FORMAT(Fact_TMDB_Enriquecido[tmdb_rating], "0.0") & " · " & Fact_TMDB_Enriquecido[release_year] & "</div></div>",
+			        "",
+			        Fact_TMDB_Enriquecido[popularity], DESC
+			    )
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#0B0F19;border:2px solid #E50914;border-radius:14px;padding:14px 16px;font-family:Segoe UI,sans-serif;color:#F8FAFC;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>" &
+			"<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1E293B;padding-bottom:8px;'>" &
+			"<div><div style='font-size:10px;color:#E50914;font-weight:800;letter-spacing:1px;text-transform:uppercase;'>EVOLUCIÓN ANUAL · TOP 3 PORTADAS</div>" &
+			"<div style='font-size:19px;font-weight:900;color:#F8FAFC;'>" & vTitle & "</div></div>" &
+			"<div style='display:flex;gap:8px;'>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>TÍTULOS</div><div style='font-size:15px;font-weight:800;color:#F8FAFC;'>" & FORMAT(vTot, "#,##0") & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>RATING</div><div style='font-size:15px;font-weight:800;color:#F59E0B;'>★ " & vRat & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>TAQUILLA</div><div style='font-size:15px;font-weight:800;color:#10B981;'>" & vRev & "</div></div></div></div>" &
+			"<div style='margin:6px 0;'><div style='display:flex;justify-content:space-between;font-size:10px;color:#94A3B8;margin-bottom:3px;'><span>Mix Películas: <strong style='color:#38BDF8;'>" & vPctM & "%</strong> (" & FORMAT(vMov, "#,##0") & ")</span><span>Series: <strong style='color:#A855F7;'>" & (100 - vPctM) & "%</strong></span></div>" &
+			"<div style='width:100%;height:8px;background:#A855F7;border-radius:4px;overflow:hidden;'><div style='width:" & vPctM & "%;height:100%;background:linear-gradient(90deg,#E50914,#38BDF8);'></div></div></div>" &
+			"<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;align-items:center;'>" & Top3 & "</div></div>"
+		displayFolder: 07. Tooltips HTML
+		lineageTag: d9d73487-e3d4-4138-9374-a2544b02ad55
+
+	measure HTML_TT_02 =
+			VAR vTitle = COALESCE(SELECTEDVALUE(Bridge_Genero[genre]), "Todos los Géneros")
+			VAR vTot = COALESCE([Total Títulos], 0)
+			VAR vMov = COALESCE([Total Películas], 0)
+			VAR vPctM = INT(ROUND(COALESCE([% Películas], 0) * 100, 0))
+			VAR vRat = FORMAT(COALESCE([Rating TMDb Promedio], 0), "0.00")
+			VAR vRev = "$" & FORMAT(COALESCE([Taquilla Total USD], 0) / 1000000, "#,##0.0") & "M"
+			VAR Top3 =
+			    CONCATENATEX(
+			        TOPN(3, FILTER(Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[poster_url] <> ""), Fact_TMDB_Enriquecido[popularity], DESC, Fact_TMDB_Enriquecido[tmdb_rating], DESC, Fact_TMDB_Enriquecido[show_id], ASC),
+			        "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;'>" &
+			        "<img src='" & Fact_TMDB_Enriquecido[poster_url] & "' style='width:142px;height:210px;border-radius:8px;object-fit:cover;border:2px solid #38BDF8;margin-bottom:8px;box-shadow:0 8px 20px rgba(0,0,0,0.65);'/>" &
+			        "<div style='font-size:12.5px;font-weight:800;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;'>" & Fact_TMDB_Enriquecido[title] & "</div>" &
+			        "<div style='font-size:11px;color:#F59E0B;font-weight:700;margin-top:3px;'>★ " & FORMAT(Fact_TMDB_Enriquecido[tmdb_rating], "0.0") & " · " & Fact_TMDB_Enriquecido[release_year] & "</div></div>",
+			        "",
+			        Fact_TMDB_Enriquecido[popularity], DESC
+			    )
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#0B0F19;border:2px solid #38BDF8;border-radius:14px;padding:14px 16px;font-family:Segoe UI,sans-serif;color:#F8FAFC;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>" &
+			"<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1E293B;padding-bottom:8px;'>" &
+			"<div><div style='font-size:10px;color:#38BDF8;font-weight:800;letter-spacing:1px;text-transform:uppercase;'>RADIOGRAFÍA DE GÉNERO · TOP 3</div>" &
+			"<div style='font-size:19px;font-weight:900;color:#F8FAFC;'>" & vTitle & "</div></div>" &
+			"<div style='display:flex;gap:8px;'>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>TÍTULOS</div><div style='font-size:15px;font-weight:800;color:#F8FAFC;'>" & FORMAT(vTot, "#,##0") & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>RATING</div><div style='font-size:15px;font-weight:800;color:#F59E0B;'>★ " & vRat & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>TAQUILLA</div><div style='font-size:15px;font-weight:800;color:#10B981;'>" & vRev & "</div></div></div></div>" &
+			"<div style='margin:6px 0;'><div style='display:flex;justify-content:space-between;font-size:10px;color:#94A3B8;margin-bottom:3px;'><span>Mix Películas: <strong style='color:#38BDF8;'>" & vPctM & "%</strong> (" & FORMAT(vMov, "#,##0") & ")</span><span>Series: <strong style='color:#A855F7;'>" & (100 - vPctM) & "%</strong></span></div>" &
+			"<div style='width:100%;height:8px;background:#A855F7;border-radius:4px;overflow:hidden;'><div style='width:" & vPctM & "%;height:100%;background:linear-gradient(90deg,#38BDF8,#38BDF8);'></div></div></div>" &
+			"<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;align-items:center;'>" & Top3 & "</div></div>"
+		displayFolder: 07. Tooltips HTML
+		lineageTag: 8bc860fc-19d1-41bc-a1de-1679f68884fd
+
+	measure HTML_TT_03 =
+			VAR vTitle = COALESCE(SELECTEDVALUE(Fact_Titulos[audience_segment]), "Todas las Audiencias")
+			VAR vTot = COALESCE([Total Títulos], 0)
+			VAR vMov = COALESCE([Total Películas], 0)
+			VAR vPctM = INT(ROUND(COALESCE([% Películas], 0) * 100, 0))
+			VAR vRat = FORMAT(COALESCE([Rating TMDb Promedio], 0), "0.00")
+			VAR vRev = "$" & FORMAT(COALESCE([Taquilla Total USD], 0) / 1000000, "#,##0.0") & "M"
+			VAR Top3 =
+			    CONCATENATEX(
+			        TOPN(3, FILTER(Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[poster_url] <> ""), Fact_TMDB_Enriquecido[popularity], DESC, Fact_TMDB_Enriquecido[tmdb_rating], DESC, Fact_TMDB_Enriquecido[show_id], ASC),
+			        "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;'>" &
+			        "<img src='" & Fact_TMDB_Enriquecido[poster_url] & "' style='width:142px;height:210px;border-radius:8px;object-fit:cover;border:2px solid #F59E0B;margin-bottom:8px;box-shadow:0 8px 20px rgba(0,0,0,0.65);'/>" &
+			        "<div style='font-size:12.5px;font-weight:800;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;'>" & Fact_TMDB_Enriquecido[title] & "</div>" &
+			        "<div style='font-size:11px;color:#F59E0B;font-weight:700;margin-top:3px;'>★ " & FORMAT(Fact_TMDB_Enriquecido[tmdb_rating], "0.0") & " · " & Fact_TMDB_Enriquecido[release_year] & "</div></div>",
+			        "",
+			        Fact_TMDB_Enriquecido[popularity], DESC
+			    )
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#0B0F19;border:2px solid #F59E0B;border-radius:14px;padding:14px 16px;font-family:Segoe UI,sans-serif;color:#F8FAFC;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>" &
+			"<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1E293B;padding-bottom:8px;'>" &
+			"<div><div style='font-size:10px;color:#F59E0B;font-weight:800;letter-spacing:1px;text-transform:uppercase;'>SEGMENTO DE AUDIENCIA · TOP 3</div>" &
+			"<div style='font-size:19px;font-weight:900;color:#F8FAFC;'>" & vTitle & "</div></div>" &
+			"<div style='display:flex;gap:8px;'>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>TÍTULOS</div><div style='font-size:15px;font-weight:800;color:#F8FAFC;'>" & FORMAT(vTot, "#,##0") & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>RATING</div><div style='font-size:15px;font-weight:800;color:#F59E0B;'>★ " & vRat & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>TAQUILLA</div><div style='font-size:15px;font-weight:800;color:#10B981;'>" & vRev & "</div></div></div></div>" &
+			"<div style='margin:6px 0;'><div style='display:flex;justify-content:space-between;font-size:10px;color:#94A3B8;margin-bottom:3px;'><span>Mix Películas: <strong style='color:#38BDF8;'>" & vPctM & "%</strong> (" & FORMAT(vMov, "#,##0") & ")</span><span>Series: <strong style='color:#A855F7;'>" & (100 - vPctM) & "%</strong></span></div>" &
+			"<div style='width:100%;height:8px;background:#A855F7;border-radius:4px;overflow:hidden;'><div style='width:" & vPctM & "%;height:100%;background:linear-gradient(90deg,#F59E0B,#38BDF8);'></div></div></div>" &
+			"<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;align-items:center;'>" & Top3 & "</div></div>"
+		displayFolder: 07. Tooltips HTML
+		lineageTag: 516a9735-8586-4a3b-be4a-d9eddeb044c7
+
+	measure HTML_TT_04 =
+			VAR vTitle = COALESCE(SELECTEDVALUE(Bridge_Pais[country]), "Producción Global")
+			VAR vTot = COALESCE([Total Títulos], 0)
+			VAR vMov = COALESCE([Total Películas], 0)
+			VAR vPctM = INT(ROUND(COALESCE([% Películas], 0) * 100, 0))
+			VAR vRat = FORMAT(COALESCE([Rating TMDb Promedio], 0), "0.00")
+			VAR vRev = "$" & FORMAT(COALESCE([Taquilla Total USD], 0) / 1000000, "#,##0.0") & "M"
+			VAR Top3 =
+			    CONCATENATEX(
+			        TOPN(3, FILTER(Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[poster_url] <> ""), Fact_TMDB_Enriquecido[popularity], DESC, Fact_TMDB_Enriquecido[tmdb_rating], DESC, Fact_TMDB_Enriquecido[show_id], ASC),
+			        "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;'>" &
+			        "<img src='" & Fact_TMDB_Enriquecido[poster_url] & "' style='width:142px;height:210px;border-radius:8px;object-fit:cover;border:2px solid #10B981;margin-bottom:8px;box-shadow:0 8px 20px rgba(0,0,0,0.65);'/>" &
+			        "<div style='font-size:12.5px;font-weight:800;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;'>" & Fact_TMDB_Enriquecido[title] & "</div>" &
+			        "<div style='font-size:11px;color:#F59E0B;font-weight:700;margin-top:3px;'>★ " & FORMAT(Fact_TMDB_Enriquecido[tmdb_rating], "0.0") & " · " & Fact_TMDB_Enriquecido[release_year] & "</div></div>",
+			        "",
+			        Fact_TMDB_Enriquecido[popularity], DESC
+			    )
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#0B0F19;border:2px solid #10B981;border-radius:14px;padding:14px 16px;font-family:Segoe UI,sans-serif;color:#F8FAFC;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>" &
+			"<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1E293B;padding-bottom:8px;'>" &
+			"<div><div style='font-size:10px;color:#10B981;font-weight:800;letter-spacing:1px;text-transform:uppercase;'>PAÍS PRODUCTOR · TOP 3 PORTADAS</div>" &
+			"<div style='font-size:19px;font-weight:900;color:#F8FAFC;'>" & vTitle & "</div></div>" &
+			"<div style='display:flex;gap:8px;'>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>TÍTULOS</div><div style='font-size:15px;font-weight:800;color:#F8FAFC;'>" & FORMAT(vTot, "#,##0") & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>RATING</div><div style='font-size:15px;font-weight:800;color:#F59E0B;'>★ " & vRat & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>TAQUILLA</div><div style='font-size:15px;font-weight:800;color:#10B981;'>" & vRev & "</div></div></div></div>" &
+			"<div style='margin:6px 0;'><div style='display:flex;justify-content:space-between;font-size:10px;color:#94A3B8;margin-bottom:3px;'><span>Mix Películas: <strong style='color:#38BDF8;'>" & vPctM & "%</strong> (" & FORMAT(vMov, "#,##0") & ")</span><span>Series: <strong style='color:#A855F7;'>" & (100 - vPctM) & "%</strong></span></div>" &
+			"<div style='width:100%;height:8px;background:#A855F7;border-radius:4px;overflow:hidden;'><div style='width:" & vPctM & "%;height:100%;background:linear-gradient(90deg,#10B981,#38BDF8);'></div></div></div>" &
+			"<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;align-items:center;'>" & Top3 & "</div></div>"
+		displayFolder: 07. Tooltips HTML
+		lineageTag: 4074371d-b550-45d8-b331-1cbab5ad00b1
+
+	measure HTML_TT_05 =
+			VAR vTitle = COALESCE(SELECTEDVALUE(Dim_Clusters[cluster_name]), "Clusters NLP")
+			VAR vTot = COALESCE([Total Títulos], 0)
+			VAR vMov = COALESCE([Total Películas], 0)
+			VAR vPctM = INT(ROUND(COALESCE([% Películas], 0) * 100, 0))
+			VAR vRat = FORMAT(COALESCE([Rating TMDb Promedio], 0), "0.00")
+			VAR vRev = "$" & FORMAT(COALESCE([Taquilla Total USD], 0) / 1000000, "#,##0.0") & "M"
+			VAR Top3 =
+			    CONCATENATEX(
+			        TOPN(3, FILTER(Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[poster_url] <> ""), Fact_TMDB_Enriquecido[popularity], DESC, Fact_TMDB_Enriquecido[tmdb_rating], DESC, Fact_TMDB_Enriquecido[show_id], ASC),
+			        "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;'>" &
+			        "<img src='" & Fact_TMDB_Enriquecido[poster_url] & "' style='width:142px;height:210px;border-radius:8px;object-fit:cover;border:2px solid #A855F7;margin-bottom:8px;box-shadow:0 8px 20px rgba(0,0,0,0.65);'/>" &
+			        "<div style='font-size:12.5px;font-weight:800;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;'>" & Fact_TMDB_Enriquecido[title] & "</div>" &
+			        "<div style='font-size:11px;color:#F59E0B;font-weight:700;margin-top:3px;'>★ " & FORMAT(Fact_TMDB_Enriquecido[tmdb_rating], "0.0") & " · " & Fact_TMDB_Enriquecido[release_year] & "</div></div>",
+			        "",
+			        Fact_TMDB_Enriquecido[popularity], DESC
+			    )
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#0B0F19;border:2px solid #A855F7;border-radius:14px;padding:14px 16px;font-family:Segoe UI,sans-serif;color:#F8FAFC;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>" &
+			"<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1E293B;padding-bottom:8px;'>" &
+			"<div><div style='font-size:10px;color:#A855F7;font-weight:800;letter-spacing:1px;text-transform:uppercase;'>CLUSTER SEMÁNTICO NLP · TOP 3</div>" &
+			"<div style='font-size:19px;font-weight:900;color:#F8FAFC;'>" & vTitle & "</div></div>" &
+			"<div style='display:flex;gap:8px;'>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>TÍTULOS</div><div style='font-size:15px;font-weight:800;color:#F8FAFC;'>" & FORMAT(vTot, "#,##0") & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>RATING</div><div style='font-size:15px;font-weight:800;color:#F59E0B;'>★ " & vRat & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>TAQUILLA</div><div style='font-size:15px;font-weight:800;color:#10B981;'>" & vRev & "</div></div></div></div>" &
+			"<div style='margin:6px 0;'><div style='display:flex;justify-content:space-between;font-size:10px;color:#94A3B8;margin-bottom:3px;'><span>Mix Películas: <strong style='color:#38BDF8;'>" & vPctM & "%</strong> (" & FORMAT(vMov, "#,##0") & ")</span><span>Series: <strong style='color:#A855F7;'>" & (100 - vPctM) & "%</strong></span></div>" &
+			"<div style='width:100%;height:8px;background:#A855F7;border-radius:4px;overflow:hidden;'><div style='width:" & vPctM & "%;height:100%;background:linear-gradient(90deg,#A855F7,#38BDF8);'></div></div></div>" &
+			"<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;align-items:center;'>" & Top3 & "</div></div>"
+		displayFolder: 07. Tooltips HTML
+		lineageTag: 09b852ab-d682-4b64-88f1-ce3b8f8c0012
+
+	measure HTML_TT_06 =
+			VAR vTitle = COALESCE(SELECTEDVALUE(Fact_Titulos[tone_label]), "Tono NLP")
+			VAR vTot = COALESCE([Total Títulos], 0)
+			VAR vMov = COALESCE([Total Películas], 0)
+			VAR vPctM = INT(ROUND(COALESCE([% Películas], 0) * 100, 0))
+			VAR vRat = FORMAT(COALESCE([Rating TMDb Promedio], 0), "0.00")
+			VAR vRev = "$" & FORMAT(COALESCE([Taquilla Total USD], 0) / 1000000, "#,##0.0") & "M"
+			VAR Top3 =
+			    CONCATENATEX(
+			        TOPN(3, FILTER(Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[poster_url] <> ""), Fact_TMDB_Enriquecido[popularity], DESC, Fact_TMDB_Enriquecido[tmdb_rating], DESC, Fact_TMDB_Enriquecido[show_id], ASC),
+			        "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;'>" &
+			        "<img src='" & Fact_TMDB_Enriquecido[poster_url] & "' style='width:142px;height:210px;border-radius:8px;object-fit:cover;border:2px solid #EC4899;margin-bottom:8px;box-shadow:0 8px 20px rgba(0,0,0,0.65);'/>" &
+			        "<div style='font-size:12.5px;font-weight:800;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;'>" & Fact_TMDB_Enriquecido[title] & "</div>" &
+			        "<div style='font-size:11px;color:#F59E0B;font-weight:700;margin-top:3px;'>★ " & FORMAT(Fact_TMDB_Enriquecido[tmdb_rating], "0.0") & " · " & Fact_TMDB_Enriquecido[release_year] & "</div></div>",
+			        "",
+			        Fact_TMDB_Enriquecido[popularity], DESC
+			    )
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#0B0F19;border:2px solid #EC4899;border-radius:14px;padding:14px 16px;font-family:Segoe UI,sans-serif;color:#F8FAFC;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>" &
+			"<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1E293B;padding-bottom:8px;'>" &
+			"<div><div style='font-size:10px;color:#EC4899;font-weight:800;letter-spacing:1px;text-transform:uppercase;'>TONO DE SINOPSIS · TOP 3</div>" &
+			"<div style='font-size:19px;font-weight:900;color:#F8FAFC;'>" & vTitle & "</div></div>" &
+			"<div style='display:flex;gap:8px;'>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>TÍTULOS</div><div style='font-size:15px;font-weight:800;color:#F8FAFC;'>" & FORMAT(vTot, "#,##0") & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>RATING</div><div style='font-size:15px;font-weight:800;color:#F59E0B;'>★ " & vRat & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>TAQUILLA</div><div style='font-size:15px;font-weight:800;color:#10B981;'>" & vRev & "</div></div></div></div>" &
+			"<div style='margin:6px 0;'><div style='display:flex;justify-content:space-between;font-size:10px;color:#94A3B8;margin-bottom:3px;'><span>Mix Películas: <strong style='color:#38BDF8;'>" & vPctM & "%</strong> (" & FORMAT(vMov, "#,##0") & ")</span><span>Series: <strong style='color:#A855F7;'>" & (100 - vPctM) & "%</strong></span></div>" &
+			"<div style='width:100%;height:8px;background:#A855F7;border-radius:4px;overflow:hidden;'><div style='width:" & vPctM & "%;height:100%;background:linear-gradient(90deg,#EC4899,#38BDF8);'></div></div></div>" &
+			"<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;align-items:center;'>" & Top3 & "</div></div>"
+		displayFolder: 07. Tooltips HTML
+		lineageTag: a1d65242-7077-4166-9571-843e25af8247
+
+	measure HTML_TT_07 =
+			VAR vTitle = COALESCE(SELECTEDVALUE(Fact_TMDB_Enriquecido[production_company]), "Productoras")
+			VAR vTot = COALESCE([Total Títulos], 0)
+			VAR vMov = COALESCE([Total Películas], 0)
+			VAR vPctM = INT(ROUND(COALESCE([% Películas], 0) * 100, 0))
+			VAR vRat = FORMAT(COALESCE([Rating TMDb Promedio], 0), "0.00")
+			VAR vRev = "$" & FORMAT(COALESCE([Taquilla Total USD], 0) / 1000000, "#,##0.0") & "M"
+			VAR Top3 =
+			    CONCATENATEX(
+			        TOPN(3, FILTER(Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[poster_url] <> ""), Fact_TMDB_Enriquecido[popularity], DESC, Fact_TMDB_Enriquecido[tmdb_rating], DESC, Fact_TMDB_Enriquecido[show_id], ASC),
+			        "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;'>" &
+			        "<img src='" & Fact_TMDB_Enriquecido[poster_url] & "' style='width:142px;height:210px;border-radius:8px;object-fit:cover;border:2px solid #10B981;margin-bottom:8px;box-shadow:0 8px 20px rgba(0,0,0,0.65);'/>" &
+			        "<div style='font-size:12.5px;font-weight:800;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;'>" & Fact_TMDB_Enriquecido[title] & "</div>" &
+			        "<div style='font-size:11px;color:#F59E0B;font-weight:700;margin-top:3px;'>★ " & FORMAT(Fact_TMDB_Enriquecido[tmdb_rating], "0.0") & " · " & Fact_TMDB_Enriquecido[release_year] & "</div></div>",
+			        "",
+			        Fact_TMDB_Enriquecido[popularity], DESC
+			    )
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#0B0F19;border:2px solid #10B981;border-radius:14px;padding:14px 16px;font-family:Segoe UI,sans-serif;color:#F8FAFC;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>" &
+			"<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1E293B;padding-bottom:8px;'>" &
+			"<div><div style='font-size:10px;color:#10B981;font-weight:800;letter-spacing:1px;text-transform:uppercase;'>PRODUCTORA BOX OFFICE · TOP 3</div>" &
+			"<div style='font-size:19px;font-weight:900;color:#F8FAFC;'>" & vTitle & "</div></div>" &
+			"<div style='display:flex;gap:8px;'>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>TÍTULOS</div><div style='font-size:15px;font-weight:800;color:#F8FAFC;'>" & FORMAT(vTot, "#,##0") & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>RATING</div><div style='font-size:15px;font-weight:800;color:#F59E0B;'>★ " & vRat & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>TAQUILLA</div><div style='font-size:15px;font-weight:800;color:#10B981;'>" & vRev & "</div></div></div></div>" &
+			"<div style='margin:6px 0;'><div style='display:flex;justify-content:space-between;font-size:10px;color:#94A3B8;margin-bottom:3px;'><span>Mix Películas: <strong style='color:#38BDF8;'>" & vPctM & "%</strong> (" & FORMAT(vMov, "#,##0") & ")</span><span>Series: <strong style='color:#A855F7;'>" & (100 - vPctM) & "%</strong></span></div>" &
+			"<div style='width:100%;height:8px;background:#A855F7;border-radius:4px;overflow:hidden;'><div style='width:" & vPctM & "%;height:100%;background:linear-gradient(90deg,#10B981,#38BDF8);'></div></div></div>" &
+			"<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;align-items:center;'>" & Top3 & "</div></div>"
+		displayFolder: 07. Tooltips HTML
+		lineageTag: 6df0ddc2-c980-491a-b5a7-afc9d93562da
+
+	measure HTML_TT_08 =
+			VAR Sid = COALESCE(SELECTEDVALUE(Fact_Titulos[show_id]), SELECTEDVALUE(Fact_TMDB_Enriquecido[show_id]), MAXX(TOPN(1, Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[popularity], DESC, Fact_TMDB_Enriquecido[tmdb_id], ASC), Fact_TMDB_Enriquecido[show_id]))
+			VAR vTitle = COALESCE(LOOKUPVALUE(Fact_Titulos[title], Fact_Titulos[show_id], Sid), "Título")
+			VAR vType = COALESCE(LOOKUPVALUE(Fact_Titulos[type], Fact_Titulos[show_id], Sid), "Movie")
+			VAR vYear = FORMAT(COALESCE(LOOKUPVALUE(Fact_Titulos[release_year], Fact_Titulos[show_id], Sid), 0), "0")
+			VAR vDur = COALESCE(LOOKUPVALUE(Fact_Titulos[duration_raw], Fact_Titulos[show_id], Sid), "-")
+			VAR vDesc = COALESCE(LOOKUPVALUE(Fact_Titulos[description], Fact_Titulos[show_id], Sid), "")
+			VAR vPoster = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[poster_url], Fact_TMDB_Enriquecido[show_id], Sid), "")
+			VAR vRat = FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[tmdb_rating], Fact_TMDB_Enriquecido[show_id], Sid), 0), "0.0")
+			VAR vVotes = FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[tmdb_votes], Fact_TMDB_Enriquecido[show_id], Sid), 0), "#,##0")
+			VAR vBud = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[budget_usd], Fact_TMDB_Enriquecido[show_id], Sid), 0)
+			VAR vRev = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[revenue_usd], Fact_TMDB_Enriquecido[show_id], Sid), 0)
+			VAR vProd = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[production_company], Fact_TMDB_Enriquecido[show_id], Sid), "Netflix")
+			VAR vCast =
+			    CONCATENATEX(
+			        TOPN(4, FILTER(ALL(Dim_Talento_TMDB), Dim_Talento_TMDB[show_id] = Sid && Dim_Talento_TMDB[profile_url] <> ""), Dim_Talento_TMDB[billing_order], ASC, Dim_Talento_TMDB[person_id], ASC, Dim_Talento_TMDB[character_or_job], ASC),
+			        "<div style='display:flex;flex-direction:column;align-items:center;text-align:center;background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:6px 4px;'>" &
+			        "<img src='" & Dim_Talento_TMDB[profile_url] & "' style='width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid #38BDF8;margin-bottom:6px;'/>" &
+			        "<div style='font-size:11px;font-weight:700;color:#F8FAFC;line-height:1.15;'>" & Dim_Talento_TMDB[person_name] & "</div>" &
+			        "<div style='font-size:9.5px;color:#38BDF8;margin-top:2px;'>" & Dim_Talento_TMDB[role_type] & "</div></div>",
+			        "",
+			        Dim_Talento_TMDB[billing_order], ASC
+			    )
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#0B0F19;border:2px solid #10B981;border-radius:14px;padding:14px 16px;font-family:Segoe UI,sans-serif;color:#F8FAFC;display:flex;gap:16px;overflow:hidden;'>" &
+			IF(vPoster <> "", "<img src='" & vPoster & "' style='width:225px;height:335px;border-radius:12px;object-fit:cover;border:2.5px solid #10B981;box-shadow:0 12px 30px rgba(0,0,0,0.75);flex-shrink:0;align-self:center;'/>", "<div style='width:225px;height:335px;border-radius:12px;background:#111827;border:2px dashed #10B981;display:flex;align-items:center;justify-content:center;color:#94A3B8;font-size:13px;flex-shrink:0;align-self:center;'>Sin Portada</div>") &
+			"<div style='flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;'>" &
+			"<div><div style='font-size:11px;color:#10B981;font-weight:800;letter-spacing:1px;text-transform:uppercase;'>FICHA BOX OFFICE & ELENCO HD</div>" &
+			"<div style='font-size:23px;font-weight:900;color:#F8FAFC;line-height:1.15;margin:4px 0;'>" & vTitle & "</div>" &
+			"<div style='font-size:12px;color:#38BDF8;font-weight:600;'>" & vType & " · " & vYear & " · " & vDur & " · " & vProd & "</div>" &
+			"<div style='font-size:12.5px;color:#CBD5E1;line-height:1.45;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;'>" & vDesc & "</div></div>" &
+			"<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0;'>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:2.5px solid #F59E0B;border-radius:10px;padding:8px;text-align:center;'><div style='font-size:10px;color:#94A3B8;font-weight:700;'>RATING TMDb</div><div style='font-size:18px;font-weight:800;color:#F59E0B;'>★ " & vRat & "</div><div style='font-size:9.5px;color:#64748B;'>" & vVotes & " votos</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:2.5px solid #38BDF8;border-radius:10px;padding:8px;text-align:center;'><div style='font-size:10px;color:#94A3B8;font-weight:700;'>PRESUPUESTO</div><div style='font-size:17px;font-weight:800;color:#F8FAFC;'>" & IF(vBud > 0, "$" & FORMAT(vBud / 1000000, "#,##0.0") & "M", vDur) & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:2.5px solid #10B981;border-radius:10px;padding:8px;text-align:center;'><div style='font-size:10px;color:#94A3B8;font-weight:700;'>TAQUILLA</div><div style='font-size:17px;font-weight:800;color:#10B981;'>" & IF(vRev > 0, "$" & FORMAT(vRev / 1000000, "#,##0.0") & "M", "Streaming") & "</div></div></div>" &
+			"<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:8px;'>" & vCast & "</div></div></div>"
+		displayFolder: 07. Tooltips HTML
+		lineageTag: 1a9f7154-ba04-4db9-ae0b-859268e27687
+
+	measure HTML_TT_09 =
+			VAR Sid = COALESCE(SELECTEDVALUE(Fact_Titulos[show_id]), SELECTEDVALUE(Fact_TMDB_Enriquecido[show_id]), MAXX(TOPN(1, Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[popularity], DESC, Fact_TMDB_Enriquecido[tmdb_id], ASC), Fact_TMDB_Enriquecido[show_id]))
+			VAR vTitle = COALESCE(LOOKUPVALUE(Fact_Titulos[title], Fact_Titulos[show_id], Sid), "Título")
+			VAR vType = COALESCE(LOOKUPVALUE(Fact_Titulos[type], Fact_Titulos[show_id], Sid), "Movie")
+			VAR vYear = FORMAT(COALESCE(LOOKUPVALUE(Fact_Titulos[release_year], Fact_Titulos[show_id], Sid), 0), "0")
+			VAR vDur = COALESCE(LOOKUPVALUE(Fact_Titulos[duration_raw], Fact_Titulos[show_id], Sid), "-")
+			VAR vDesc = COALESCE(LOOKUPVALUE(Fact_Titulos[description], Fact_Titulos[show_id], Sid), "")
+			VAR vPoster = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[poster_url], Fact_TMDB_Enriquecido[show_id], Sid), "")
+			VAR vRat = FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[tmdb_rating], Fact_TMDB_Enriquecido[show_id], Sid), 0), "0.0")
+			VAR vVotes = FORMAT(COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[tmdb_votes], Fact_TMDB_Enriquecido[show_id], Sid), 0), "#,##0")
+			VAR vBud = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[budget_usd], Fact_TMDB_Enriquecido[show_id], Sid), 0)
+			VAR vRev = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[revenue_usd], Fact_TMDB_Enriquecido[show_id], Sid), 0)
+			VAR vProd = COALESCE(LOOKUPVALUE(Fact_TMDB_Enriquecido[production_company], Fact_TMDB_Enriquecido[show_id], Sid), "Netflix")
+			VAR vCast =
+			    CONCATENATEX(
+			        TOPN(4, FILTER(ALL(Dim_Talento_TMDB), Dim_Talento_TMDB[show_id] = Sid && Dim_Talento_TMDB[profile_url] <> ""), Dim_Talento_TMDB[billing_order], ASC, Dim_Talento_TMDB[person_id], ASC, Dim_Talento_TMDB[character_or_job], ASC),
+			        "<div style='display:flex;flex-direction:column;align-items:center;text-align:center;background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:6px 4px;'>" &
+			        "<img src='" & Dim_Talento_TMDB[profile_url] & "' style='width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid #38BDF8;margin-bottom:6px;'/>" &
+			        "<div style='font-size:11px;font-weight:700;color:#F8FAFC;line-height:1.15;'>" & Dim_Talento_TMDB[person_name] & "</div>" &
+			        "<div style='font-size:9.5px;color:#38BDF8;margin-top:2px;'>" & Dim_Talento_TMDB[role_type] & "</div></div>",
+			        "",
+			        Dim_Talento_TMDB[billing_order], ASC
+			    )
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#0B0F19;border:2px solid #E50914;border-radius:14px;padding:14px 16px;font-family:Segoe UI,sans-serif;color:#F8FAFC;display:flex;gap:16px;overflow:hidden;'>" &
+			IF(vPoster <> "", "<img src='" & vPoster & "' style='width:225px;height:335px;border-radius:12px;object-fit:cover;border:2.5px solid #E50914;box-shadow:0 12px 30px rgba(0,0,0,0.75);flex-shrink:0;align-self:center;'/>", "<div style='width:225px;height:335px;border-radius:12px;background:#111827;border:2px dashed #E50914;display:flex;align-items:center;justify-content:center;color:#94A3B8;font-size:13px;flex-shrink:0;align-self:center;'>Sin Portada</div>") &
+			"<div style='flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;'>" &
+			"<div><div style='font-size:11px;color:#E50914;font-weight:800;letter-spacing:1px;text-transform:uppercase;'>VISTA RÁPIDA DE TÍTULO · PORTADA & ELENCO HD</div>" &
+			"<div style='font-size:23px;font-weight:900;color:#F8FAFC;line-height:1.15;margin:4px 0;'>" & vTitle & "</div>" &
+			"<div style='font-size:12px;color:#38BDF8;font-weight:600;'>" & vType & " · " & vYear & " · " & vDur & " · " & vProd & "</div>" &
+			"<div style='font-size:12.5px;color:#CBD5E1;line-height:1.45;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;'>" & vDesc & "</div></div>" &
+			"<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0;'>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:2.5px solid #F59E0B;border-radius:10px;padding:8px;text-align:center;'><div style='font-size:10px;color:#94A3B8;font-weight:700;'>RATING TMDb</div><div style='font-size:18px;font-weight:800;color:#F59E0B;'>★ " & vRat & "</div><div style='font-size:9.5px;color:#64748B;'>" & vVotes & " votos</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:2.5px solid #38BDF8;border-radius:10px;padding:8px;text-align:center;'><div style='font-size:10px;color:#94A3B8;font-weight:700;'>PRESUPUESTO</div><div style='font-size:17px;font-weight:800;color:#F8FAFC;'>" & IF(vBud > 0, "$" & FORMAT(vBud / 1000000, "#,##0.0") & "M", vDur) & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-top:2.5px solid #10B981;border-radius:10px;padding:8px;text-align:center;'><div style='font-size:10px;color:#94A3B8;font-weight:700;'>TAQUILLA</div><div style='font-size:17px;font-weight:800;color:#10B981;'>" & IF(vRev > 0, "$" & FORMAT(vRev / 1000000, "#,##0.0") & "M", "Streaming") & "</div></div></div>" &
+			"<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:8px;'>" & vCast & "</div></div></div>"
+		displayFolder: 07. Tooltips HTML
+		lineageTag: cb4dcd4f-bc7c-459f-ac8c-ba9918b26118
+
+	measure HTML_TT_10 =
+			VAR vTitle = COALESCE("Estrenos " & FORMAT(SELECTEDVALUE(Fact_Titulos[release_year]), "0"), "Estrenos")
+			VAR vTot = COALESCE([Total Títulos], 0)
+			VAR vMov = COALESCE([Total Películas], 0)
+			VAR vPctM = INT(ROUND(COALESCE([% Películas], 0) * 100, 0))
+			VAR vRat = FORMAT(COALESCE([Rating TMDb Promedio], 0), "0.00")
+			VAR vRev = "$" & FORMAT(COALESCE([Taquilla Total USD], 0) / 1000000, "#,##0.0") & "M"
+			VAR Top3 =
+			    CONCATENATEX(
+			        TOPN(3, FILTER(Fact_TMDB_Enriquecido, Fact_TMDB_Enriquecido[poster_url] <> ""), Fact_TMDB_Enriquecido[popularity], DESC, Fact_TMDB_Enriquecido[tmdb_rating], DESC, Fact_TMDB_Enriquecido[show_id], ASC),
+			        "<div style='background:#0F172A;border:1px solid #1E293B;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;'>" &
+			        "<img src='" & Fact_TMDB_Enriquecido[poster_url] & "' style='width:142px;height:210px;border-radius:8px;object-fit:cover;border:2px solid #F59E0B;margin-bottom:8px;box-shadow:0 8px 20px rgba(0,0,0,0.65);'/>" &
+			        "<div style='font-size:12.5px;font-weight:800;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;'>" & Fact_TMDB_Enriquecido[title] & "</div>" &
+			        "<div style='font-size:11px;color:#F59E0B;font-weight:700;margin-top:3px;'>★ " & FORMAT(Fact_TMDB_Enriquecido[tmdb_rating], "0.0") & " · " & Fact_TMDB_Enriquecido[release_year] & "</div></div>",
+			        "",
+			        Fact_TMDB_Enriquecido[popularity], DESC
+			    )
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:#0B0F19;border:2px solid #F59E0B;border-radius:14px;padding:14px 16px;font-family:Segoe UI,sans-serif;color:#F8FAFC;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>" &
+			"<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1E293B;padding-bottom:8px;'>" &
+			"<div><div style='font-size:10px;color:#F59E0B;font-weight:800;letter-spacing:1px;text-transform:uppercase;'>ESTRENOS DEL AÑO · TOP 3 PORTADAS</div>" &
+			"<div style='font-size:19px;font-weight:900;color:#F8FAFC;'>" & vTitle & "</div></div>" &
+			"<div style='display:flex;gap:8px;'>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>TÍTULOS</div><div style='font-size:15px;font-weight:800;color:#F8FAFC;'>" & FORMAT(vTot, "#,##0") & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>RATING</div><div style='font-size:15px;font-weight:800;color:#F59E0B;'>★ " & vRat & "</div></div>" &
+			"<div style='background:#111827;border:1px solid #1F2937;border-radius:8px;padding:6px 10px;text-align:center;'><div style='font-size:9px;color:#94A3B8;'>TAQUILLA</div><div style='font-size:15px;font-weight:800;color:#10B981;'>" & vRev & "</div></div></div></div>" &
+			"<div style='margin:6px 0;'><div style='display:flex;justify-content:space-between;font-size:10px;color:#94A3B8;margin-bottom:3px;'><span>Mix Películas: <strong style='color:#38BDF8;'>" & vPctM & "%</strong> (" & FORMAT(vMov, "#,##0") & ")</span><span>Series: <strong style='color:#A855F7;'>" & (100 - vPctM) & "%</strong></span></div>" &
+			"<div style='width:100%;height:8px;background:#A855F7;border-radius:4px;overflow:hidden;'><div style='width:" & vPctM & "%;height:100%;background:linear-gradient(90deg,#F59E0B,#38BDF8);'></div></div></div>" &
+			"<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;align-items:center;'>" & Top3 & "</div></div>"
+		displayFolder: 07. Tooltips HTML
+		lineageTag: cd3bb754-8811-4e5a-95bc-927f1a6a3f4f
+
+	measure HTML_Portada_Hero =
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;background:transparent;padding:10px 8px;font-family:Segoe UI,sans-serif;color:#F8FAFC;display:flex;flex-direction:column;justify-content:center;gap:16px;overflow:hidden;'>" &
+			"<div style='display:inline-flex;align-items:center;gap:8px;width:fit-content;background:rgba(229,9,20,0.18);border:1px solid #E50914;padding:5px 14px;border-radius:20px;font-size:11px;font-weight:800;color:#F87171;letter-spacing:1.2px;text-transform:uppercase;'>POWER BI PBIP · PYTHON ML & NLP · TMDb API</div>" &
+			"<div><div style='font-size:44px;font-weight:900;line-height:1.05;letter-spacing:-0.5px;color:#FFFFFF;'>STREAMING<br/><span style='color:#E50914;'>ANALYTICS</span> &amp; <span style='color:#F59E0B;'>DATA SCIENCE</span></div>" &
+			"<div style='font-size:14.5px;color:#E2E8F0;line-height:1.5;margin-top:12px;max-width:560px;'>Plataforma ejecutiva 360° sobre el catálogo global de Netflix enriquecido con TMDb: Clustering NLP, Motor Recomendador IA, Box Office, Elenco HD y Storytelling temático.</div></div>" &
+			"<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:580px;'>" &
+			"<div style='background:rgba(15,23,42,0.85);border:1px solid #1E293B;border-top:2.5px solid #E50914;border-radius:10px;padding:10px;'><div style='font-size:18px;font-weight:900;color:#FFF;'>8,807</div><div style='font-size:9.5px;color:#E2E8F0;'>TÍTULOS</div></div>" &
+			"<div style='background:rgba(15,23,42,0.85);border:1px solid #1E293B;border-top:2.5px solid #F59E0B;border-radius:10px;padding:10px;'><div style='font-size:18px;font-weight:900;color:#F59E0B;'>8,477</div><div style='font-size:9.5px;color:#E2E8F0;'>PORTADAS HD</div></div>" &
+			"<div style='background:rgba(15,23,42,0.85);border:1px solid #1E293B;border-top:2.5px solid #10B981;border-radius:10px;padding:10px;'><div style='font-size:18px;font-weight:900;color:#10B981;'>97.1%</div><div style='font-size:9.5px;color:#E2E8F0;'>COBERTURA TMDb</div></div>" &
+			"<div style='background:rgba(15,23,42,0.85);border:1px solid #1E293B;border-top:2.5px solid #38BDF8;border-radius:10px;padding:10px;'><div style='font-size:18px;font-weight:900;color:#38BDF8;'>53.5K</div><div style='font-size:9.5px;color:#E2E8F0;'>CRÉDITOS HD</div></div></div>" &
+			"<div style='display:flex;align-items:center;gap:12px;margin-top:4px;'>" &
+			"<img src='https://avatars.githubusercontent.com/u/38921558?v=4' style='width:42px;height:42px;border-radius:50%;border:2px solid #E50914;object-fit:cover;'/>" &
+			"<div><div style='font-size:13px;font-weight:800;color:#F8FAFC;'>Ing. Juancito Peña Vizcaíno</div>" &
+			"<div style='font-size:11px;color:#E2E8F0;'>Data Analyst · Full Stack Dev · AI &amp; API Expert · Líder I+D+i</div></div></div></div>"
+		displayFolder: 04. Visuales HTML
+		lineageTag: 7f4a9c2e-8b1d-4e3a-9c5f-2a7b8d9e0f1a
+
+	column Dummy
+		dataType: string
+		isHidden
+		lineageTag: 0e5490b2-d0fd-47f8-bb05-d30da53e8fb4
+		summarizeBy: none
+		sourceColumn: Dummy
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = #table(type table [Dummy = text], {{"OK"}})
+				in
+				    Origen
+

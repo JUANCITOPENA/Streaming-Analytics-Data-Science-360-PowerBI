@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1804.8327019895096,
+            "y": 2
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "5c49453f-36db-493c-b064-0f7980907209",
+          "size": {
+            "height": 1000,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1140.094350785552,
+            "y": 119.15941639855316
+          },
+          "nodeIndex": "Bridge_Director",
+          "nodeLineageTag": "d1919f2e-ba7c-47d7-b17a-e6a3e5499280",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 385.69139163951309,
+            "y": 45
+          },
+          "nodeIndex": "Bridge_Elenco",
+          "nodeLineageTag": "e6c26ce6-d0da-4510-bd55-3047ce4e3910",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1457.7702836929157,
+            "y": 345.77169295135582
+          },
+          "nodeIndex": "Bridge_Genero",
+          "nodeLineageTag": "27bd7870-260b-4db5-ba12-5d4dacaffd61",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 862.83270198950959,
+            "y": 0
+          },
+          "nodeIndex": "Bridge_Pais",
+          "nodeLineageTag": "12ece838-a1a2-4c97-9ec1-05f8dba2d244",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 86.131052887251826,
+            "y": 147.89825409096511
+          },
+          "nodeIndex": "Dim_Calendario",
+          "nodeLineageTag": "c89ed9a9-adce-453e-ba27-f289ad7ee7d3",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 376.79443151092232,
+            "y": 856.958420791925
+          },
+          "nodeIndex": "Dim_Clusters",
+          "nodeLineageTag": "4495fe7c-4ca2-4aa3-9d7d-8695a4430d1b",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1437.8327019895096,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Perfiles",
+          "nodeLineageTag": "72e9573b-02b0-4aab-a1a6-52b148f4d45e",
+          "size": {
+            "height": 204,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 74,
+            "y": 442.94278240651329
+          },
+          "nodeIndex": "Dim_Talento_TMDB",
+          "nodeLineageTag": "3109adcb-cf6b-4bc8-908e-a5f316597e66",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 394.4815002469436,
+            "y": 315
+          },
+          "nodeIndex": "Fact_Recomendaciones",
+          "nodeLineageTag": "238558b7-25e8-4778-99ce-6fb10f0124dd",
+          "size": {
+            "height": 326,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 788.33121793662042,
+            "y": 269.84705377444607
+          },
+          "nodeIndex": "Fact_Titulos",
+          "nodeLineageTag": "5fbd1017-f2a2-4852-a033-dfcbd260f2cd",
+          "size": {
+            "height": 614,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1169.868008103982,
+            "y": 335.91222777977373
+          },
+          "nodeIndex": "Fact_TMDB_Enriquecido",
+          "nodeLineageTag": "4b7f8954-a1b5-449c-be09-bfa348d344cc",
+          "size": {
+            "height": 532,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

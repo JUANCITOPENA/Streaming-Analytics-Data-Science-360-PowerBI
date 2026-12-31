@@ -1,0 +1,41 @@
+relationship aff4b635-ee60-488f-b8b9-ea9286af600f
+	fromColumn: Fact_Titulos.date_added
+	toColumn: Dim_Calendario.date
+
+relationship 0c3038b8-ad41-4064-89d3-3d85a5a4c757
+	fromColumn: Fact_Titulos.cluster_id
+	toColumn: Dim_Clusters.cluster_id
+
+relationship 393169bc-f76c-481f-acc7-b6a6f98e45af
+	crossFilteringBehavior: bothDirections
+	fromColumn: Bridge_Genero.show_id
+	toColumn: Fact_Titulos.show_id
+
+relationship 96ba6b7d-0b12-4ef4-ad5e-13a3c0094ddc
+	crossFilteringBehavior: bothDirections
+	fromColumn: Bridge_Pais.show_id
+	toColumn: Fact_Titulos.show_id
+
+relationship 0c8c9b04-8128-404a-b5f4-7b0f209a066e
+	crossFilteringBehavior: bothDirections
+	fromColumn: Bridge_Director.show_id
+	toColumn: Fact_Titulos.show_id
+
+relationship d090db05-be19-46e2-87d0-b1ed6affbc9d
+	crossFilteringBehavior: bothDirections
+	fromColumn: Bridge_Elenco.show_id
+	toColumn: Fact_Titulos.show_id
+
+relationship b2f45bb1-8f8a-40ff-9308-dc574a1784ca
+	fromColumn: Fact_Recomendaciones.show_id
+	toColumn: Fact_Titulos.show_id
+
+relationship 864b7c06-7823-471b-8228-96fa2ea012b7
+	crossFilteringBehavior: bothDirections
+	fromColumn: Fact_TMDB_Enriquecido.show_id
+	toColumn: Fact_Titulos.show_id
+
+relationship 40907f2e-683d-4b62-9c91-80571cc93027
+	fromColumn: Dim_Talento_TMDB.show_id
+	toColumn: Fact_Titulos.show_id
+

@@ -1,0 +1,70 @@
+table Fact_Recomendaciones
+	lineageTag: 238558b7-25e8-4778-99ce-6fb10f0124dd
+
+	column show_id
+		dataType: string
+		lineageTag: bc86cddb-116f-4930-9137-ac908869b6a0
+		summarizeBy: none
+		sourceColumn: show_id
+
+	column rec_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 78a9ac3a-a57f-4c44-96b0-d9049a34732b
+		summarizeBy: none
+		sourceColumn: rec_rank
+
+	column rec_show_id
+		dataType: string
+		lineageTag: 2a89a42d-1077-44c8-823a-74d3b95b6893
+		summarizeBy: none
+		sourceColumn: rec_show_id
+
+	column rec_title
+		dataType: string
+		lineageTag: 4d8a821f-ab87-4a8a-9846-2f82298db835
+		summarizeBy: none
+		sourceColumn: rec_title
+
+	column rec_type
+		dataType: string
+		lineageTag: 223675c6-dda0-4c8e-8bdb-f1918168ac99
+		summarizeBy: none
+		sourceColumn: rec_type
+
+	column rec_release_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e5cbebf-5d71-4d2c-b43a-741fe6572a31
+		summarizeBy: none
+		sourceColumn: rec_release_year
+
+	column rec_rating
+		dataType: string
+		lineageTag: 82b71310-91d1-4048-b040-60d6a303aef1
+		summarizeBy: none
+		sourceColumn: rec_rating
+
+	column rec_primary_genre
+		dataType: string
+		lineageTag: 5bd0bb2e-b0e1-4eb4-a01a-f13c16e811ec
+		summarizeBy: none
+		sourceColumn: rec_primary_genre
+
+	column similarity_score
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9dc69865-b83c-4db9-ae36-550458fd6f66
+		summarizeBy: none
+		sourceColumn: similarity_score
+
+	partition Fact_Recomendaciones = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\Fact_Recomendaciones.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"show_id", type text}, {"rec_rank", Int64.Type}, {"rec_show_id", type text}, {"rec_title", type text}, {"rec_type", type text}, {"rec_release_year", Int64.Type}, {"rec_rating", type text}, {"rec_primary_genre", type text}, {"similarity_score", type number}}, "en-US")
+				in
+				    Tipos
+

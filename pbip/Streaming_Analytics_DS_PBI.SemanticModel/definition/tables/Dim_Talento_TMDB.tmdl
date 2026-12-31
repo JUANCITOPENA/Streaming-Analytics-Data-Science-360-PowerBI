@@ -1,0 +1,77 @@
+table Dim_Talento_TMDB
+	lineageTag: 3109adcb-cf6b-4bc8-908e-a5f316597e66
+
+	column show_id
+		dataType: string
+		lineageTag: 4fa6efe7-f49f-483d-89a5-f267451594ff
+		summarizeBy: none
+		sourceColumn: show_id
+
+	column tmdb_id
+		dataType: int64
+		formatString: 0
+		lineageTag: dfc708f4-2531-4159-ad03-faba028e2b24
+		summarizeBy: none
+		sourceColumn: tmdb_id
+
+	column title
+		dataType: string
+		lineageTag: c24afb81-c07d-4fe5-b021-c7ab24b89af0
+		summarizeBy: none
+		sourceColumn: title
+
+	column person_id
+		dataType: int64
+		formatString: 0
+		lineageTag: afa123de-255d-49a1-afdc-5d501b75b162
+		summarizeBy: none
+		sourceColumn: person_id
+
+	column person_name
+		dataType: string
+		lineageTag: ca5663f1-9952-456c-8fed-b0bcec576cdd
+		summarizeBy: none
+		sourceColumn: person_name
+
+	column role_type
+		dataType: string
+		lineageTag: 40616510-2b56-4460-8033-8ab300858f94
+		summarizeBy: none
+		sourceColumn: role_type
+
+	column character_or_job
+		dataType: string
+		lineageTag: 5150e1c6-0f64-4c75-93f6-32ef34a6e7e5
+		summarizeBy: none
+		sourceColumn: character_or_job
+
+	column profile_url
+		dataType: string
+		lineageTag: efe5b994-e6ec-497c-97b6-51098661f95e
+		summarizeBy: none
+		sourceColumn: profile_url
+
+	column popularity
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: fed79e45-a21e-49b4-8a34-88f96a98cbd6
+		summarizeBy: none
+		sourceColumn: popularity
+
+	column billing_order
+		dataType: int64
+		formatString: 0
+		lineageTag: eaa1fc79-6550-4a37-8ddd-494bc5532dc5
+		summarizeBy: none
+		sourceColumn: billing_order
+
+	partition Dim_Talento_TMDB = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\Dim_Talento_TMDB.csv"), [Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"show_id", type text}, {"tmdb_id", Int64.Type}, {"title", type text}, {"person_id", Int64.Type}, {"person_name", type text}, {"role_type", type text}, {"character_or_job", type text}, {"profile_url", type text}, {"popularity", type number}, {"billing_order", Int64.Type}}, "en-US")
+				in
+				    Tipos
+

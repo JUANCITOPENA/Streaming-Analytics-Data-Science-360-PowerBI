@@ -1,0 +1,67 @@
+{
+  "total_titles": 8807,
+  "movies": 6131,
+  "tv_shows": 2676,
+  "avg_movie_min": 99.6,
+  "avg_seasons": 1.76,
+  "avg_lag_years": 4.69,
+  "clusters": [
+    {
+      "cluster_id": 0,
+      "cluster_name": "C1: Action & Action Adventure",
+      "top_keywords": "action, action adventure, adventure, movies, comedies, comedies international",
+      "titles_count": 1487
+    },
+    {
+      "cluster_id": 1,
+      "cluster_name": "C2: Tv & Tv Shows",
+      "top_keywords": "tv, tv shows, shows, international tv, shows tv, crime",
+      "titles_count": 1152
+    },
+    {
+      "cluster_id": 2,
+      "cluster_name": "C3: Independent Movies & Independent",
+      "top_keywords": "independent movies, independent, dramas independent, movies, dramas, thrillers",
+      "titles_count": 1097
+    },
+    {
+      "cluster_id": 3,
+      "cluster_name": "C4: Horror Movies & Horror",
+      "top_keywords": "horror movies, horror, movies, movies international, movies thrillers, movies horror",
+      "titles_count": 356
+    },
+    {
+      "cluster_id": 4,
+      "cluster_name": "C5: Movies & Dramas International",
+      "top_keywords": "movies, dramas international, dramas, international movies, international, family movies",
+      "titles_count": 2036
+    },
+    {
+      "cluster_id": 5,
+      "cluster_name": "C6: Tv & Tv Shows",
+      "top_keywords": "tv, tv shows, shows, kids, kids tv, tv tv",
+      "titles_count": 1390
+    },
+    {
+      "cluster_id": 6,
+      "cluster_name": "C7: Documentaries & Documentaries International",
+      "top_keywords": "documentaries, documentaries international, documentaries movie, documentaries documentaries, movies documentaries, movies",
+      "titles_count": 898
+    },
+    {
+      "cluster_id": 7,
+      "cluster_name": "C8: Stand & Comedy",
+      "top_keywords": "stand, comedy, stand comedy, comedy movie, comedy stand, comedian",
+      "titles_count": 391
+    }
+  ],
+  "bridge_rows": {
+    "Bridge_Genero": 19323,
+    "Bridge_Pais": 10012,
+    "Bridge_Director": 6978,
+    "Bridge_Elenco": 35125,
+    "Fact_Recomendaciones": 44035,
+    "Dim_Calendario": 5017
+  },
+  "avg_top1_similarity": 0.5187
+}

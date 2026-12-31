@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Streaming_Analytics_DS_PBI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "242b6c75-9780-41b8-a720-befc7a15db0d"
+  }
+}

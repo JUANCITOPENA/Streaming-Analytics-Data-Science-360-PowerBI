@@ -1,0 +1,43 @@
+[
+  {
+    "name": "RegisteredResources",
+    "type": "RegisteredResources",
+    "items": [
+      {
+        "name": "facebook_hd2531297433564017.png",
+        "path": "facebook_hd2531297433564017.png",
+        "type": "Image"
+      },
+      {
+        "name": "github_logo_icon_2292788960284355868838.webp",
+        "path": "github_logo_icon_2292788960284355868838.webp",
+        "type": "Image"
+      },
+      {
+        "name": "instagram_hd19592966905501508.png",
+        "path": "instagram_hd19592966905501508.png",
+        "type": "Image"
+      },
+      {
+        "name": "linkedin_hd57828842806193.png",
+        "path": "linkedin_hd57828842806193.png",
+        "type": "Image"
+      },
+      {
+        "name": "portada_inventario_360.jpg",
+        "path": "portada_inventario_360.jpg",
+        "type": "Image"
+      },
+      {
+        "name": "Tema_Inventario_JPV.json",
+        "path": "Tema_Inventario_JPV.json",
+        "type": "CustomTheme"
+      },
+      {
+        "name": "youtube_hd21456919238009708.png",
+        "path": "youtube_hd21456919238009708.png",
+        "type": "Image"
+      }
+    ]
+  }
+]
