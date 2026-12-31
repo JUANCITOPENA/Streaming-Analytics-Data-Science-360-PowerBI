@@ -61,6 +61,11 @@
           "type": "Image"
         },
         {
+          "name": "kaggle_logo.png",
+          "path": "kaggle_logo.png",
+          "type": "Image"
+        },
+        {
           "name": "linkedin_hd57828842806193.png",
           "path": "linkedin_hd57828842806193.png",
           "type": "Image"
@@ -68,6 +73,11 @@
         {
           "name": "portada_streaming_360.jpg",
           "path": "portada_streaming_360.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "tmdb_logo.png",
+          "path": "tmdb_logo.png",
           "type": "Image"
         },
         {
