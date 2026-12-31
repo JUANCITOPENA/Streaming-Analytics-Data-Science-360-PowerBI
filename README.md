@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="docs/images/00_portada_3d_hd.jpg" alt="Portada Streaming Analytics & Data Science 360" width="100%" style="border-radius: 12px;" />
+<img src="assets/Screenshot_20.png" alt="Portada Ejecutiva Streaming Analytics & Data Science 360" width="100%" style="border-radius: 12px;" />
 
 # 🎬 Streaming Analytics & Data Science 360° — TMDb Pro
 
-### 🚀 Plataforma Ejecutiva End-to-End de Análisis de Datos, Ciencia de Datos (NLP/ML), API TMDb & Power BI (`PBIP` / `PBIR` / `TMDL` / `DAX` / `HTML Content`)
+### 🚀 Plataforma Ejecutiva End-to-End de Análisis de Datos, Ciencia de Datos (NLP / ML), API TMDb & Power BI (`PBIP` / `PBIR` / `TMDL` / `DAX` / `HTML Content`)
 
 [![Power BI](https://img.shields.io/badge/Power%20BI-PBIP%20%7C%20PBIR%20%7C%20TMDL-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
 [![Python ML](https://img.shields.io/badge/Python%20ML-TF--IDF%20%7C%20K--Means%20%7C%20SVD-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://scikit-learn.org/)
@@ -17,209 +17,240 @@
 
 ---
 
-## 📖 1. Caso de Portafolio: Data Analytics & Data Science Aplicado al Streaming Global
+## 📖 1. Resumen Ejecutivo & Caso de Portafolio
 
-> **Perfil del Proyecto:** Solución analítica y de Ciencia de Datos **End-to-End** que integra el catálogo global de **Netflix (8,807 títulos de Kaggle)**, enriquecimiento masivo mediante **TMDb API v3 (8,551 títulos · 97.1% cobertura)**, **Machine Learning / NLP en Python** (*Clustering K-Means, TruncatedSVD 2D y Motor Recomendador por Similitud de Coseno*) y un **Dashboard Ejecutivo en Power BI (`PBIP/PBIR/TMDL`)** con **12 páginas interactivas, 10 Tooltips panorámicos HTML/SVG, 8,477 portadas HD y 53,592 créditos con fotos reales**.
+> **Perfil del Proyecto:** Solución analítica y de Ciencia de Datos **End-to-End** que combina el catálogo global de **Netflix (`8,807` títulos de Kaggle)**, enriquecimiento masivo mediante **TMDb API v3 (`8,551` títulos · `97.1%` de cobertura)**, **Machine Learning / NLP en Python** (*TF-IDF, Clustering K-Means, TruncatedSVD 2D y Motor Recomendador por Similitud de Coseno*) y un **Dashboard Ejecutivo en Power BI (`PBIP/PBIR/TMDL`)** con **12 páginas interactivas, 10 Tooltips panorámicos HTML/SVG, `8,477` portadas HD y `53,592` créditos con fotos reales**.
 
-### 🚨 1.1 El Problema de Negocio
-En plataformas OTT y estudios de contenido, las decisiones de adquisición, producción y retención suelen fallar por cuatro puntos ciegos:
-1. **Catálogos masivos sin segmentación semántica real:** los géneros tradicionales son demasiado amplios para detectar nichos emergentes (ej. *IA & Tech*, *Terror de alto ROI*, *Estacionales Q4*).
-2. **Fatiga de decisión del usuario:** sin motores de recomendación semántica (*content-based NLP*), los usuarios abandonan en los primeros 90 segundos.
-3. **Ceguera financiera Box Office vs. Streaming:** los datasets públicos de catálogos no incluyen presupuesto, taquilla (`revenue`), ROI ni calificaciones globales de audiencia.
-4. **Dashboards planos sin contexto visual:** tablas de texto sin portadas HD, sin rostros de elenco/directores y con métricas `N/D` que rompen la experiencia ejecutiva.
-
-### 💡 1.2 Solución End-to-End Implementada
-| Capa | Tecnología | Entregable / Logro Clave |
-| :--- | :--- | :--- |
-| **📥 Ingesta & API** | Python + TMDb API v3 (Rate Limiter `16 req/s` + Caché JSON) | **8,551 títulos enriquecidos (`97.1%`)**, **8,477 portadas HD**, **1,815 taquillas reales** y **53,592 créditos con fotos** en `19.5 min` con **0 bloqueos**. |
-| **🧠 Ciencia de Datos** | `Scikit-Learn` (`TF-IDF`, `MiniBatchKMeans`, `TruncatedSVD`, `Cosine Similarity`) | **8 Clusters Semánticos NLP**, coordenadas 2D SVD, análisis de tono de sinopsis y **44,035 recomendaciones Top-5** (`51.87%` Match Top-1 promedio). |
-| **⭐ Modelado Kimball** | Power BI `TMDL` (12 tablas + Excel Maestro `Streaming_Master_DB.xlsx`) | Esquema en Estrella + 4 tablas puente (`Género`, `País`, `Director`, `Elenco`) sin ciclos ambiguos ni auto-filtrado. |
-| **🎨 UI/UX Ejecutiva** | Power BI `PBIR` + `50 Medidas DAX` + `HTML Content` | **12 páginas sin scroll** + **10 Tooltips Panorámicos HTML/SVG** (`780×500` y `860×520`) + botón universal **`🧹 Limpiar Filtros`**. |
+### 🏆 Cifras Reales Auditadas del Proyecto
+| Dimensión | Métrica Real | Impacto Analítico |
+| :--- | :---: | :--- |
+| **🎬 Catálogo Global** | **`8,807` títulos** (`6,131` Películas · `2,676` Series) | 100% auditado en Modelo Estrella Kimball (`33` columnas en `Fact_Titulos`). |
+| **🌐 Enriquecimiento TMDb** | **`8,551` títulos (`97.1%`)** · **`8,477` Portadas HD** | Extracción segura con Rate Limiter (`16 req/s`), caché JSON y Excel Maestro. |
+| **💰 Box Office Analizado** | **`$139,259.0M` Taquilla** · **`$47,056.9M` Presupuesto** | **`$91,719.5M`** de utilidad bruta acumulada y Rating TMDb medio **`6.48 / 10`**. |
+| **👥 Talento & Elenco HD** | **`53,592` créditos** (Actores, Personajes, Directores, Productores) | Galerías interactivas con fotos reales en fichas y tooltips. |
+| **🧠 Inteligencia Artificial** | **`8` Clusters NLP** · **`44,035` Recomendaciones Top-5** | **`51.9%`** de similitud coseno promedio en el Top-1 sin historial de usuario. |
 
 ---
 
-## 🏗️ 2. Arquitectura Técnica End-to-End
+## 🗄️ 2. Arquitectura de Datos & Diagrama del Modelo Estrella
 
-```mermaid
-flowchart LR
-    A["📂 Kaggle Dataset\nnetflix_titles.csv\n(8,807 títulos)"] --> B["🐍 pipeline_ds.py\nLimpieza + TF-IDF\nK-Means (8) + SVD 2D\nCosine Similarity Top-5"]
-    B --> C["⭐ Modelo Estrella CSV\ndata/model_star/\n(Fact + Dims + Bridges)"]
-    D["🌐 TMDb API v3\nRate Limiter 16 req/s\n.env Zero Trust"] --> E["🐍 enrich_tmdb_full.py\nCaché tmdb_cache.json\nCheckpoints c/250"]
-    E --> C
-    E --> F["📊 Excel Maestro\nStreaming_Master_DB.xlsx\n(Respaldo 3 hojas)"]
-    C --> G["⚡ Power BI PBIP/TMDL\n12 Tablas · 50 Medidas\n12 Páginas + 10 Tooltips"]
-    G --> H["🛡️ Zero-Frown Gate\nvalidar_tmdl_pbip_global.py\n(0 Errores Verificados)"]
-```
-
----
-
-## 🗄️ 3. Modelo Semántico (12 Tablas & 50 Medidas DAX)
-
-### 3.1 Tablas del Modelo Estrella (`data/model_star/`)
-| Tabla | Filas | Rol en el Modelo | Relación Principal |
-| :--- | :---: | :--- | :--- |
-| **`Fact_Titulos`** | `8,807` | Hechos principal + Clusters ML + SVD + Flags temáticos (`33` cols) | Centro del Estrella (`show_id`) |
-| **`Fact_TMDB_Enriquecido`** | `8,551` | Portadas HD, Presupuesto, Taquilla, ROI, Rating TMDb, Productora | `Fact_TMDB_Enriquecido[show_id] ↔ Fact_Titulos[show_id]` |
-| **`Dim_Talento_TMDB`** | `53,592` | Actores, Personajes, Directores y Productores con fotos HD | `Dim_Talento_TMDB[show_id] → Fact_Titulos[show_id]` (Única) |
-| **`Fact_Recomendaciones`** | `44,035` | Top 5 títulos más similares por `show_id` (`similarity_score`) | `Fact_Recomendaciones[show_id] → Fact_Titulos[show_id]` (Única) |
-| **`Dim_Calendario`** | `5,017` | Calendario continuo para análisis temporal YoY | `Dim_Calendario[date] → Fact_Titulos[date_added]` |
-| **`Dim_Clusters`** | `8` | Catálogo de los 8 segmentos semánticos NLP + Top Keywords | `Dim_Clusters[cluster_id] → Fact_Titulos[cluster_id]` |
-| **`Bridge_Genero`** | `19,323` | Tabla puente de géneros multivaluados | `Bridge_Genero[show_id] ↔ Fact_Titulos[show_id]` |
-| **`Bridge_Pais`** | `10,012` | Tabla puente de países productores | `Bridge_Pais[show_id] ↔ Fact_Titulos[show_id]` |
-| **`Bridge_Director`** | `6,978` | Tabla puente de directores | `Bridge_Director[show_id] ↔ Fact_Titulos[show_id]` |
-| **`Bridge_Elenco`** | `35,125` | Tabla puente de elenco principal (Top 5) | `Bridge_Elenco[show_id] ↔ Fact_Titulos[show_id]` |
-| **`Dim_Perfiles`** | `2` | Perfiles de usuario y avatares | Tabla auxiliar |
-| **`_Medidas`** | `50 medidas` | Contenedor organizado en 7 carpetas DAX y HTML/SVG | Tabla de medidas dedicada |
-
-### 3.2 Carpetas de Medidas DAX (`_Medidas.tmdl`)
-* **01. KPIs Catálogo:** `Total Títulos`, `Total Películas`, `Total Series`, `% Películas`, `% Series`, `Países Activos`.
-* **02. Contenido y Adquisición:** `Duración Promedio Min`, `Temporadas Promedio`, `Lag Adquisición Promedio`, `% Estrenos Mismo Año`, `Títulos Año Anterior`, `Crecimiento YoY %`.
-* **03. Ciencia de Datos ML:** `Similitud Top1 Promedio`, `SVD X Promedio`, `SVD Y Promedio`.
-* **04. Visuales HTML:** `HTML_Portada_Hero`, `HTML_Sidebar_Brand`, `HTML_Header_Ejecutivo`, `HTML_KPI_Board_1x5`, `HTML_KPI_Finanzas_1x4`, `HTML_Top_Taquilla_Posters`, `HTML_Ficha_Elenco_Fotos`, `HTML_Recomendador_Interactivo`, `HTML_Cluster_Insights`, `HTML_Hallazgos_Decisiones`, `HTML_Pagina_Autor_JPV`.
-* **05. Finanzas TMDb:** `Presupuesto Total USD`, `Taquilla Total USD`, `Utilidad Neta USD`, `ROI Promedio %`, `Rating TMDb Promedio`.
-* **06. Storytelling Temático:** `HTML_Story_Navidad`, `HTML_Top6_Navidad`, `HTML_Story_Terror`, `HTML_Top6_Terror`, `HTML_Story_IA_Tech`, `HTML_Top6_IA_Tech`, `HTML_Story_Animadas`, `HTML_Top6_Animadas`.
-* **07. Tooltips HTML:** `HTML_TT_01` a `HTML_TT_10`.
-
----
-
-## 🖥️ 4. Manual Visual Página por Página (12 Páginas Interactivas)
-
-Todas las páginas operativas cuentan con:
-* **Menú lateral izquierdo compacto (`148 px`):** alineado a la izquierda, iconos + nombres cortos, estado activo en **Netflix Red `#E50914`** y hover de alto contraste (`#1E293B` + borde `#38BDF8`).
-* **Barra superior ejecutiva:** título del proyecto + botón universal **`🧹 Limpiar Filtros` (`ClearAllSlicers`)** + identidad y foto oficial del autor.
-* **Segmentadores `listSlicer` dropdown** con búsqueda integrada (`selfFilterEnabled: true`).
-
----
-
-### 🏠 Página 0 — Portada Ejecutiva (`p0_portada`)
 <div align="center">
-  <img src="docs/images/01_portada_botones.jpg" alt="Portada Ejecutiva con 11 Botones de Navegación" width="100%" style="border-radius: 10px;" />
+  <img src="assets/DIAGRAMA.png" alt="Diagrama del Modelo Estrella Power BI — 12 Tablas" width="100%" style="border-radius: 10px;" />
 </div>
 
-* **Qué incluye:** Fondo 3D Editorial HD (`portada_streaming_360.jpg`), Hero HTML con 4 badges clave (`8,807 Títulos`, `8,477 Portadas HD`, `97.1% Cobertura TMDb`, `53.5K Créditos HD`) y **11 botones nativos `actionButton`** con navegación directa (`PageNavigation`) a cada sección del reporte.
+### 🔍 Qué Contiene el Modelo Semántico (`12 Tablas · 50 Medidas DAX`)
+* **Tabla Central (`Fact_Titulos` — `8,807` filas):** metadatos limpios, lag de adquisición, duración, clusters ML (`C1`–`C8`), coordenadas `SVD X/Y`, tono de sinopsis y flags temáticos (`es_navidad`, `es_terror`, `es_ia_tech`, `es_animada_ninos`, `tiene_tmdb`, `tiene_taquilla`).
+* **Enriquecimiento Financiero & Visual (`Fact_TMDB_Enriquecido` — `8,551` filas):** portadas HD, backdrops, presupuesto, taquilla, utilidad, ROI, rating TMDb, votos, popularidad y productora.
+* **Talento & Recomendaciones (`Dim_Talento_TMDB` — `53,592` filas · `Fact_Recomendaciones` — `44,035` filas):** relaciones de **dirección única** hacia `Fact_Titulos[show_id]` para evitar ciclos ambiguos y auto-filtrado.
+* **Dimensiones & Tablas Puente:** `Dim_Calendario` (`5,017`), `Dim_Clusters` (`8`), `Bridge_Genero` (`19,323`), `Bridge_Pais` (`10,012`), `Bridge_Director` (`6,978`), `Bridge_Elenco` (`35,125`), `Dim_Perfiles` (`2`) y `_Medidas` (`50` medidas).
 
 ---
 
-### 📊 Página 1 — Resumen Ejecutivo (`p1_resumen`)
-* **Filtros:** `Tipo`, `Audiencia`, `Año Ingreso`, `País`.
-* **Visuales:** Tablero KPI HTML `1×5` (`Catálogo Total`, `Mix Películas/Series`, `Duración Media Cine`, `Lag de Adquisición`, `Match NLP Top-1`) + **Evolución Anual** (`lineChart`), **Top Géneros** (`clusteredBarChart` ↓), **Distribución por Audiencia** (`donutChart` ↓) y **Top Países Productores** (`clusteredBarChart` ↓).
+## 🖥️ 3. Manual Completo Página por Página (Capturas, Tooltips, Resultados & Decisiones)
 
 ---
 
-### 🧠 Página 2 — Ciencia de Datos & NLP (`p2_ciencia_datos`)
+### 🏠 Página 0 — Portada Ejecutiva & Menú de Acceso Directo (`p0_portada`)
 <div align="center">
-  <img src="docs/images/02_nlp_ml_clusters.jpg" alt="Página Ciencia de Datos & NLP — Clusters K-Means 2D" width="100%" style="border-radius: 10px;" />
+  <img src="assets/Screenshot_20.png" alt="Página 0 — Portada Ejecutiva con 11 Botones" width="100%" style="border-radius: 10px;" />
 </div>
 
-* **Filtros:** `Cluster ML`, `Tono Sinopsis`, `Tipo`.
-* **Visuales:** **Mapa Semántico 2D (`scatterChart`)** proyectando los 8 clusters (`C1: Acción`, `C2: Series Crimen`, `C3: Cine Indie`, `C4: Terror`, `C5: Dramas`, `C6: Kids & TV`, `C7: Documentales`, `C8: Stand-Up`) mediante `SVD X/Y Promedio` + **Panel HTML de Keywords por Cluster** + **Análisis de Tono de Sinopsis** (`Drama/Equilibrado`, `Ligero/Positivo`, `Oscuro/Tenso`).
+* **Qué contiene:** Fondo 3D Editorial HD (`portada_streaming_360.jpg`), Hero HTML con 4 KPIs maestros (`8,807 Títulos`, `8,477 Portadas HD`, `97.1% Cobertura TMDb`, `53.5K Créditos HD`), firma oficial del autor y **11 botones nativos `actionButton`** con navegación directa (`PageNavigation`) a cada módulo.
+* **Toma de decisiones:** Permite a directivos y analistas saltar directamente al módulo de interés (*Taquilla*, *IA Match*, *Terror*, *Navidad*, *Hallazgos*) en un solo clic.
 
 ---
 
-### 🤖 Página 3 — Motor Recomendador IA (`p3_recomendador`)
-* **Filtros:** `Buscar Película o Serie`, `Tipo`, `Cluster ML`.
-* **Cómo funciona:** Haz clic en cualquier fila de la tabla izquierda (ordenada por `Rating TMDb ↓`) y el panel derecho HTML muestra en vivo su **portada HD grande**, 4 KPIs, **fotos circulares del elenco** y el **Top 5 de títulos más similares** calculados con `TF-IDF + Cosine Similarity` con barras de `% Match` y mini-portadas.
+### 📊 Página 1 — Resumen Ejecutivo del Catálogo (`p1_resumen`)
+<div align="center">
+  <img src="assets/Screenshot_1.png" alt="Página 1 — Resumen Ejecutivo" width="100%" style="border-radius: 10px;" />
+</div>
+
+* **Qué contiene:** 4 segmentadores dropdown (`Tipo`, `Audiencia`, `Año Ingreso`, `País`), tablero KPI HTML `1×5`, evolución anual de incorporaciones (`lineChart`), Top Géneros (`clusteredBarChart` ↓), distribución por audiencia (`donutChart` ↓) y Top Países productores (`clusteredBarChart` ↓).
+* **Resultados clave:** **`69.6%` Películas (`6,131`)** vs **`30.4%` Series (`2,676`)**; duración media de cine **`99.6 min`**; lag promedio de adquisición **`4.7 años`**; **EE. UU. (`3.7 mil`)**, **India (`1.0 mil`)** y **Reino Unido (`0.8 mil`)** lideran la producción.
+* **Toma de decisiones:** Identificar la dependencia geográfica de EE. UU./India y equilibrar la ventana de adquisición (`4.7 años`) combinando catálogo histórico con estrenos del mismo año.
+
+#### 🔍 Tooltips Panorámicos de Página 1 (`TT_01` a `TT_04`)
+| Tooltip `TT_01_Evolucion` (Evolución Anual) | Tooltip `TT_02_Genero` (Top Géneros — `Comedies`) |
+| :---: | :---: |
+| <img src="assets/Screenshot_12.png" alt="TT_01 Evolución Anual" width="100%" /> | <img src="assets/Screenshot_13.png" alt="TT_02 Género Comedies" width="100%" /> |
+| **Resultado:** Muestra el mix exacto Películas/Series, Rating y Taquilla del año + **Top 3 Portadas HD** (*Home, Avengers: Infinity War, Inception*). | **Resultado:** En *Comedies* (`1,674` títulos · `★ 6.07` · `$48,555.5M` taquilla) destaca títulos ancla como *Spider-Man: Into the Spider-Verse* y *The Grinch*. |
+
+| Tooltip `TT_03_Audiencia` (`Adultos 18+`) | Tooltip `TT_04_Pais` (`United States`) |
+| :---: | :---: |
+| <img src="assets/Screenshot_14.png" alt="TT_03 Audiencia Adultos" width="100%" /> | <img src="assets/Screenshot_15.png" alt="TT_04 País United States" width="100%" /> |
+| **Resultado:** *Adultos (18+)* concentra **`4,009` títulos (`71%` películas · `★ 6.41` · `$43,806.5M`)**. **Decisión:** Existe espacio de crecimiento en contenido familiar. | **Resultado:** *United States* aporta **`3,690` títulos (`75%` películas · `★ 6.51` · `$115,479.7M`)**. **Decisión:** Diversificar coproducciones internacionales para reducir dependencia. |
 
 ---
 
-### 💰 Página 4 — Finanzas & Taquilla TMDb (`p4_finanzas_tmdb`)
-* **Filtros:** `Productora`, `Idioma Original`, `Año Estreno`.
-* **Visuales:** Tablero KPI financiero HTML `1×4` (`Presupuesto Total`, `Taquilla Global`, `Utilidad Neta & ROI`, `Rating TMDb`) + **Top Productoras por Taquilla** (`clusteredBarChart` ↓) + **Dispersión Presupuesto vs. Taquilla** (`scatterChart`) + **Galería HTML Top 6 Películas más Taquilleras con portadas HD**.
+### 🧠 Página 2 — Ciencia de Datos, Clustering NLP & Sentimiento (`p2_ciencia_datos`)
+<div align="center">
+  <img src="assets/Screenshot_2.png" alt="Página 2 — Ciencia de Datos y NLP" width="100%" style="border-radius: 10px;" />
+</div>
+
+* **Qué contiene:** 3 slicers (`Cluster ML`, `Tono Sinopsis`, `Tipo`), **Mapa Semántico 2D (`scatterChart`)** proyectando los 8 clusters K-Means mediante `TruncatedSVD`, panel HTML con keywords y conteos de cada cluster, y barras de **Análisis de Tono de Sinopsis**.
+* **Resultados clave:** `C5: Dramas` (`2,036`) y `C1: Acción` (`1,487`) dominan el catálogo; el tono **Drama / Equilibrado (`5.7 mil`)** triplica a **Ligero / Positivo (`1.8 mil`)** y cuadruplica a **Oscuro / Tenso (`1.4 mil`)**.
+* **Toma de decisiones:** Detectar nichos temáticos subrepresentados (`Stand-Up: 391`, `Terror: 356`) y balancear el tono emocional de los próximos estrenos.
+
+#### 🔍 Tooltips Panorámicos de Página 2 (`TT_05` y `TT_06`)
+| Tooltip `TT_05_Cluster` (`C6: Kids & TV`) | Tooltip `TT_06_Tono` (`Ligero / Positivo`) |
+| :---: | :---: |
+| <img src="assets/Screenshot_16.png" alt="TT_05 Cluster NLP" width="100%" /> | <img src="assets/Screenshot_17.png" alt="TT_06 Tono Sinopsis" width="100%" /> |
+| **Resultado:** Inspección instantánea de cada burbuja del scatter (`388` títulos · `★ 6.97` · `100%` Series) con sus 3 portadas representativas. | **Resultado:** El tono *Ligero / Positivo* (`1,785` títulos · `★ 6.47` · `$15,745.4M` taquilla) demuestra alto valor comercial en audiencias amplias. |
 
 ---
 
-### 🎬 Página 5 — Elenco & Portadas HD (`p5_elenco_fotos`)
-* **Filtros:** `Buscar Título TMDb`, `Tipo (Película / Serie)`, `¿Tiene Taquilla Cine?`.
-* **Inteligencia Cero `N/D`:** Por defecto abre automáticamente con la película #1 de mayor Rating TMDb con Box Office real; si cambias a `TV Show` (Series) o a un Original de Netflix sin taquilla, las tarjetas KPI se adaptan automáticamente a `Duración/Formato`, `Popularidad TMDb` y `Audiencia/Tono`. Muestra **portada gigante**, **Dirección & Producción** y **5 tarjetas de Elenco & Personajes con fotos HD**.
+### 🤖 Página 3 — Motor Recomendador Semántico IA (`p3_recomendador`)
+<div align="center">
+  <img src="assets/Screenshot_3.png" alt="Página 3 — Motor Recomendador IA" width="100%" style="border-radius: 10px;" />
+</div>
+
+* **Qué contiene:** Buscador dropdown de títulos, tabla ordenada por `Rating TMDb ↓` y **Panel Recomendador HTML/SVG** con portada HD grande, 4 KPIs, fotos circulares del elenco y **Top 5 Recomendaciones Semánticas (`TF-IDF + Cosine Similarity`)** con barras de `% Match` (`72%–73%`) y mini-portadas.
+* **Toma de decisiones:** Demuestra cómo reducir el abandono por fatiga de decisión recomendando títulos semánticamente afines incluso para usuarios nuevos (*cold-start*).
+
+#### 🔍 Tooltip Panorámico de Página 3 (`TT_09_Ficha`)
+<div align="center">
+  <img src="assets/Screenshot_18.png" alt="TT_09 Vista Rápida en Página 3" width="90%" style="border-radius: 10px;" />
+</div>
+
+* **Resultado:** Al pasar el mouse por cualquier fila de la tabla, despliega una vista rápida de `860×520 px` con portada gigante (`225×335 px`), sinopsis, KPIs y fotos del elenco/director sin perder la selección actual.
 
 ---
 
-### 🎄👻🤖🧸 Páginas 6 a 9 — Storytelling Temático Especializado
-| Página | Temática | Volumen Real | Contenido Interactivo |
-| :--- | :--- | :---: | :--- |
-| **Página 6** | **`🎄 Navidad`** | `155` títulos | 3 slicers + Banner Storytelling KPIs + Tabla destacada + Evolución + Galería Top 6 Portadas HD |
-| **Página 7** | **`👻 Terror`** | `487` títulos | 3 slicers + Banner Storytelling (foco ROI) + Tabla destacada + Evolución + Galería Top 6 Portadas HD |
-| **Página 8** | **`🤖 IA & Tech`** | `159` títulos | 3 slicers + Banner Storytelling + Tabla destacada + Evolución + Galería Top 6 Portadas HD |
-| **Página 9** | **`🧸 Animadas`** | `1,413` títulos | 3 slicers + Banner Storytelling + Tabla destacada + Evolución + Galería Top 6 Portadas HD |
+### 💰 Página 4 — Finanzas & Taquilla Box Office TMDb (`p4_finanzas_tmdb`)
+<div align="center">
+  <img src="assets/Screenshot_4.png" alt="Página 4 — Finanzas y Taquilla TMDb" width="100%" style="border-radius: 10px;" />
+</div>
 
-> 💡 **Interacción Inteligente en Páginas 6 a 9:** Por defecto muestran la galería **Top 6 con Portadas HD**; al hacer clic en cualquier fila de la tabla, el panel derecho se transforma automáticamente en una **Ficha Grande Centrada** con portada ampliada, KPIs, sinopsis y fotos del elenco sin scroll.
+* **Qué contiene:** Slicers (`Productora`, `Idioma Original`, `Año Estreno`), tablero KPI financiero `1×4`, **Top Productoras por Taquilla** (`clusteredBarChart` ↓), **Dispersión Presupuesto vs. Taquilla** (`scatterChart`) y **Galería Top 6 Películas más Taquilleras con Portadas HD** (*Avengers: Infinity War `$2,052.4M`*, *Black Panther `$1,349.9M`*, *Star Wars: The Last Jedi `$1,334.4M`*, *The Incredibles 2 `$1,243.2M`*, *LOTR: Return of the King `$1,118.9M`*, *Transformers `$1,105.3M`*).
+* **Resultados clave:** **`$47,056.9M`** en presupuesto acumulado frente a **`$139,259.0M`** en taquilla (**`$91,719.5M`** de utilidad bruta). **Columbia Pictures (`$11.1 mil M`)**, **Paramount (`$7.9 mil M`)** y **Warner Bros. (`$6.1 mil M`)** lideran el ranking.
+* **Toma de decisiones:** Evaluar rentabilidad real por estudio y detectar producciones de presupuesto moderado con retorno exponencial.
+
+#### 🔍 Tooltips Panorámicos de Página 4 (`TT_07` y `TT_08`)
+| Tooltip `TT_07_Productora` (`Columbia Pictures`) | Tooltip `TT_08_BoxOffice` (`Django Unchained`) |
+| :---: | :---: |
+| <img src="assets/Screenshot_19.png" alt="TT_07 Productora Columbia Pictures" width="100%" /> | <img src="assets/Screenshot_21.png" alt="TT_08 Box Office Django Unchained" width="100%" /> |
+| **Resultado:** `Columbia Pictures` suma `58` películas, `★ 6.54` y `$11,098.4M` en taquilla con éxitos como *Spider-Man*, *Men in Black* y *The Social Network*. | **Resultado:** Al pasar sobre un punto del scatter (*Django Unchained*): portada gigante, `★ 8.2` (`26,288` votos), `$100.0M` presupuesto vs **`$425.4M` taquilla** + fotos de Jamie Foxx, Christoph Waltz, Leonardo DiCaprio y Kerry Washington. |
+
+---
+
+### 🎬 Página 5 — Elenco, Personajes & Portadas HD (`p5_elenco_fotos`)
+<div align="center">
+  <img src="assets/Screenshot_5.png" alt="Página 5 — Elenco y Portadas HD" width="100%" style="border-radius: 10px;" />
+</div>
+
+* **Qué contiene:** Slicers (`Buscar Título TMDb`, `Tipo Película/Serie`, `¿Tiene Taquilla Cine?`), tabla ordenada por `★ TMDb ↓` y **Ficha Cinematográfica Adaptativa (Cero `N/D`)** con portada grande, 4 KPIs inteligentes, **Dirección & Producción** y **Elenco Principal & Personajes con fotos HD**.
+* **Tooltip `TT_09_Ficha` en Página 5:**
+<div align="center">
+  <img src="assets/Screenshot_22.png" alt="TT_09 Vista Rápida en Página 5" width="90%" style="border-radius: 10px;" />
+</div>
+
+* **Toma de decisiones:** Permite a equipos de casting, licensing y marketing auditar el poder de convocatoria (*star power*) de actores y directores por título.
+
+---
+
+### 🎄 Página 6 — Storytelling Temático: Especial Navidad (`p6_navidad`)
+<div align="center">
+  <img src="assets/Screenshot_6.png" alt="Página 6 — Especial Navidad" width="100%" style="border-radius: 10px;" />
+</div>
+
+* **Resultados clave:** **`136` películas navideñas** · Rating **`★ 5.89`** · Taquilla **`$2,266.0M`** · **ROI Box Office `154.1%`**. Éxitos líderes: *Dr. Seuss' The Grinch (`$553.0M`)*, *How the Grinch Stole Christmas (`$345.8M`)*, *The Polar Express (`$318.4M`)*.
+* **Toma de decisiones:** El pico de estrenos post-2015 confirma la rentabilidad estacional Q4; lanzar 4–6 originales navideños en noviembre maximiza retención familiar en diciembre.
+
+#### 🔍 Vistas Interactivas y Tooltips de Página 6
+| Tooltip `TT_09_Ficha` (`A Princess for Christmas`) | Ficha Grande al Hacer Clic (`Luccas Neto`) | Tooltip `TT_10_Estrenos` (`Estrenos 2013`) |
+| :---: | :---: | :---: |
+| <img src="assets/Screenshot_23.png" alt="TT_09 Navidad" width="100%" /> | <img src="assets/Screenshot_24.png" alt="Ficha Grande Navidad" width="100%" /> | <img src="assets/Screenshot_25.png" alt="TT_10 Estrenos 2013" width="100%" /> |
+| Vista rápida con portada y reparto sin salir de la tabla. | Al hacer clic en cualquier fila, el panel derecho se expande a ficha completa centrada sin scroll. | Desglose anual de estrenos navideños con Top 3 portadas HD. |
+
+---
+
+### 👻 Página 7 — Storytelling Temático: Cine de Terror (`p7_terror`)
+<div align="center">
+  <img src="assets/Screenshot_7.png" alt="Página 7 — Cine de Terror" width="100%" style="border-radius: 10px;" />
+</div>
+
+* **Resultados clave:** **`487` títulos** · Rating **`★ 6.13`** · Taquilla **`$10,354.9M`** · **ROI Box Office `344.2%`** *(¡el retorno más alto de todas las categorías analizadas!)*.
+* **Toma de decisiones:** El Terror ofrece el mejor equilibrio riesgo/retorno de la industria: presupuestos contenidos con taquilla masiva y fuerte engache en series (*Stranger Things `★ 8.5`*, *Supernatural `★ 8.3`*, *American Horror Story `★ 8.1`*).
+* **Tooltip `TT_09_Ficha` en Página 7 (`InuYasha`):**
+<div align="center">
+  <img src="assets/Screenshot_26.png" alt="TT_09 Terror InuYasha" width="90%" style="border-radius: 10px;" />
+</div>
+
+---
+
+### 🤖 Página 8 — Storytelling Temático: IA & Tecnología (`p8_ia_tech`)
+<div align="center">
+  <img src="assets/Screenshot_8.png" alt="Página 8 — IA y Tecnología" width="100%" style="border-radius: 10px;" />
+</div>
+
+* **Resultados clave:** **`159` títulos (`1.8%` del catálogo)** · Rating **`★ 6.40`** · Taquilla **`$3,410.4M`** · **ROI `116.1%`**. Referentes: *The Matrix (`★ 8.3 · $463.5M`)*, *Black Mirror (`★ 8.3`)*, *Love, Death & Robots (`★ 8.2`)*.
+* **Toma de decisiones:** Nicho de altísima calificación crítica y conversación global pero con solo `159` títulos; clara oportunidad estratégica para invertir en nuevos thrillers y documentales de Inteligencia Artificial.
+
+#### 🔍 Tooltips Panorámicos de Página 8 (`TT_09` y `TT_10`)
+| Tooltip `TT_09_Ficha` (`Blade Runner: The Final Cut`) | Tooltip `TT_10_Estrenos` (`Estrenos 2019`) |
+| :---: | :---: |
+| <img src="assets/Screenshot_27.png" alt="TT_09 Blade Runner" width="100%" /> | <img src="assets/Screenshot_28.png" alt="TT_10 Estrenos 2019 IA" width="100%" /> |
+| **Resultado:** `★ 7.9`, `$28.0M` presupuesto vs `$41.7M` taquilla + fotos de Harrison Ford, Rutger Hauer, Sean Young y Edward James Olmos. | **Resultado:** Pico de `16` estrenos en `2019` (`★ 6.47`) liderados por *Black Mirror*, *Creeped Out* y *Better Than Us*. |
+
+---
+
+### 🧸 Página 9 — Storytelling Temático: Animadas & Niños (`p9_animadas`)
+<div align="center">
+  <img src="assets/Screenshot_9.png" alt="Página 9 — Animadas y Niños" width="100%" style="border-radius: 10px;" />
+</div>
+
+* **Resultados clave:** **`1,413` títulos** · **Rating más alto del estudio (`★ 6.78`)** · Taquilla **`$25,943.5M`** · **ROI `167.9%`**. Franquicias clave: *Pokémon*, *Super Wings*, *Beyblade Burst*.
+* **Toma de decisiones:** Pilar indiscutible de retención de hogares por su alto volumen de visualizaciones repetidas y excelente calificación promedio (`6.78`).
+
+#### 🔍 Tooltips Panorámicos de Página 9 (`TT_09` y `TT_10`)
+| Tooltip `TT_09_Ficha` (Vista Rápida Animación) | Tooltip `TT_10_Estrenos` (`Estrenos 2016`) |
+| :---: | :---: |
+| <img src="assets/Screenshot_29.png" alt="TT_09 Animadas" width="100%" /> | <img src="assets/Screenshot_30.png" alt="TT_10 Estrenos 2016 Animadas" width="100%" /> |
+| Ficha rápida con portada grande y reparto de voz original. | `122` títulos estrenados en `2016` (`★ 6.68` · `$339.3M` taquilla) con mix exacto `50%` Películas / `50%` Series. |
 
 ---
 
 ### 🎯 Página 10 — Hallazgos, Conclusiones & Toma de Decisiones (`p10_hallazgos`)
-* Panel ejecutivo de **4 cuadrantes con badges semánticos de color** (`verde`, `cyan`, `ámbar`, `rojo coral`):
-  1. *Hallazgos Clave del Catálogo (`8,807` títulos)*
-  2. *Conclusiones de Ciencia de Datos & Box Office*
-  3. *Toma de Decisiones Estratégicas (Q4 Navidad, Alto ROI Terror, Brecha IA & Tech, Retención IA)*
-  4. *Qué Aprender de Este Proyecto (Data Science + BI)*
+<div align="center">
+  <img src="assets/Screenshot_10.png" alt="Página 10 — Hallazgos y Toma de Decisiones" width="100%" style="border-radius: 10px;" />
+</div>
+
+* **Qué contiene:** Síntesis ejecutiva en 4 cuadrantes con badges de colores condicionales: **1) Hallazgos Clave del Catálogo**, **2) Conclusiones de Ciencia de Datos & Box Office**, **3) Matriz de Toma de Decisiones Estratégicas** y **4) Qué Aprender de Este Proyecto (Data Science + BI)**.
 
 ---
 
 ### 👤 Página 11 — Autor Oficial (`p11_autor`)
-* Ficha completa oficial de **Ing. Juancito Peña Vizcaíno** (`HTML_Pagina_Autor_JPV`) + **5 logos HD sociales clicables** (`LinkedIn`, `YouTube`, `GitHub`, `Instagram`, `Facebook`).
-
----
-
-## 🔍 5. Catálogo de los 10 Tooltips Panorámicos HTML/SVG
-
 <div align="center">
-  <img src="docs/images/03_tooltip_cluster_hd.png" alt="Tooltip Panorámico HTML/SVG con Portadas HD" width="90%" style="border-radius: 10px;" />
+  <img src="assets/Screenshot_11.png" alt="Página 11 — Autor Oficial Ing. Juancito Peña Vizcaíno" width="100%" style="border-radius: 10px;" />
 </div>
 
-Todos los tooltips usan **`page/2.0.0/schema.json`**, vínculo **`visualContainerObjects.visualTooltip` (`type: 'Canvas'`)**, `overflow: hidden` (cero scroll) y desempate determinista por llave primaria única `Fact_TMDB_Enriquecido[show_id], ASC` (cero empates ni recortes):
-
-| # | Página Tooltip | Dimensión | Visuales Vinculados | Contenido |
-| :---: | :--- | :---: | :--- | :--- |
-| 1 | `TT_01_Evolucion` | `780×500` | `p1` Evolución Anual | KPIs del año + Barra Mix + Top 3 Portadas HD |
-| 2 | `TT_02_Genero` | `780×500` | `p1` Top Géneros | KPIs del género + Barra Mix + Top 3 Portadas HD |
-| 3 | `TT_03_Audiencia` | `780×500` | `p1` Donut Audiencia | KPIs del segmento + Barra Mix + Top 3 Portadas HD |
-| 4 | `TT_04_Pais` | `780×500` | `p1` Top Países | KPIs del país + Taquilla + Top 3 Portadas HD |
-| 5 | `TT_05_Cluster` | `780×500` | `p2` Mapa Clusters 2D | KPIs del Cluster NLP + Barra Mix + Top 3 Portadas HD |
-| 6 | `TT_06_Tono` | `780×500` | `p2` Tono Sinopsis | KPIs del tono + Barra Mix + Top 3 Portadas HD |
-| 7 | `TT_07_Productora` | `780×500` | `p4` Top Productoras | KPIs financieros de la productora + Top 3 Portadas HD |
-| 8 | `TT_08_BoxOffice` | `860×520` | `p4` Dispersión Box Office | **Portada Gigante (`225×335`)** + Finanzas + **4 Fotos Elenco** |
-| 9 | `TT_09_Ficha` | `860×520` | **Todas las 6 tablas** (`p3`, `p5`–`p9`) | **Portada Gigante (`225×335`)** + Sinopsis + KPIs + **4 Fotos Elenco** |
-| 10 | `TT_10_Estrenos` | `780×500` | Líneas de `Navidad`, `Terror`, `IA`, `Animadas` | KPIs del año temático + Top 3 Portadas HD |
+* **Qué contiene:** Ficha profesional oficial de **Ing. Juancito Peña Vizcaíno**, biografía, badges de especialidad, ecosistema tecnológico completo y los **5 iconos sociales HD clicables** (*LinkedIn, GitHub, YouTube, Instagram, Facebook*).
 
 ---
 
-## ⚙️ 6. Tutorial Paso a Paso: Cómo Reproducir el Proyecto
+## ⚙️ 4. Tutorial Paso a Paso: Cómo Reproducir el Proyecto
 
-### Paso 1: Configurar credenciales seguras (Zero Trust)
-Crea el archivo `.env` en la raíz del proyecto (ya excluido en `.gitignore`):
-```env
-TMDB_API_KEY=tu_api_key_de_tmdb
-TMDB_API_BASE_URL=https://api.themoviedb.org/3
-TMDB_IMG_BASE_URL=https://image.tmdb.org/t/p/w500
-```
-
-### Paso 2: Ejecutar Pipeline de Ciencia de Datos & Modelo Estrella
-```powershell
-python scripts/pipeline_ds.py
-```
-Genera `Fact_Titulos.csv`, `Dim_Calendario.csv`, `Dim_Clusters.csv`, las 4 tablas puente (`Bridge_*`) y `Fact_Recomendaciones.csv` (`44,035` recomendaciones Top-5).
-
-### Paso 3: Enriquecimiento Completo con TMDb API (Caché Incremental + Rate Limiter)
-```powershell
-python scripts/enrich_tmdb_full.py
-```
-* Ritmo seguro `16 req/s` (6 hilos), manejo automático de `HTTP 429` y checkpoints cada 250 títulos en `data/tmdb_cache.json`.
-* Exporta `Fact_TMDB_Enriquecido.csv`, `Dim_Talento_TMDB.csv` y el Excel Maestro `data/Streaming_Master_DB.xlsx`.
-
-### Paso 4: Abrir en Power BI Desktop y Validar Zero-Frown
-1. Abre `pbip/Streaming_Analytics_DS_PBI.pbip` en **Power BI Desktop (2.160+)**.
-2. Haz clic en **Actualizar (Refresh)** para sincronizar las 12 tablas.
-3. Valida la integridad del proyecto antes de cualquier commit:
-```powershell
-python "C:\Users\User\.gemini\skills\tmdl-pbip-strict-validator-jpv\scripts\validar_tmdl_pbip_global.py" "pbip"
-```
+1. **Configurar `.env` (Zero Trust — nunca subir a Git):**
+   ```env
+   TMDB_API_KEY=tu_api_key_de_tmdb
+   TMDB_API_BASE_URL=https://api.themoviedb.org/3
+   TMDB_IMG_BASE_URL=https://image.tmdb.org/t/p/w500
+   ```
+2. **Ejecutar Pipeline ML/NLP & Modelo Estrella:**
+   ```powershell
+   python scripts/pipeline_ds.py
+   ```
+3. **Ejecutar Enriquecimiento Masivo TMDb (16 req/s, caché JSON + Excel Maestro):**
+   ```powershell
+   python scripts/enrich_tmdb_full.py
+   ```
+4. **Abrir `pbip/Streaming_Analytics_DS_PBI.pbip`** en Power BI Desktop (`2.160+`) y hacer clic en **Actualizar (Refresh)**.
 
 ---
 
-## 👨‍💻 7. Autor
+## 👨‍💻 5. Autor
 
-**Ing. Juancito Peña Vizcaíno**
-*Ingeniero en Sistemas y Computación · Postgrado en Ingeniería de Software · Maestría en Sistemas Mención Gerencial (Universidad Dominicana O&M)*
+**Ing. Juancito Peña Vizcaíno** — *Ingeniero en Sistemas y Computación · Postgrado en Ingeniería de Software · Maestría en Sistemas Mención Gerencial (Universidad Dominicana O&M)*
 *Data Analyst · Full Stack Dev · AI & API Expert · Líder I+D+i · Docente Universitario*
 
 * 🔗 **LinkedIn:** [linkedin.com/in/juancitopeña](https://www.linkedin.com/in/juancitope%C3%B1a/)
