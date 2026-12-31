@@ -228,7 +228,86 @@
 
 ---
 
-## ⚙️ 4. Tutorial Paso a Paso: Cómo Reproducir el Proyecto
+## 🧮 4. Diccionario Completo de las 50 Medidas DAX y HTML/SVG (`_Medidas.tmdl`)
+
+Todas las medidas están blindadas contra valores en blanco (`COALESCE(..., 0)` / `DIVIDE(..., 0)`) y organizadas en **7 carpetas de presentación** dentro de la tabla `_Medidas`:
+
+### 📊 01. KPIs Catálogo (6 Medidas DAX)
+| Medida | Qué Calcula & Fórmula Clave | Uso en el Reporte |
+| :--- | :--- | :--- |
+| **`Total Títulos`** | `COALESCE(DISTINCTCOUNT(Fact_Titulos[show_id]), 0)` — Conteo único de títulos activos en contexto. | KPI principal en todas las páginas y gráficos nativos. |
+| **`Total Películas`** | `CALCULATE(DISTINCTCOUNT(Fact_Titulos[show_id]), Fact_Titulos[type] = "Movie")` — Volumen total de cine (`6,131`). | Mix Películas/Series y Tooltips. |
+| **`Total Series`** | `CALCULATE(DISTINCTCOUNT(Fact_Titulos[show_id]), Fact_Titulos[type] = "TV Show")` — Volumen total de series (`2,676`). | Mix Películas/Series y Tooltips. |
+| **`% Películas`** | `DIVIDE([Total Películas], [Total Títulos], 0)` — Proporción de cine (`69.6%`). | Barra de mix SVG en Tooltips y KPI Board. |
+| **`% Series`** | `DIVIDE([Total Series], [Total Títulos], 0)` — Proporción de series (`30.4%`). | Barra de mix SVG en Tooltips y KPI Board. |
+| **`Países Activos`** | `DISTINCTCOUNT(Bridge_Pais[country])` — Número de países productores únicos en el filtro actual. | Cobertura geográfica del catálogo. |
+
+### ⏱️ 02. Contenido y Adquisición (6 Medidas DAX)
+| Medida | Qué Calcula & Fórmula Clave | Uso en el Reporte |
+| :--- | :--- | :--- |
+| **`Duración Promedio Min`** | `AVERAGE(Fact_Titulos[duration_minutes])` — Duración media de películas (`99.6 min`). | KPI Board Página 1. |
+| **`Temporadas Promedio`** | `AVERAGE(Fact_Titulos[seasons_count])` — Promedio de temporadas por serie (`1.76`). | KPI Board Página 1. |
+| **`Lag Adquisición Promedio`** | `AVERAGE(Fact_Titulos[acquisition_lag_years])` — Años promedio entre estreno y llegada a Netflix (`4.69 años`). | KPI Board Página 1 y Estrategia de Adquisición. |
+| **`% Estrenos Mismo Año`** | Proporción de títulos agregados el mismo año de su estreno (`is_same_year_release = TRUE`). | Indicador de contenido fresco / originales. |
+| **`Títulos Año Anterior`** | `CALCULATE([Total Títulos], SAMEPERIODLASTYEAR(Dim_Calendario[date]))` — Inteligencia de tiempo YoY. | Base para cálculo de crecimiento anual. |
+| **`Crecimiento YoY %`** | `DIVIDE([Total Títulos] - [Títulos Año Anterior], [Títulos Año Anterior], 0)` — Variación porcentual anual. | Seguimiento de expansión del catálogo. |
+
+### 🧠 03. Ciencia de Datos ML (3 Medidas DAX)
+| Medida | Qué Calcula & Fórmula Clave | Uso en el Reporte |
+| :--- | :--- | :--- |
+| **`Similitud Top1 Promedio`** | `CALCULATE(AVERAGE(Fact_Recomendaciones[similarity_score]), rec_rank = 1)` — Precisión semántica media (`51.9%`). | KPI Board Página 1 y validación del modelo NLP. |
+| **`SVD X Promedio`** | `AVERAGE(Fact_Titulos[svd_x])` — Coordenada horizontal 2D (TruncatedSVD) como medida para `scatterChart`. | Eje X del Mapa Semántico 2D (Página 2). |
+| **`SVD Y Promedio`** | `AVERAGE(Fact_Titulos[svd_y])` — Coordenada vertical 2D (TruncatedSVD) como medida para `scatterChart`. | Eje Y del Mapa Semántico 2D (Página 2). |
+
+### 💰 05. Finanzas TMDb (5 Medidas DAX)
+| Medida | Qué Calcula & Fórmula Clave | Uso en el Reporte |
+| :--- | :--- | :--- |
+| **`Presupuesto Total USD`** | `SUM(Fact_TMDB_Enriquecido[budget_usd])` — Inversión acumulada de producción (`$47,056.9M`). | KPI Financiero y Eje X dispersión (Página 4). |
+| **`Taquilla Total USD`** | `SUM(Fact_TMDB_Enriquecido[revenue_usd])` — Recaudación global Box Office (`$139,259.0M`). | KPI Financiero, Top Productoras y Tablas. |
+| **`Utilidad Neta USD`** | `SUM(Fact_TMDB_Enriquecido[profit_usd])` — Diferencia `Taquilla - Presupuesto` (`$91,719.5M`). | KPI Financiero Página 4. |
+| **`ROI Promedio %`** | `DIVIDE([Utilidad Neta USD], [Presupuesto Total USD], 0)` — Retorno sobre inversión Box Office. | KPI Financiero Página 4 y Storytelling Temático. |
+| **`Rating TMDb Promedio`** | `CALCULATE(AVERAGE(Fact_TMDB_Enriquecido[tmdb_rating]), tmdb_rating > 0)` — Calificación media (`6.48 / 10`). | Ranking de tablas, KPIs y Tooltips. |
+
+### 🎨 04. Visuales HTML / SVG Ejecutivos (11 Medidas HTML)
+| Medida HTML | Función Visual y Técnica Aplicada | Página |
+| :--- | :--- | :---: |
+| **`HTML_Portada_Hero`** | Hero ejecutivo sobre fondo 3D con 4 badges KPI y firma oficial del autor. | `p0_portada` |
+| **`HTML_Sidebar_Brand`** | Encabezado del menú lateral izquierdo (`STREAMING DATA SCIENCE`). | Todas (`p1`–`p11`) |
+| **`HTML_Header_Ejecutivo`** | Barra superior corporativa con título, subtítulo y avatar oficial del autor. | Todas (`p1`–`p11`) |
+| **`HTML_KPI_Board_1x5`** | Tablero ejecutivo `1×5` full-bleed con bordes superiores codificados por color. | `p1_resumen` |
+| **`HTML_Cluster_Insights`** | Lista HTML de los 8 clusters NLP con sus keywords TF-IDF y conteos en badges. | `p2_ciencia_datos` |
+| **`HTML_Recomendador_Interactivo`** | Ficha del título seleccionado (portada HD + 4 KPIs + fotos elenco) + Top 5 recomendaciones con barras `% Match` y mini-portadas. | `p3_recomendador` |
+| **`HTML_KPI_Finanzas_1x4`** | Tablero financiero `1×4` (`Presupuesto`, `Taquilla`, `Utilidad & ROI`, `Rating TMDb`). | `p4_finanzas_tmdb` |
+| **`HTML_Top_Taquilla_Posters`** | Galería `2×3` sin scroll con las 6 películas más taquilleras y portadas HD. | `p4_finanzas_tmdb` |
+| **`HTML_Ficha_Elenco_Fotos`** | Ficha cinematográfica adaptativa **cero `N/D`** (portada gigante + 4 KPIs dinámicos + Dirección/Producción + 5 fotos de Elenco & Personajes). | `p5_elenco_fotos` |
+| **`HTML_Hallazgos_Decisiones`** | Panel estratégico 4 cuadrantes con badges condicionales de colores. | `p10_hallazgos` |
+| **`HTML_Pagina_Autor_JPV`** | Página completa oficial del autor (biografía, badges, stack tecnológico y canales). | `p11_autor` |
+
+### 🎄👻🤖🧸 06. Storytelling Temático (8 Medidas HTML)
+| Par de Medidas | Función Dinámica | Página |
+| :--- | :--- | :---: |
+| **`HTML_Story_Navidad`** + **`HTML_Top6_Navidad`** | Banner KPI narrativo (`136` películas · `154.1%` ROI) + Galería Top 6 que se expande a **Ficha Grande Centrada** al hacer clic en la tabla. | `p6_navidad` |
+| **`HTML_Story_Terror`** + **`HTML_Top6_Terror`** | Banner KPI narrativo (`487` títulos · `344.2%` ROI) + Galería Top 6 / Ficha Grande interactiva. | `p7_terror` |
+| **`HTML_Story_IA_Tech`** + **`HTML_Top6_IA_Tech`** | Banner KPI narrativo (`159` títulos · `★ 6.40`) + Galería Top 6 / Ficha Grande interactiva. | `p8_ia_tech` |
+| **`HTML_Story_Animadas`** + **`HTML_Top6_Animadas`** | Banner KPI narrativo (`1,413` títulos · `★ 6.78`) + Galería Top 6 / Ficha Grande interactiva. | `p9_animadas` |
+
+### 🔍 07. Tooltips Panorámicos HTML/SVG (10 Medidas HTML)
+| Medida Tooltip | Dimensión | Qué Muestra (Sin Scroll y Desempate Único por `show_id`) |
+| :--- | :---: | :--- |
+| **`HTML_TT_01`** (`Evolución`) | `780×500` | KPIs del año + Barra Mix Películas/Series + Top 3 Portadas HD del año. |
+| **`HTML_TT_02`** (`Género`) | `780×500` | KPIs del género + Barra Mix + Top 3 Portadas HD del género. |
+| **`HTML_TT_03`** (`Audiencia`) | `780×500` | KPIs del segmento de audiencia + Barra Mix + Top 3 Portadas HD. |
+| **`HTML_TT_04`** (`País`) | `780×500` | KPIs del país productor + Taquilla acumulada + Top 3 Portadas HD. |
+| **`HTML_TT_05`** (`Cluster NLP`) | `780×500` | KPIs del Cluster K-Means + Barra Mix + Top 3 Portadas HD representativas. |
+| **`HTML_TT_06`** (`Tono Sinopsis`) | `780×500` | KPIs del tono emocional + Barra Mix + Top 3 Portadas HD. |
+| **`HTML_TT_07`** (`Productora`) | `780×500` | KPIs Box Office de la productora + Top 3 Portadas HD más taquilleras. |
+| **`HTML_TT_08`** (`Box Office`) | `860×520` | **Portada Gigante (`225×335`)** + Presupuesto/Taquilla/Rating + **4 Fotos Elenco**. |
+| **`HTML_TT_09`** (`Ficha Rápida`) | `860×520` | **Portada Gigante (`225×335`)** + Sinopsis + KPIs + **4 Fotos Elenco** (en las 6 tablas). |
+| **`HTML_TT_10`** (`Estrenos Año`) | `780×500` | KPIs del año dentro de cada temática + Barra Mix + Top 3 Portadas HD. |
+
+---
+
+## ⚙️ 5. Tutorial Paso a Paso: Cómo Reproducir el Proyecto
 
 1. **Configurar `.env` (Zero Trust — nunca subir a Git):**
    ```env

@@ -2,7 +2,7 @@
 .env
 *.key
 
-# Backups y archivos temporales/caché local
+# Backups, caché y scripts internos de construcción/pulido local
 .backup/
 __pycache__/
 *.pyc
@@ -11,3 +11,9 @@ data/extracted/
 data/tmdb_cache.json
 pbip/**/.pbi/cache.abf
 pbip/**/.pbi/localSettings.json
+scripts/add_*.py
+scripts/polish_*.py
+scripts/build_pbip_netflix.py
+scripts/enrich_tmdb.py
+scripts/autor_jpv_measure.tmdl
+scripts/inv_reg_pkgs.json
